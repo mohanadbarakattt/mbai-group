@@ -52,11 +52,11 @@ const ClipCard: React.FC<{ clip: Clip; showCaption?: boolean }> = ({ clip, showC
         <p className="text-[11px] uppercase tracking-[0.15em] text-[#2a9d8f] font-semibold">
           {clip.streamer} · {clip.game}
         </p>
-        <h3 className="text-sm font-semibold leading-snug text-[#f1f5f4]">{clip.title}</h3>
+        <h3 dir="auto" className="text-sm font-semibold leading-snug text-[#f1f5f4]">{clip.title}</h3>
         {showCaption && (
           <>
-            <p className="text-xs text-[#a7b7b4] leading-relaxed">{clip.caption}</p>
-            <p className="text-[11px] text-[#a7b7b4]/80">{clip.tags.join(' ')}</p>
+            <p dir="auto" className="text-xs text-[#a7b7b4] leading-relaxed">{clip.caption}</p>
+            <p dir="auto" className="text-[11px] text-[#a7b7b4]/80">{clip.tags.join(' ')}</p>
           </>
         )}
       </div>

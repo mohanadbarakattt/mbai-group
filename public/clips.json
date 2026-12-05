@@ -8,7 +8,7 @@
     "summary": "Self-hosted, $0/month stream clipper: finds chat-spike moments on Twitch, Kick and YouTube and renders captioned 9:16 Shorts, Reels and TikToks."
   },
   "contact": "mohanad.barakat@mbai-group.com",
-  "updated": "2026-11-21",
+  "updated": "2026-12-05",
   "clips": [
     {
       "id": "clip-2",
@@ -28,6 +28,38 @@
       "page_url": "https://mbai-group.com/clips#clip-2",
       "video_url": "https://mbai-group.com/clips/clip-2.mp4",
       "poster_url": "https://mbai-group.com/clips/clip-2.jpg"
+    },
+    {
+      "id": "clip-7",
+      "title": "GTA 6 | زاك يمدح سيارته وينصدم",
+      "streamer": "zackponch",
+      "game": "GTA 6",
+      "score": 8.5,
+      "duration_sec": 26,
+      "caption": "ما لحق يتهنى بالسيارة بعد ما مدحها! وش رأيكم في حوادث قراند 6؟",
+      "tags": [
+        "#GTA6",
+        "#زاك"
+      ],
+      "page_url": "https://mbai-group.com/clips#clip-7",
+      "video_url": "https://mbai-group.com/clips/clip-7.mp4",
+      "poster_url": "https://mbai-group.com/clips/clip-7.jpg"
+    },
+    {
+      "id": "clip-8",
+      "title": "GTA 6 | زاك يستأجر سيارة وحراس الأمن يطردونه!",
+      "streamer": "zackponch",
+      "game": "GTA 6",
+      "score": 8.5,
+      "duration_sec": 58,
+      "caption": "دفع إيجار السيارة وفي النهاية نزلوه بالقوة! هل صار لك هذا الموقف قبل؟",
+      "tags": [
+        "#GTA6",
+        "#زاك"
+      ],
+      "page_url": "https://mbai-group.com/clips#clip-8",
+      "video_url": "https://mbai-group.com/clips/clip-8.mp4",
+      "poster_url": "https://mbai-group.com/clips/clip-8.jpg"
     },
     {
       "id": "clip-1",
@@ -84,6 +116,23 @@
       "page_url": "https://mbai-group.com/clips#clip-4",
       "video_url": "https://mbai-group.com/clips/clip-4.mp4",
       "poster_url": "https://mbai-group.com/clips/clip-4.jpg"
+    },
+    {
+      "id": "clip-9",
+      "title": "GTA V RP | زاك يتفاجأ بهدية كبيرة من الفاميلي",
+      "streamer": "zackponch",
+      "game": "GTA V RP",
+      "score": 8.0,
+      "duration_sec": 55,
+      "caption": "تفاجأ بهدية تعبوا عليها لأيام! وش رأيك بوقفة الشباب مع بعض؟",
+      "tags": [
+        "#قراند",
+        "#GTA",
+        "#زاك"
+      ],
+      "page_url": "https://mbai-group.com/clips#clip-9",
+      "video_url": "https://mbai-group.com/clips/clip-9.mp4",
+      "poster_url": "https://mbai-group.com/clips/clip-9.jpg"
     },
     {
       "id": "clip-5",
