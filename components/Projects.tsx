@@ -1,5 +1,6 @@
 import React from 'react';
-import { ArrowUpRight, Github } from 'lucide-react';
+import { Link } from 'wouter';
+import { ArrowRight, ArrowUpRight, Github } from 'lucide-react';
 
 // Client work and open-source projects (not MB AI Group ventures).
 // Every description here comes from the project's own README or live site.
@@ -78,7 +79,7 @@ const Projects: React.FC = () => (
         {MORE_REPOS.map((r) => (
           <a key={r.name} href={r.url} target="_blank" rel="noopener noreferrer" title={r.note} className="font-mono text-xs px-3 py-1.5 rounded-full border border-[#263437] text-[#c3cecc] hover:border-[#2a9d8f] hover:text-[#f1f5f4] no-underline transition-colors">{r.name}</a>
         ))}
-        <a href="https://github.com/mohanadbarakattt" target="_blank" rel="noopener noreferrer" className="text-[#2a9d8f] inline-flex items-center gap-1 no-underline">All repos <ArrowUpRight size={14} /></a>
+        <Link href="/open-source" className="text-[#2a9d8f] inline-flex items-center gap-1 no-underline">All open-source projects <ArrowRight size={14} /></Link>
       </div>
     </div>
   </section>

@@ -17,6 +17,7 @@ const en: Dict = {
     process: 'Process',
     demos: 'Demos',
     clips: 'Clips',
+    openSource: 'Open Source',
     contact: 'Contact',
     ourStory: 'Our Story',
     bookCall: 'Get in touch',

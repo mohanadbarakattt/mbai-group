@@ -3,8 +3,9 @@
 // the copies in /public/clips are 720p web re-encodes of those files.
 //
 // Titles, captions and scores are copied from each clip's caption .txt file that
-// AutoClipper writes next to the video. Keep /public/clips.json in sync with this
-// list: it is the machine-readable version other agents (e.g. Grok Bot) link to.
+// AutoClipper writes next to the video. After editing this list run
+// `node scripts/clips-json.mjs`: it rebuilds /public/clips.json, the machine-readable
+// version other agents (e.g. Grok Bot) link to.
 
 export type Clip = {
   id: string;
@@ -12,26 +13,29 @@ export type Clip = {
   streamer: string;
   caption: string;
   tags: string[];
-  /** AutoClipper's own viral score (0–10) for the moment. */
-  score: number;
+  /** AutoClipper's own viral score (0–10). Missing when no score was written with the clip. */
+  score?: number;
   durationSec: number;
   video: string;
   poster: string;
   game: string;
+  /** Day the clip was added to this site (YYYY-MM-DD). */
+  added: string;
 };
 
 export const CLIPS: Clip[] = [
   {
-    id: 'clip-2',
-    title: "Kai Cenat's insane and bizarre GTA 6 mission reaction",
-    streamer: 'kaicenatlive',
-    caption: 'Kai Cenat gets completely lost trying to solve the most bizarre puzzle in GTA 6 history. You won\'t believe what he has to do to pass this level!',
-    tags: ['#gta6', '#kaicenat', '#gta6gameplay', '#funny', '#gaming'],
-    score: 9.5,
-    durationSec: 40,
-    video: '/clips/clip-2.mp4',
-    poster: '/clips/clip-2.jpg',
+    id: 'clip-10',
+    title: 'Jynxzi gets instantly destroyed by a train in GTA 6',
+    streamer: 'jynxzi',
+    caption: 'Jynxzi jinxed himself so fast it had to be scripted. Classic streamer moment right here.',
+    tags: ['#gta6', '#jynxzi', '#gaming', '#funny', '#streamermoments'],
+    score: 9.2,
+    durationSec: 29,
+    video: '/clips/clip-10.mp4',
+    poster: '/clips/clip-10.jpg',
     game: 'GTA 6',
+    added: '2026-12-24',
   },
   {
     id: 'clip-7',
@@ -44,6 +48,7 @@ export const CLIPS: Clip[] = [
     video: '/clips/clip-7.mp4',
     poster: '/clips/clip-7.jpg',
     game: 'GTA 6',
+    added: '2026-12-05',
   },
   {
     id: 'clip-8',
@@ -56,6 +61,7 @@ export const CLIPS: Clip[] = [
     video: '/clips/clip-8.mp4',
     poster: '/clips/clip-8.jpg',
     game: 'GTA 6',
+    added: '2026-12-05',
   },
   {
     id: 'clip-1',
@@ -68,6 +74,7 @@ export const CLIPS: Clip[] = [
     video: '/clips/clip-1.mp4',
     poster: '/clips/clip-1.jpg',
     game: 'GTA 6',
+    added: '2026-11-22',
   },
   {
     id: 'clip-3',
@@ -80,6 +87,7 @@ export const CLIPS: Clip[] = [
     video: '/clips/clip-3.mp4',
     poster: '/clips/clip-3.jpg',
     game: 'GTA 6',
+    added: '2026-11-22',
   },
   {
     id: 'clip-4',
@@ -92,6 +100,33 @@ export const CLIPS: Clip[] = [
     video: '/clips/clip-4.mp4',
     poster: '/clips/clip-4.jpg',
     game: 'GTA 6',
+    added: '2026-11-22',
+  },
+  {
+    id: 'clip-11',
+    title: 'Jynxzi panics during insane GTA police chase',
+    streamer: 'jynxzi',
+    caption: 'Jynxzi completely loses his mind trying to escape a brutal police blockade. Pure chaos!',
+    tags: ['#gta', '#jynxzi', '#gaming', '#funny', '#gta6'],
+    score: 8.5,
+    durationSec: 18,
+    video: '/clips/clip-11.mp4',
+    poster: '/clips/clip-11.jpg',
+    game: 'GTA 6',
+    added: '2026-12-24',
+  },
+  {
+    id: 'clip-14',
+    title: 'DDG pulls off the craziest rooftop parkour jump in GTA 6!',
+    streamer: 'ddg',
+    caption: 'DDG barely clears this insane high-rise balcony gap in GTA 6 and the new phone UI is so clean.',
+    tags: ['#gta6', '#gta6gameplay', '#ddg', '#parkour', '#gaming'],
+    score: 8.5,
+    durationSec: 29,
+    video: '/clips/clip-14.mp4',
+    poster: '/clips/clip-14.jpg',
+    game: 'GTA 6',
+    added: '2026-12-24',
   },
   {
     id: 'clip-9',
@@ -104,6 +139,7 @@ export const CLIPS: Clip[] = [
     video: '/clips/clip-9.mp4',
     poster: '/clips/clip-9.jpg',
     game: 'GTA V RP',
+    added: '2026-12-05',
   },
   {
     id: 'clip-5',
@@ -116,6 +152,7 @@ export const CLIPS: Clip[] = [
     video: '/clips/clip-5.mp4',
     poster: '/clips/clip-5.jpg',
     game: 'GTA 6',
+    added: '2026-11-22',
   },
   {
     id: 'clip-6',
@@ -128,6 +165,33 @@ export const CLIPS: Clip[] = [
     video: '/clips/clip-6.mp4',
     poster: '/clips/clip-6.jpg',
     game: 'GTA 6',
+    added: '2026-11-22',
+  },
+  {
+    id: 'clip-17',
+    title: 'GTA 6 Streamer Flips Car on Highway, Escapes, Then Hijacks a Cop SUV',
+    streamer: 'kaicenatlive',
+    caption: 'Kai Cenat rolls his car off a highway bridge, walks away from the wreck, and steals a police SUV mid-shootout. GTA 6 chaos is unmatched.',
+    tags: ['#gta6', '#kaicenat', '#gaming', '#twitchclips', '#gtavi'],
+    score: 7.5,
+    durationSec: 36,
+    video: '/clips/clip-17.mp4',
+    poster: '/clips/clip-17.jpg',
+    game: 'GTA 6',
+    added: '2026-12-24',
+  },
+  {
+    id: 'clip-19',
+    title: 'GTA 6 Streamer Gets Attacked by Seagulls, Runs Into an Alligator',
+    streamer: 'ddg',
+    caption: 'ddg got jumped by GTA 6 seagulls, screamed, and sprinted straight into the water... right into an alligator. Nowhere was safe.',
+    tags: ['#GTA6', '#GTAVI', '#ddg', '#streamerreactions', '#gamingfunny'],
+    score: 7,
+    durationSec: 29,
+    video: '/clips/clip-19.mp4',
+    poster: '/clips/clip-19.jpg',
+    game: 'GTA 6',
+    added: '2026-12-24',
   },
 ];
 

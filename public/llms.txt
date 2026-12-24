@@ -54,6 +54,8 @@ demonstrations of engineering range, not separately incorporated ventures.
 
 ## Client work and open source
 
+Full list: https://mbai-group.com/open-source
+
 - ApexOne Knowledge Assistant: CPU-only, evidence-grounded knowledge assistant
   built for a hiring assessment (https://github.com/mohanadbarakattt/apexone-knowledge-assistant).
 - AutoClipper: open-source, self-hosted $0/month stream clipper. Watches Twitch,

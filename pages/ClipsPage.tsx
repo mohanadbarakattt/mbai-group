@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'wouter';
 import { ArrowLeft, Github, Mail, Scissors } from 'lucide-react';
 import Navigation from '../components/Navigation';
@@ -12,7 +12,13 @@ import { CLIPS, AUTOCLIPPER_REPO } from '../components/data/clips';
  * streamers as proof of work, so keep it self-explanatory for a cold visitor.
  * Each clip has an anchor: /clips#clip-3 links straight to one clip.
  */
+const STREAMER_NAMES: Record<string, string> = { kaicenatlive: 'Kai Cenat', adinross: 'Adin Ross', jynxzi: 'Jynxzi', ddg: 'DDG', zackponch: 'Zack' };
+const STREAMERS = [...new Set(CLIPS.map((c) => c.streamer))];
+
 const ClipsPage: React.FC = () => {
+  const [streamer, setStreamer] = useState<string | null>(null);
+  const shown = streamer ? CLIPS.filter((c) => c.streamer === streamer) : CLIPS;
+
   useEffect(() => {
     if (!window.location.hash) window.scrollTo(0, 0);
   }, []);
@@ -29,7 +35,7 @@ const ClipsPage: React.FC = () => {
       thumbnailUrl: `https://mbai-group.com${c.poster}`,
       contentUrl: `https://mbai-group.com${c.video}`,
       duration: `PT${c.durationSec}S`,
-      uploadDate: '2026-11-21',
+      uploadDate: c.added,
     })),
   };
 
@@ -67,8 +73,22 @@ const ClipsPage: React.FC = () => {
             </a>
           </div>
 
+          <div role="group" aria-label="Filter clips by streamer" className="flex flex-wrap gap-2 mb-8">
+            {[null, ...STREAMERS].map((s) => (
+              <button
+                key={s ?? 'all'}
+                type="button"
+                aria-pressed={streamer === s}
+                onClick={() => setStreamer(s)}
+                className={`px-4 py-2 rounded-full text-sm border transition-colors ${streamer === s ? 'border-[#2a9d8f] bg-[#2a9d8f]/15 text-[#f1f5f4]' : 'border-[#263437] text-[#a7b7b4] hover:text-[#f1f5f4]'}`}
+              >
+                {s ? STREAMER_NAMES[s] ?? s : 'All'} ({s ? CLIPS.filter((c) => c.streamer === s).length : CLIPS.length})
+              </button>
+            ))}
+          </div>
+
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {CLIPS.map((c) => <ClipCard key={c.id} clip={c} showCaption />)}
+            {shown.map((c) => <ClipCard key={c.id} clip={c} showCaption />)}
           </div>
 
           <p className="text-xs text-[#a7b7b4]/80 mt-10 max-w-2xl">

@@ -8,26 +8,26 @@
     "summary": "Self-hosted, $0/month stream clipper: finds chat-spike moments on Twitch, Kick and YouTube and renders captioned 9:16 Shorts, Reels and TikToks."
   },
   "contact": "mohanad.barakat@mbai-group.com",
-  "updated": "2026-12-05",
+  "updated": "2026-12-24",
   "clips": [
     {
-      "id": "clip-2",
-      "title": "Kai Cenat's insane and bizarre GTA 6 mission reaction",
-      "streamer": "kaicenatlive",
+      "id": "clip-10",
+      "title": "Jynxzi gets instantly destroyed by a train in GTA 6",
+      "streamer": "jynxzi",
       "game": "GTA 6",
-      "score": 9.5,
-      "duration_sec": 40,
-      "caption": "Kai Cenat gets completely lost trying to solve the most bizarre puzzle in GTA 6 history. You won't believe what he has to do to pass this level!",
+      "score": 9.2,
+      "duration_sec": 29,
+      "caption": "Jynxzi jinxed himself so fast it had to be scripted. Classic streamer moment right here.",
       "tags": [
         "#gta6",
-        "#kaicenat",
-        "#gta6gameplay",
+        "#jynxzi",
+        "#gaming",
         "#funny",
-        "#gaming"
+        "#streamermoments"
       ],
-      "page_url": "https://mbai-group.com/clips#clip-2",
-      "video_url": "https://mbai-group.com/clips/clip-2.mp4",
-      "poster_url": "https://mbai-group.com/clips/clip-2.jpg"
+      "page_url": "https://mbai-group.com/clips#clip-10",
+      "video_url": "https://mbai-group.com/clips/clip-10.mp4",
+      "poster_url": "https://mbai-group.com/clips/clip-10.jpg"
     },
     {
       "id": "clip-7",
@@ -118,11 +118,49 @@
       "poster_url": "https://mbai-group.com/clips/clip-4.jpg"
     },
     {
+      "id": "clip-11",
+      "title": "Jynxzi panics during insane GTA police chase",
+      "streamer": "jynxzi",
+      "game": "GTA 6",
+      "score": 8.5,
+      "duration_sec": 18,
+      "caption": "Jynxzi completely loses his mind trying to escape a brutal police blockade. Pure chaos!",
+      "tags": [
+        "#gta",
+        "#jynxzi",
+        "#gaming",
+        "#funny",
+        "#gta6"
+      ],
+      "page_url": "https://mbai-group.com/clips#clip-11",
+      "video_url": "https://mbai-group.com/clips/clip-11.mp4",
+      "poster_url": "https://mbai-group.com/clips/clip-11.jpg"
+    },
+    {
+      "id": "clip-14",
+      "title": "DDG pulls off the craziest rooftop parkour jump in GTA 6!",
+      "streamer": "ddg",
+      "game": "GTA 6",
+      "score": 8.5,
+      "duration_sec": 29,
+      "caption": "DDG barely clears this insane high-rise balcony gap in GTA 6 and the new phone UI is so clean.",
+      "tags": [
+        "#gta6",
+        "#gta6gameplay",
+        "#ddg",
+        "#parkour",
+        "#gaming"
+      ],
+      "page_url": "https://mbai-group.com/clips#clip-14",
+      "video_url": "https://mbai-group.com/clips/clip-14.mp4",
+      "poster_url": "https://mbai-group.com/clips/clip-14.jpg"
+    },
+    {
       "id": "clip-9",
       "title": "GTA V RP | زاك يتفاجأ بهدية كبيرة من الفاميلي",
       "streamer": "zackponch",
       "game": "GTA V RP",
-      "score": 8.0,
+      "score": 8,
       "duration_sec": 55,
       "caption": "تفاجأ بهدية تعبوا عليها لأيام! وش رأيك بوقفة الشباب مع بعض؟",
       "tags": [
@@ -171,6 +209,44 @@
       "page_url": "https://mbai-group.com/clips#clip-6",
       "video_url": "https://mbai-group.com/clips/clip-6.mp4",
       "poster_url": "https://mbai-group.com/clips/clip-6.jpg"
+    },
+    {
+      "id": "clip-17",
+      "title": "GTA 6 Streamer Flips Car on Highway, Escapes, Then Hijacks a Cop SUV",
+      "streamer": "kaicenatlive",
+      "game": "GTA 6",
+      "score": 7.5,
+      "duration_sec": 36,
+      "caption": "Kai Cenat rolls his car off a highway bridge, walks away from the wreck, and steals a police SUV mid-shootout. GTA 6 chaos is unmatched.",
+      "tags": [
+        "#gta6",
+        "#kaicenat",
+        "#gaming",
+        "#twitchclips",
+        "#gtavi"
+      ],
+      "page_url": "https://mbai-group.com/clips#clip-17",
+      "video_url": "https://mbai-group.com/clips/clip-17.mp4",
+      "poster_url": "https://mbai-group.com/clips/clip-17.jpg"
+    },
+    {
+      "id": "clip-19",
+      "title": "GTA 6 Streamer Gets Attacked by Seagulls, Runs Into an Alligator",
+      "streamer": "ddg",
+      "game": "GTA 6",
+      "score": 7,
+      "duration_sec": 29,
+      "caption": "ddg got jumped by GTA 6 seagulls, screamed, and sprinted straight into the water... right into an alligator. Nowhere was safe.",
+      "tags": [
+        "#GTA6",
+        "#GTAVI",
+        "#ddg",
+        "#streamerreactions",
+        "#gamingfunny"
+      ],
+      "page_url": "https://mbai-group.com/clips#clip-19",
+      "video_url": "https://mbai-group.com/clips/clip-19.mp4",
+      "poster_url": "https://mbai-group.com/clips/clip-19.jpg"
     }
   ]
 }

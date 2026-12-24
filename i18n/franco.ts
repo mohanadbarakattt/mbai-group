@@ -15,6 +15,7 @@ const franco: Dict = {
     process: 'Shoghlana',
     demos: 'Demos',
     clips: 'Clips',
+    openSource: 'Open Source',
     contact: 'Kalemna',
     ourStory: "2essetna",
     bookCall: 'Kalemna',

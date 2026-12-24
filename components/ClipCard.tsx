@@ -41,11 +41,13 @@ const ClipCard: React.FC<{ clip: Clip; showCaption?: boolean }> = ({ clip, showC
             </span>
           </button>
         )}
-        <span className="absolute top-3 left-3 inline-flex items-center gap-1 px-2 py-1 rounded-full text-[11px] font-bold bg-black/60 text-white backdrop-blur pointer-events-none">
-          <Flame size={12} className="text-[#f4a261]" /> {clip.score.toFixed(1)}
-        </span>
+        {clip.score !== undefined && (
+          <span className="absolute top-3 left-3 inline-flex items-center gap-1 px-2 py-1 rounded-full text-[11px] font-bold bg-black/60 text-white backdrop-blur pointer-events-none">
+            <Flame size={12} className="text-[#f4a261]" /> {clip.score.toFixed(1)}
+          </span>
+        )}
         <span className="absolute top-3 right-3 px-2 py-1 rounded-full text-[11px] font-semibold bg-black/60 text-white backdrop-blur pointer-events-none">
-          0:{String(clip.durationSec).padStart(2, '0')}
+          {Math.floor(clip.durationSec / 60)}:{String(clip.durationSec % 60).padStart(2, '0')}
         </span>
       </div>
       <div className="p-4 flex flex-col gap-2 flex-grow">

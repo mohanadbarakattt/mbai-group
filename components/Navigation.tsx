@@ -110,6 +110,7 @@ const Navigation: React.FC = () => {
     { id: 'ventures', name: dict.nav.ventures, href: '/#ventures', sectionId: 'ventures' },
     { id: 'demos', name: dict.nav.demos, href: '/#demos', sectionId: 'demos' },
     { id: 'clips', name: dict.nav.clips, href: '/clips', isExternal: true },
+    { id: 'open-source', name: dict.nav.openSource, href: '/open-source', isExternal: true },
     { id: 'process', name: dict.nav.process, href: '/#how-we-work', sectionId: 'how-we-work' },
     { id: 'contact', name: dict.nav.contact, href: '/#contact', sectionId: 'contact' },
     { id: 'our-story', name: dict.nav.ourStory, href: '/about', isExternal: true },
@@ -152,7 +153,7 @@ const Navigation: React.FC = () => {
           <span className="hidden lg:inline-flex"><Logo size={30} withWordmark /></span>
         </a>
 
-        <div className="hidden md:flex items-center gap-2 lg:gap-6 min-w-0">
+        <div className="hidden xl:flex items-center gap-6 min-w-0">
           {navLinks.map((link) =>
             'isExternal' in link && link.isExternal ? (
               <Link key={link.id} href={link.href}
@@ -178,13 +179,13 @@ const Navigation: React.FC = () => {
           </a>
         </div>
 
-        <button className="md:hidden text-[#f1f5f4]" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} aria-label="Menu">
+        <button className="xl:hidden text-[#f1f5f4]" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} aria-label="Menu">
           {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
 
       {isMobileMenuOpen && (
-        <div className="md:hidden absolute top-full mt-2 inset-x-0 glass-strong rounded-2xl">
+        <div className="xl:hidden absolute top-full mt-2 inset-x-0 glass-strong rounded-2xl">
           <div className="flex flex-col py-4 px-6 gap-4">
             {navLinks.map((link) =>
               'isExternal' in link && link.isExternal ? (

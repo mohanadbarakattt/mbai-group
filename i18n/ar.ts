@@ -13,6 +13,7 @@ const ar: Dict = {
     process: 'طريقة العمل',
     demos: 'التجارب التفاعلية',
     clips: 'المقاطع',
+    openSource: 'مفتوح المصدر',
     contact: 'تواصل معنا',
     ourStory: 'قصتنا',
     bookCall: 'تواصل معنا',

@@ -59,6 +59,7 @@ const IbniPage = lazy(() => import('./pages/ventures/IbniPage'));
 const TutPage = lazy(() => import('./pages/ventures/TutPage'));
 const Be3lyPage = lazy(() => import('./pages/ventures/Be3lyPage'));
 const ClipsPage = lazy(() => import('./pages/ClipsPage'));
+const OpenSourcePage = lazy(() => import('./pages/OpenSourcePage'));
 const PrivacyPolicy = lazy(() => import('./components/legal/PrivacyPolicy'));
 const TermsOfService = lazy(() => import('./components/legal/TermsOfService'));
 
@@ -155,6 +156,9 @@ function App() {
             </Route>
             <Route path="/clips">
               <Suspense fallback={<PageLoader />}><ClipsPage /></Suspense>
+            </Route>
+            <Route path="/open-source">
+              <Suspense fallback={<PageLoader />}><OpenSourcePage /></Suspense>
             </Route>
             <Route path="/privacy">
               <Suspense fallback={<PageLoader />}><PrivacyPolicy /></Suspense>

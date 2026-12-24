@@ -46,6 +46,7 @@ export interface Dict {
     process: string;
     demos: string;
     clips: string;
+    openSource: string;
     contact: string;
     ourStory: string;
     bookCall: string;
