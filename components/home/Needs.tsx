@@ -30,7 +30,7 @@ const Needs: React.FC = () => {
   };
 
   return (
-    <section id="services" className="wrap block">
+    <section id="services" className="wrap band">
       <h2>{needs.heading}</h2>
       <p className="lede">{needs.sub}</p>
       <div className="needs">

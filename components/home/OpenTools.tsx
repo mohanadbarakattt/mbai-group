@@ -6,7 +6,7 @@ import { useHome } from '../../i18n/home';
 const OpenTools: React.FC = () => {
   const { open } = useHome();
   return (
-    <section id="projects" className="wrap block">
+    <section id="projects" className="wrap band">
       <div className="split-head">
         <div><h2>{open.heading}</h2><p className="lede">{open.sub}</p></div>
         <Link href="/open-source" className="textlink">{open.all}</Link>

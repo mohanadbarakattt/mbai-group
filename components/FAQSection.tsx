@@ -6,7 +6,7 @@ import { useHome } from '../i18n/home';
 const FAQSection: React.FC = () => {
   const { faq } = useHome();
   return (
-    <section id="faq" className="wrap block faq">
+    <section id="faq" className="wrap band faq">
       <h2>{faq.heading}</h2>
       <div>
         {faq.items.map((item) => (

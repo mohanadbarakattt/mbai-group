@@ -4,23 +4,23 @@ import { Brain, Users, Cpu, Shield } from "lucide-react";
 const pillars = [
   {
     icon: Cpu,
-    title: "AI-Powered Precision",
-    desc: "Custom agents built for your exact market and criteria \u2014 not generic tools.",
+    title: "Fast",
+    desc: "An answer in seconds, day and night.",
   },
   {
     icon: Users,
-    title: "Human Reliability",
-    desc: "Real conversations with trained professionals that build trust and close deals.",
+    title: "Bilingual",
+    desc: "Arabic and English in the same agent.",
   },
   {
     icon: Brain,
-    title: "Information Expertise",
-    desc: "Built by an ex-xAI specialist \u2014 data processing at the core of every decision.",
+    title: "Built for you",
+    desc: "Your services, your prices and your questions.",
   },
   {
     icon: Shield,
-    title: "Done-For-You",
-    desc: "No setup burden, no team management \u2014 we run the entire operation for you.",
+    title: "Done for you",
+    desc: "We build it, test it and look after it.",
   },
 ];
 
@@ -46,13 +46,13 @@ export function About() {
             </h3>
             <div className="space-y-5 text-muted-foreground leading-relaxed">
               <p>
-                LEADS is a product of <a href="https://mbai-group.com" target="_blank" rel="noopener noreferrer" className="font-bold text-foreground hover:text-primary transition-colors">MBAI Solutions</a>, led by a CEO with a background at <strong className="text-foreground">xAI</strong> — specializing in information management and intelligent automation.
+                AutoLeadss is a product of <a href="https://mbai-group.com" target="_blank" rel="noopener noreferrer" className="font-bold text-foreground hover:text-primary transition-colors">MBAI Solutions</a>, led by a CEO with a background at <strong className="text-foreground">xAI</strong>.
               </p>
               <p>
-                That experience showed us a clear gap in real estate: AI is exceptional at finding, organizing, and tracking leads — but when it comes to actually speaking to people, nothing beats a skilled human voice.
+                Many local businesses pay for ads and then answer the messages hours later. By then the customer has asked someone else.
               </p>
               <p>
-                So we built the system that combines both. Our AI agents handle everything data-related — sourcing, tracking, documenting — while professional cold callers based in Egypt handle every conversation. The result is a high-efficiency, high-trust operation at a fraction of in-house cost.
+                So we build an agent that answers right away, asks the right questions and books the visit, and leaves your team the customers who are ready.
               </p>
             </div>
 

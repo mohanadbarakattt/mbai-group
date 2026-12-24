@@ -40,7 +40,7 @@ const franco: Dict = {
     heading2: '5 mashari3.',
     heading3: 'Hadaf wa7ed.',
     intro:
-      'Kol sharika fel group betwage2 moshkela MENA: growth done-for-you lel businesses el ma7alleya, AI travel guide le Masr be masader, AI app builder beyetkalem masry, AI studio masry lel video wel sowar, w affiliate social selling.',
+      'Kol sharika fel group betwage2 moshkela MENA: AI agents 3ala WhatsApp lel businesses el ma7alleya, AI travel guide le Masr be masader, online stores b orders 3ala WhatsApp, AI studio masry lel video wel sowar, w affiliate social selling.',
     statusLive: 'Live',
     statusPreview: 'Preview',
     statusComingSoon: '2orayeb',
@@ -50,18 +50,18 @@ const franco: Dict = {
     whyItMatters: 'Leh da mohem',
     items: {
       ibni: {
-        tagline: 'AI App Builder',
+        tagline: 'Online Store · WhatsApp Orders · 7agz',
         description:
-          'IBNI (ya3ni "ebni") bey7awel gomla wa7da le app 7a2i2i b kodo w database bta3o. Ekteb fekretak bel masry aw Franco aw English, w Ibni beye5atat w yekteb el code w yegarabo w yesala7 elly ye2a3 w yenshoro 3ala link bta3ak. Preview free, w el paid plans betzawed backend w database 7a2i2eya be as3ar bel geneh.',
+          'IBNI (ya3ni "ebni") beyeddy el seller el masry store w saf7et 7agz men gher code. El zeboon beyotlob men link wa7ed, w el order beyewsal 3ala WhatsApp, w el daf3 cash aw InstaPay aw wallet men gher 3omola.',
         interpretation:
-          'Software lel founders el masreyeen elly mesh beybarmego: e7kiha zay ma betetkalem, wel code bta3ak.',
+          'El orders mesh hatdee3 ben el messages w el comments.',
       },
       autoleadss: {
-        tagline: 'Memberships · Websites · Ads · Leads',
+        tagline: 'AI WhatsApp Agents · Lead Pages',
         description:
-          'AutoLeadss howa dera3 el growth done-for-you fe MB AI Group: membership systems lel businesses el metkarrara fe Masr (storefront, daf3 mo2addam 3ala account el tager, QR passes, redemption, dashboard), design w rebuild lel websites wel online stores, ads management, w lead generation bel AI.',
+          'AutoLeadss beyebni AI agents 3ala WhatsApp beyrodo 3ala kol inquiry fi sawany bel 3arabi w English, yes2alo el as2ela el sa7, ye7gezo el ma3ad, w yetab3o ma3 elly ma7agazsh. W kaman lead pages lel ads w membership storefronts.',
         interpretation:
-          'Partner wa7ed lel storefront wel site wel ads wel leads, wel tager beyemlek el build wel data.',
+          'Lel 3eyadat w el real estate w el beauty fi Masr w el Khaleeg.',
       },
       virlo: {
         tagline: 'Studio Masry lel Video wel Sowar bel AI',

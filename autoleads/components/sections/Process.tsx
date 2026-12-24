@@ -4,46 +4,46 @@ import { Database, BarChart3, FileSpreadsheet, Settings2, GraduationCap, FileTex
 const techCards = [
   {
     icon: Database,
-    title: "Real Estate Data Sourcing",
-    desc: "AI agents tap publicly available real estate databases, MLS listings, county records, and investor activity to build a continuously refreshed lead pool. Data is filtered by your custom criteria — property type, location, equity position, ownership status.",
+    title: "Instant replies",
+    desc: "Every WhatsApp inquiry gets an answer in seconds, day or night, in Arabic or English.",
   },
   {
     icon: BarChart3,
-    title: "Lead Scoring & Qualification",
-    desc: "Each lead is automatically scored based on behavioral signals, ownership tenure, property equity, and market indicators. Only high-probability prospects reach your calling team — no junk leads, no wasted calls.",
+    title: "The right questions",
+    desc: "The agent asks what your team would ask, such as budget, timing and the service they need.",
   },
   {
     icon: FileSpreadsheet,
-    title: "Automated Pipeline Tracking",
-    desc: "AI agents instantly log every qualified lead into structured tracking spreadsheets — name, contact info, property address, estimated equity, and follow-up stage — all updated in real time so your pipeline is always clean and current.",
+    title: "Booking",
+    desc: "It offers open times and books the appointment or viewing in the same chat.",
   },
   {
     icon: Settings2,
-    title: "Continuous Optimization",
-    desc: "Agents are monitored and re-tuned monthly based on conversion data. Markets producing more deals get more resources; underperforming criteria are adjusted automatically. Your system gets smarter every month.",
+    title: "Follow-up",
+    desc: "People who did not book hear from it again, politely.",
   },
 ];
 
 const humanSteps = [
   {
     icon: GraduationCap,
-    label: "Trained by the CEO",
-    desc: "Each caller goes through a custom onboarding built around your market, your value proposition, and real estate objections specific to your geography.",
+    label: "You get the summary",
+    desc: "Each lead reaches your team with their answers, so nobody asks twice.",
   },
   {
     icon: FileText,
-    label: "Custom Scripts for Your Market",
-    desc: "We don't use generic cold call scripts. Every market gets a custom script written and refined by the CEO — covering intro, pitch, qualification, objection handling, and booking.",
+    label: "Reminders go out",
+    desc: "The customer gets a reminder and your location before the visit.",
   },
   {
     icon: PhoneCall,
-    label: "Daily Calls from AI-Sourced Leads",
-    desc: "Callers work each day through the AI-generated pipeline. Every call is recorded and logged. No lead goes untouched — our team keeps the pressure consistent.",
+    label: "Your ads have a home",
+    desc: "A lead page explains the offer and sends people to WhatsApp.",
   },
   {
     icon: CalendarCheck,
-    label: "Meetings on Your Calendar",
-    desc: "Qualified appointments are booked directly onto your calendar. You receive a daily summary of calls made, interest generated, and meetings scheduled.",
+    label: "Your visits are booked",
+    desc: "The day starts with a list of appointments instead of a list of missed messages.",
   },
 ];
 
@@ -52,25 +52,25 @@ const processSteps = [
     number: "01",
     title: "Get Started",
     badge: "Day 0",
-    desc: "Message us by email or WhatsApp with what you sell, who your customers are and what you want to grow. Takes under 10 minutes.",
+    desc: "Message us by email or WhatsApp with what you sell, who your customers are and what they usually ask.",
   },
   {
     number: "02",
     title: "We Send a Plan",
-    badge: "24\u201348 Hours",
-    desc: "We reply with a plan and a quote. Once you approve it, your project is opened and assigned to the build team.",
+    badge: "24 to 48 hours",
+    desc: "We reply with a plan and a quote. Work starts once you approve it.",
   },
   {
     number: "03",
-    title: "Strategy Session",
-    badge: "Scheduled via Calendly",
-    desc: "A one-on-one call with CEO Mohanad Barakat to map out your target market, ideal client profile, lead criteria, and calling scripts. Your contract is finalized here.",
+    title: "We Build and Test",
+    badge: "With you",
+    desc: "We write the questions and answers with you, then test the agent on real cases from your business.",
   },
   {
     number: "04",
     title: "Go Live",
-    badge: "30 Days from Payment",
-    desc: "Your AI agents go live, your calling team is briefed, and your pipeline opens. Expect your first leads within 24 hours of launch. From here, we run everything.",
+    badge: "10 working days to 6 weeks",
+    desc: "A lead page takes 10 working days, an AI WhatsApp agent about 3 weeks and the full system 5 to 6 weeks.",
   },
 ];
 
@@ -99,25 +99,25 @@ export function Process() {
             className="text-3xl md:text-5xl font-display font-bold text-foreground mb-6 leading-tight"
           >
             A Complete System.{" "}
-            <span className="accent-gradient-text">Built to Perform.</span>
+            <span className="accent-gradient-text">From ad to booking.</span>
           </motion.h3>
           <motion.p
             variants={{ hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5 } } }}
             className="text-muted-foreground text-lg leading-relaxed"
           >
-            AI handles the data. Humans handle the conversations. Here's exactly how every piece fits together to fill your pipeline month after month.
+            Someone sees your ad, writes to you and gets an answer right away. Here is each step.
           </motion.p>
         </motion.div>
 
         <div className="mb-24">
           <div className="flex items-center gap-3 mb-8">
             <div className="text-xs font-bold uppercase tracking-widest text-blue-600 bg-blue-500/10 border border-blue-500/15 rounded-full px-4 py-1.5">
-              The Technology
+              In the chat
             </div>
             <div className="flex-1 h-px bg-gradient-to-r from-border to-transparent"></div>
           </div>
           <p className="text-muted-foreground text-base leading-relaxed max-w-3xl mb-10">
-            Our custom AI agents are purpose-built for real estate lead generation. They don't just scrape data — they source, score, organize, and optimize your entire pipeline automatically.
+            What the agent does from the first message to the booking.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {techCards.map((card, index) => (
@@ -142,12 +142,12 @@ export function Process() {
         <div className="mb-24">
           <div className="flex items-center gap-3 mb-8">
             <div className="text-xs font-bold uppercase tracking-widest text-emerald-600 bg-emerald-500/10 border border-emerald-500/15 rounded-full px-4 py-1.5">
-              The Human Layer
+              For your team
             </div>
             <div className="flex-1 h-px bg-gradient-to-r from-border to-transparent"></div>
           </div>
           <p className="text-muted-foreground text-base leading-relaxed max-w-3xl mb-10">
-            AI finds the leads — but it takes a real person to build trust, handle objections, and close a meeting. Our professional cold callers in Egypt are trained, scripted, and managed by the CEO personally.
+            The agent handles the first conversation. Your people handle the customer.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             {humanSteps.map((step, index) => (
@@ -179,7 +179,7 @@ export function Process() {
             <div className="flex-1 h-px bg-gradient-to-r from-border to-transparent"></div>
           </div>
           <p className="text-muted-foreground text-base leading-relaxed max-w-3xl mb-10">
-            From first payment to a fully operational pipeline in 30 days. Four clear steps — no ambiguity, no delays.
+            Four steps, and you know the price before we start.
           </p>
 
           <div className="max-w-3xl mx-auto">
@@ -219,16 +219,16 @@ export function Process() {
           className="max-w-2xl mx-auto text-center bg-card border border-border rounded-2xl p-8 shadow-sm"
         >
           <p className="text-foreground font-display font-bold text-xl mb-3">
-            This is what's waiting on the other side.
+            Answer every lead.
           </p>
           <p className="text-muted-foreground mb-6">
-            A fully built, fully managed lead operation — running 24/7 while you focus on closing deals.
+            Tell us about your business and we will send you a plan and a price.
           </p>
           <a
             href="#contact"
             className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-primary text-primary-foreground font-semibold text-base hover:bg-primary/90 transition-all duration-300 shadow-md hover:shadow-lg"
           >
-            Book Your Strategy Call
+            Get a quote
             <ArrowRight className="w-5 h-5" />
           </a>
         </motion.div>

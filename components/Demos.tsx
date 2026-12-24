@@ -2,7 +2,7 @@ import React, { lazy, Suspense, useCallback, useEffect, useRef, useState } from 
 import { Link } from 'wouter';
 import {
   X, ExternalLink, ArrowUpRight, ChevronLeft, ChevronRight, Zap, Loader2,
-  Mic, FileText, LineChart, Languages, MapPin, CreditCard, Clapperboard, Hammer, MessageCircle,
+  Mic, FileText, LineChart, Languages, MapPin, CreditCard, Clapperboard, Store, MessageCircle,
 } from 'lucide-react';
 import { useI18n } from '../i18n';
 import { useHome } from '../i18n/home';
@@ -41,15 +41,15 @@ const ENTRIES: Entry[] = [
   {
     id: 'autoleads',
     title: 'AutoLeadss',
-    subtitle: 'Memberships, Websites, Ads & Lead Gen',
-    blurb: 'Done-for-you growth for local businesses: membership systems with QR passes and an owner dashboard, website design and rebuilds, ads management, and AI-assisted lead generation. Example work: the Lash Cartel store.',
-    tags: ['Memberships', 'Websites', 'Ads'],
+    subtitle: 'AI WhatsApp Agents and Lead Pages',
+    blurb: 'AI WhatsApp agents that reply to every inquiry in seconds, in Arabic and English, ask the right questions and book the visit. Lead pages for ads and membership storefronts too.',
+    tags: ['WhatsApp', 'AI Agents', 'Lead Pages'],
     accent: '#0b6b5e',
     icon: <Zap size={22} />,
     status: 'Live',
     externalUrl: 'https://autoleadss.com',
     thumbnail: '/thumbnails/cards/autoleads.webp',
-    interpretation: 'One partner for storefront, site, ads and leads, with 200+ leads delivered across three markets.',
+    interpretation: 'For clinics, real estate and beauty businesses in Egypt and the Gulf.',
   },
   {
     id: 'virlo',
@@ -59,27 +59,27 @@ const ENTRIES: Entry[] = [
     tags: ['Generative Video', 'Franco-Arabic', 'Studio'],
     accent: '#0b6b5e',
     icon: <Clapperboard size={22} />,
-    status: 'Preview',
+    status: 'Live',
     demo: VirloDemo,
     pageUrl: '/virlo',
-    externalUrl: 'https://virlo-studio.vercel.app',
+    externalUrl: 'https://virlo.studio',
     thumbnail: '/thumbnails/cards/virlo.webp',
     interpretation: 'Frontier generative media tuned for Egyptian dialect and culture.',
   },
   {
     id: 'ibni',
     title: 'IBNI',
-    subtitle: 'The AI App Builder',
-    blurb: 'Write your idea in Masri, Franco or English and Ibni plans it, writes the code, tests it and publishes a real app with its own database on your link. Try the live preview, or the on-site concept below.',
-    tags: ['Codegen', 'Arabic', 'No-Code'],
+    subtitle: 'Online Store with WhatsApp Orders',
+    blurb: 'An online store and booking page for Egyptian sellers, no code needed. Customers order from one link and the order reaches the seller on WhatsApp, with cash, InstaPay or wallet payment. Fill the example basket below to see the message.',
+    tags: ['Online Store', 'WhatsApp', 'Bookings'],
     accent: '#0b6b5e',
-    icon: <Hammer size={22} />,
-    status: 'Preview',
+    icon: <Store size={22} />,
+    status: 'Live',
     demo: IbniDemo,
     pageUrl: '/ibni',
-    externalUrl: 'https://ibni-v2.vercel.app',
+    externalUrl: 'https://ibni.app',
     thumbnail: '/thumbnails/cards/ibni.webp',
-    interpretation: 'Software creation in the language Egyptian founders actually type.',
+    interpretation: 'Orders stop getting lost in messages and comments.',
   },
   {
     id: 'tut',
@@ -303,7 +303,7 @@ const Demos: React.FC = () => {
   const Demo = entry?.demo;
 
   return (
-    <section id="demos" className="block">
+    <section id="demos" className="band">
       <div className="wrap split-head">
         <div><h2>{copy.demos.heading}</h2><p className="lede">{copy.demos.sub}</p></div>
         <div className="show-controls">

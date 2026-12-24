@@ -24,7 +24,7 @@ export function Contact() {
           </h3>
           <p className="text-muted-foreground text-lg mb-10 leading-relaxed">
             Tell us about your business: what you sell, who your customers are and what you want to grow.
-            We'll reply with a plan and a quote for memberships, a website, ads or lead generation.
+            We'll reply with a plan and a quote for an AI WhatsApp agent, a lead page or both.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">

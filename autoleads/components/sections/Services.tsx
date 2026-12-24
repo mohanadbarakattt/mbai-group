@@ -6,16 +6,16 @@ const layers = [
     layer: "Build",
     layerColor: "text-blue-600",
     services: [
-      { icon: Bot, step: "01", title: "Membership systems", description: "We turn a repeat service into an owned membership product: a premium subscription storefront, upfront payment through the merchant's own provider account, customer QR passes, staff redemption in seconds and a focused owner dashboard. Arabic and English, installable as a PWA.", highlight: "Sell the month upfront." },
-      { icon: FileSpreadsheet, step: "02", title: "Website design & rebuilds", description: "New sites and rebuilds of slow or dated ones: brand-led design, online stores with checkout, local SEO foundations, and a clean handover of the domain, accounts and code.", highlight: "Example: Lash Cartel store." },
+      { icon: Bot, step: "01", title: "AI WhatsApp agent", description: "Replies to every inquiry in seconds in Arabic and English, asks qualifying questions and books the appointment or viewing.", highlight: "About 3 weeks to build." },
+      { icon: FileSpreadsheet, step: "02", title: "Lead pages", description: "One focused page for your ads that explains the offer and sends people straight to WhatsApp.", highlight: "Ready in 10 working days." },
     ],
   },
   {
     layer: "Grow",
     layerColor: "text-emerald-600",
     services: [
-      { icon: Phone, step: "03", title: "Ads management", description: "Campaign setup and ongoing management that sends traffic to the storefront or site we built, so the offer, the page and the ad tell the same story.", highlight: "One partner from ad to checkout." },
-      { icon: Bot, step: "04", title: "AI-assisted lead generation", description: "The original AutoLeadss capability: AI agents source and organise market-specific leads into a live tracking sheet, and a bilingual team qualifies them and books meetings.", highlight: "200+ leads delivered across 3 markets." },
+      { icon: Phone, step: "03", title: "Follow-up", description: "Gets back to people who asked but did not book, so a good lead does not go cold.", highlight: "Part of the full system." },
+      { icon: Bot, step: "04", title: "Membership storefronts", description: "Turn a repeat service into a monthly package customers buy online and pay for upfront.", highlight: "Arabic and English." },
     ],
   },
 ];
@@ -59,7 +59,7 @@ export function Services() {
             variants={itemVariants}
             className="text-muted-foreground text-lg leading-relaxed"
           >
-            Build the product your customers buy every month, the site they buy it on, and the ads and leads that bring them in.
+            Bring people in with a clear page, answer them right away and book the visit.
           </motion.p>
         </motion.div>
 

@@ -1,84 +1,60 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Hammer, Check, Loader2, Terminal, Smartphone } from 'lucide-react';
+import React, { useState } from 'react';
+import { MessageCircle, Minus, Plus, Store } from 'lucide-react';
 
-const STEPS = ['Understanding your idea…', 'Designing the data model…', 'Generating the interface…', 'Wiring the AI logic…', 'Deploying preview…'];
-const SUGGESTIONS = ['A booking app for my barbershop in Arabic & English', 'A dashboard that tracks my store\'s daily sales', 'A landing page for my agency with a lead form'];
+const ITEMS = [
+  { id: 'bag', name: 'Canvas bag', price: 450, colour: '#f59e6c' },
+  { id: 'scarf', name: 'Cotton scarf', price: 220, colour: '#8fb8f0' },
+  { id: 'candle', name: 'Oud candle', price: 180, colour: '#f2c84b' },
+];
+const PAY = ['Cash on delivery', 'InstaPay', 'Wallet'];
 
+/** Example shop: fill the basket and see the order message the seller would receive. Nothing is sent. */
 const IbniDemo: React.FC = () => {
-  const [prompt, setPrompt] = useState('');
-  const [phase, setPhase] = useState<'idle' | 'building' | 'done'>('idle');
-  const [step, setStep] = useState(0);
-  const timer = useRef<ReturnType<typeof setInterval> | null>(null);
-
-  const build = (text?: string) => {
-    const p = (text ?? prompt).trim();
-    if (!p || phase === 'building') return;
-    setPrompt(p); setPhase('building'); setStep(0);
-    timer.current = setInterval(() => {
-      setStep((s) => {
-        if (s >= STEPS.length - 1) { if (timer.current) clearInterval(timer.current); setTimeout(() => setPhase('done'), 500); return s; }
-        return s + 1;
-      });
-    }, 850);
-  };
-
-  useEffect(() => () => { if (timer.current) clearInterval(timer.current); }, []);
+  const [qty, setQty] = useState<Record<string, number>>({ bag: 1 });
+  const [pay, setPay] = useState(PAY[0]);
+  const [sent, setSent] = useState(false);
+  const change = (id: string, by: number) => { setSent(false); setQty((q) => ({ ...q, [id]: Math.max(0, Math.min(9, (q[id] || 0) + by)) })); };
+  const lines = ITEMS.filter((i) => qty[i.id]);
+  const total = lines.reduce((sum, i) => sum + i.price * qty[i.id], 0);
 
   return (
-    <div className="w-full h-full grid md:grid-cols-2 text-[#e8ecf4]" style={{ background: '#0a0e17' }}>
-      <div className="p-5 border-b md:border-b-0 md:border-r" style={{ borderColor: 'rgba(255,255,255,0.08)', background: '#0d1220' }}>
-        <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#5b6478]">What should IBNI build?</label>
-        <textarea value={prompt} onChange={(e) => setPrompt(e.target.value)}
-          placeholder="e.g. A booking app for my barbershop…" rows={2}
-          className="mt-2 w-full rounded-xl p-3.5 text-sm resize-none focus:outline-none"
-          style={{ background: '#111726', border: '1px solid rgba(255,255,255,0.08)', color: '#e8ecf4' }} />
-        <button onClick={() => build()} disabled={phase === 'building' || !prompt.trim()}
-          className="btn-primary mt-2.5 w-full py-2.5 rounded-lg font-semibold text-sm disabled:opacity-40 flex items-center justify-center gap-2">
-          {phase === 'building' ? <><Loader2 size={15} className="animate-spin" /> Building…</> : <>⚡ Build my app</>}
-        </button>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {SUGGESTIONS.map((s) => (
-            <button key={s} onClick={() => build(s)} className="text-[11px] px-2.5 py-1.5 rounded-full text-[#8b93a7] hover:text-white transition-colors text-left"
-              style={{ background: '#111726', border: '1px solid rgba(255,255,255,0.08)' }}>{s}</button>
+    <div className="w-full h-full grid md:grid-cols-2 text-[#0f201c]" style={{ background: '#fff8ec' }}>
+      <div className="p-5">
+        <p className="flex items-center gap-2 font-semibold"><Store size={18} aria-hidden /> Layla Boutique</p>
+        <p className="text-sm text-[#4d5f59]">Example shop. What your customer sees.</p>
+        <ul className="mt-4 space-y-2">
+          {ITEMS.map((i) => (
+            <li key={i.id} className="flex items-center gap-3 rounded-lg bg-white p-2.5">
+              <span className="h-11 w-11 rounded-md shrink-0" style={{ background: i.colour }} aria-hidden />
+              <span className="flex-1 text-sm"><strong className="block font-medium">{i.name}</strong>EGP {i.price}</span>
+              <button type="button" aria-label={`Remove one ${i.name}`} onClick={() => change(i.id, -1)} className="h-9 w-9 grid place-items-center rounded-md border border-[#d6ddd6]"><Minus size={14} /></button>
+              <span className="w-4 text-center text-sm" aria-live="polite">{qty[i.id] || 0}</span>
+              <button type="button" aria-label={`Add one ${i.name}`} onClick={() => change(i.id, 1)} className="h-9 w-9 grid place-items-center rounded-md border border-[#d6ddd6]"><Plus size={14} /></button>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Payment">
+          {PAY.map((p) => (
+            <button key={p} type="button" aria-pressed={pay === p} onClick={() => { setPay(p); setSent(false); }}
+              className={`px-3 py-2 rounded-md text-sm border ${pay === p ? 'bg-[#0f201c] text-white border-[#0f201c]' : 'bg-white border-[#d6ddd6]'}`}>{p}</button>
           ))}
         </div>
-        {phase !== 'idle' && (
-          <div className="mt-4 rounded-xl p-3.5 font-mono text-xs space-y-2" style={{ background: '#05070d', border: '1px solid rgba(255,255,255,0.06)' }}>
-            <p className="text-[#5b6478] flex items-center gap-2"><Terminal size={12} /> ibni build</p>
-            {STEPS.map((s, i) => (
-              <p key={s} className={`flex items-center gap-2 transition-opacity duration-300 ${i <= step ? 'opacity-100' : 'opacity-0'}`}>
-                {i < step || phase === 'done' ? <Check size={12} className="text-emerald-400" /> : <Loader2 size={12} className="text-[#8b93a7] animate-spin" />}
-                <span className={i < step || phase === 'done' ? 'text-emerald-400' : 'text-[#c7cede]'}>{s}</span>
-              </p>
-            ))}
-            {phase === 'done' && <p className="text-emerald-400 font-bold pt-1">✓ Preview ready in 4.3s</p>}
-          </div>
-        )}
+        <button type="button" disabled={!total} onClick={() => setSent(true)} className="btn-primary mt-4 w-full min-h-12 rounded-md flex items-center justify-center gap-2 disabled:opacity-40">
+          <MessageCircle size={17} aria-hidden /> Order on WhatsApp · EGP {total}
+        </button>
       </div>
-      <div className="p-5 flex items-center justify-center min-h-[300px]" style={{ background: '#080b12' }}>
-        {phase === 'done' ? (
-          <div className="w-full max-w-[230px] rounded-[1.8rem] overflow-hidden reveal" style={{ border: '5px solid #1b2233', boxShadow: '0 0 40px -8px rgba(16,185,129,0.4)' }}>
-            <div className="px-4 py-3.5 text-white" style={{ background: 'linear-gradient(120deg,#059669,#10b981)' }}>
-              <p className="text-[10px] opacity-80">Generated by IBNI</p>
-              <p className="font-bold text-sm leading-tight mt-0.5 line-clamp-2">{prompt}</p>
+      <div className="p-5 flex flex-col min-h-[300px]" style={{ background: '#e4ddd3' }}>
+        <p className="text-sm text-[#4d5f59]">What lands on your phone.</p>
+        <div className="flex-1 flex items-center" aria-live="polite">
+          {sent ? (
+            <div className="reveal w-full max-w-[300px] rounded-lg rounded-tl-none bg-white p-4 text-sm leading-relaxed shadow-sm">
+              <strong className="font-semibold">New order</strong>
+              {lines.map((i) => <span key={i.id} className="flex justify-between gap-4"><span>{qty[i.id]} × {i.name}</span><span>EGP {i.price * qty[i.id]}</span></span>)}
+              <span className="mt-2 pt-2 border-t border-[#d6ddd6] flex justify-between font-semibold"><span>Total</span><span>EGP {total}</span></span>
+              <span className="block mt-2">Payment: {pay}<br />Address: 12 Example St, Assiut</span>
             </div>
-            <div className="p-3.5 space-y-2.5" style={{ background: '#0d1220' }}>
-              {[92, 68, 80].map((w, i) => (
-                <div key={i} className="rounded-lg p-2.5" style={{ border: '1px solid rgba(255,255,255,0.08)' }}>
-                  <div className="h-2 rounded mb-2" style={{ width: `${w}%`, background: 'rgba(16,185,129,0.4)' }} />
-                  <div className="h-2 rounded" style={{ width: `${w - 25}%`, background: 'rgba(255,255,255,0.08)' }} />
-                </div>
-              ))}
-              <div className="rounded-lg text-white text-center text-xs font-semibold py-2.5" style={{ background: '#10b981' }}>احجز الآن · Book now</div>
-            </div>
-          </div>
-        ) : (
-          <div className="text-center text-[#5b6478]">
-            <Smartphone size={38} className="mx-auto mb-3 opacity-50" />
-            <p className="text-sm">Your app preview appears here.</p>
-            <p className="text-xs mt-1 opacity-70">Type an idea and hit “Build my app”.</p>
-          </div>
-        )}
+          ) : <p className="text-[#4d5f59]">Pick a few items, then press the order button. This is a demo, so nothing is sent.</p>}
+        </div>
       </div>
     </div>
   );

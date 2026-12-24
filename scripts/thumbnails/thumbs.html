@@ -78,13 +78,12 @@ function autoleads() {
   box(0, 3, 1.9, 3.4, .5, .25, TEAL); // awning
   for (let i = 0; i < 5; i++) box(i * .68, 3.02, 1.9, .34, .5, .26, ['#FBF8F2','#E6DFD1','#D3CAB8']);
   box(.5, 3, 0, 1, .05, 1.5, GRAPH); box(2, 3, .6, 1.1, .05, .9, ['#BFE6E0','#9FD3CA','#86BDB4']);
-  // QR pass card lying flat
-  box(4.2, 4.6, 0, 3, 2, .12, PALE);
-  const q = [[1,1,1,0,1,0,1,1,1],[1,0,1,0,0,1,1,0,1],[1,1,1,0,1,1,1,1,1],[0,0,0,1,0,1,0,0,0],[1,0,1,1,1,0,1,1,0],[0,1,0,0,1,1,0,1,1],[1,1,1,0,0,1,1,0,1],[1,0,1,1,0,0,1,1,0],[1,1,1,0,1,0,1,0,1]];
-  q.forEach((row, j) => row.forEach((on, i) => on && poly([[4.45+i*.18,4.8+j*.18,.13],[4.61+i*.18,4.8+j*.18,.13],[4.61+i*.18,4.96+j*.18,.13],[4.45+i*.18,4.96+j*.18,.13]], INK)));
-  box(6.2, 4.85, .12, .7, .25, .02, TEAL); box(6.2, 5.3, .12, .5, .2, .02, LAV);
-  // phone (staff redemption)
-  box(8.2, 6, 0, .9, .25, 1.9, GRAPH); box(8.25, 6.25, .15, .8, .02, 1.6, ['#BFE6E0','#5FC3B4','#5FC3B4']);
+  // booking calendar lying flat
+  box(3.6, 4.4, 0, 3, 2.6, .12, PALE); box(3.6, 4.4, .12, 3, .5, .04, TEAL);
+  for (let j = 0; j < 4; j++) for (let i = 0; i < 6; i++) box(3.75 + i * .47, 5.08 + j * .46, .12, .36, .34, .02, (i === 3 && j === 1) ? CORAL : ['#E6DFD1', '#D3CAB8', '#D3CAB8']);
+  // phone: the WhatsApp agent
+  box(7.8, 5.6, 0, 1.7, .3, 3.1, GRAPH); box(7.92, 5.9, .2, 1.46, .02, 2.7, ['#DCEFEA','#DCEFEA','#DCEFEA']);
+  box(8.0, 5.93, 2.3, .8, .02, .3, PALE); box(8.4, 5.93, 1.65, .9, .02, .42, TEAL); box(8.0, 5.93, 1.15, .6, .02, .3, PALE); box(8.4, 5.93, .5, .9, .02, .42, TEAL);
   // ads growth bars (Isotype-ish)
   [[1.0,MUST],[1.8,MUST],[2.8,MUST]].forEach(([h,c],i)=>box(7.6+i*1.05, .4, 0, .8, .8, h, c));
   // website panel
@@ -100,16 +99,16 @@ function autoleads() {
     text(label, tx, ey - 8, '600 21px Jost', INK, { align: al, ls: 2.5, stroke: G, lw: 7 });
     text(sub, tx, ey + 20, '400 17px Jost', '#5E6870', { align: al, stroke: G, lw: 7 });
   };
-  pin([1.7, 1.5, 2.6], -150, -95, 'MEMBERSHIPS', 'subscription storefront');
-  pin([5.7, 5.6, .13], -180, 160, 'QR PASSES', 'scan at the counter');
-  pin([8.7, 6.1, 1.9], 120, 60, 'STAFF REDEMPTION', 'one tap per visit');
-  pin([9.7, .8, 2.8], 30, -110, 'ADS', 'paid campaigns');
-  pin([5.6, .3, 1.8], 40, -150, 'WEBSITES', 'design & rebuilds');
+  pin([1.7, 1.5, 2.6], -40, -110, 'YOUR BUSINESS', 'clinic, agency or salon');
+  pin([5.1, 6, .13], -150, 170, 'BOOKED', 'the visit or viewing');
+  pin([8.7, 5.75, 3.1], 90, 285, 'AI WHATSAPP AGENT', 'replies in seconds');
+  pin([9.7, .8, 2.8], 30, -110, 'ADS', 'bring people in');
+  pin([5.6, .3, 1.8], 40, -150, 'LEAD PAGE', 'built for your ads');
   // title + legend
-  text('AUTOLEADSS', 90, 200, '700 92px Jost', INK, { ls: 10 });
-  text('Memberships, websites, ads & lead gen', 94, 252, '500 30px Jost', '#5E6870');
-  text('for local businesses in Egypt', 94, 292, '500 30px Jost', '#5E6870');
-  [['#E0705A','THE BUSINESS'],['#2E9C8C','PASSES & PAYMENTS'],['#D9A93A','GROWTH'],['#A69AD6','WEB']].forEach(([c, l], i) => {
+  text('AUTOLEADSS', 90, 230, '700 84px Jost', INK, { ls: 8 });
+  text('AI WhatsApp agents and lead pages', 94, 284, '500 30px Jost', '#5E6870');
+  text('for clinics, real estate and beauty', 94, 324, '500 30px Jost', '#5E6870');
+  [['#E0705A','THE BUSINESS'],['#2E9C8C','REPLIES & BOOKINGS'],['#D9A93A','ADS'],['#A69AD6','LEAD PAGE']].forEach(([c, l], i) => {
     const y = 690 + i * 40; ctx.fillStyle = c; ctx.fillRect(96, y - 18, 22, 22); text(l, 132, y, '600 17px Jost', INK, { ls: 2 });
   });
   text('AUTOLEADSS.COM', 94, 862, '600 18px Jost', INK, { ls: 4 }); text('NOT TO SCALE', W - 60, 862, '600 15px Jost', '#8A8F93', { align: 'right', ls: 3 });
@@ -176,9 +175,13 @@ function ibni() {
   const px = 470, py = 190, pw = 300, ph = 600;
   ctx.lineWidth = 3; rrect(px, py, pw, ph, 44); ctx.stroke(); ctx.lineWidth = 1.5; rrect(px + 16, py + 16, pw - 32, ph - 32, 30); ctx.stroke();
   line([[px + 120, py + 34], [px + 180, py + 34]], 4);
-  // app wireframe inside
-  ctx.lineWidth = 1.8; ctx.strokeRect(px + 40, py + 70, pw - 80, 50);
-  for (let i = 0; i < 3; i++) { ctx.strokeRect(px + 40, py + 145 + i * 110, pw - 80, 90); line([[px + 56, py + 170 + i * 110], [px + 200, py + 170 + i * 110]], 1.5); line([[px + 56, py + 195 + i * 110], [px + 160, py + 195 + i * 110]], 1.5); }
+  // storefront inside: link bar, products, WhatsApp order, takings
+  ctx.lineWidth = 1.8; ctx.strokeRect(px + 40, py + 70, pw - 80, 46);
+  text('yourname.ibni.app', px + 54, py + 100, '19px "Architects Daughter"', L);
+  [0, 1].forEach((i) => { const x = px + 40 + i * 115; ctx.lineWidth = 1.8; ctx.strokeRect(x, py + 135, 105, 95); line([[x, py + 135], [x + 105, py + 230]], 1); line([[x + 105, py + 135], [x, py + 230]], 1); line([[x, py + 246], [x + 70, py + 246]], 1.5); });
+  ctx.lineWidth = 1.8; rrect(px + 40, py + 272, pw - 80, 84, 14); ctx.stroke(); line([[px + 58, py + 356], [px + 50, py + 372], [px + 78, py + 356]], 1.8);
+  text('NEW ORDER', px + 58, py + 302, '19px "Architects Daughter"', L); line([[px + 58, py + 320], [px + 220, py + 320]], 1.5); line([[px + 58, py + 338], [px + 170, py + 338]], 1.5);
+  [34, 58, 44, 78, 66].forEach((h, i) => ctx.strokeRect(px + 48 + i * 42, py + 486 - h, 28, h)); line([[px + 40, py + 486], [px + pw - 40, py + 486]], 2);
   ctx.beginPath(); ctx.arc(px + pw / 2, py + ph - 70, 26, 0, 7); ctx.stroke();
   // centre lines
   line([[px + pw / 2, py - 40], [px + pw / 2, py + ph + 40]], 1, [24, 6, 4, 6]);
@@ -193,24 +196,24 @@ function ibni() {
   text('SIDE ELEV.', 878, 840, '18px B612', L, { align: 'center' }); text('FRONT ELEV.', px + pw / 2, 875, '18px B612', L, { align: 'center' });
   // numbered balloons
   const balloon = (n, at, to) => { line([at, to], 1.3); ctx.beginPath(); ctx.arc(...to, 22, 0, 7); ctx.lineWidth = 2; ctx.stroke(); text(String(n), to[0], to[1] + 8, '22px "Architects Daughter"', L, { align: 'center' }); };
-  balloon(1, [px + 200, py + 95], [px + 380, py + 40]); balloon(2, [px + 240, py + 190], [px + 380, py + 180]);
-  balloon(3, [px + 240, py + 300], [px + 380, py + 330]); balloon(4, [px + pw / 2 + 26, py + ph - 70], [px + 380, py + ph - 70]);
+  balloon(1, [px + 200, py + 95], [px + 380, py + 40]); balloon(2, [px + 235, py + 180], [px + 380, py + 180]);
+  balloon(3, [px + 260, py + 315], [px + 380, py + 330]); balloon(4, [px + 244, py + 440], [px + 380, py + 470]);
   // header
-  text('IBNI', 90, 140, '64px "Architects Daughter"', L); text('THE AI APP BUILDER', 90, 186, '26px "Architects Daughter"', L, { ls: 4 });
+  text('IBNI', 90, 140, '64px "Architects Daughter"', L); ['ONLINE STORE,', 'WHATSAPP ORDERS', 'AND BOOKINGS'].forEach((s, i) => text(s, 90, 190 + i * 38, '26px "Architects Daughter"', L, { ls: 3 }));
   // notes column
   ctx.lineWidth = 1.5; ctx.strokeRect(1080, 90, 430, 470); line([[1080, 140], [1510, 140]], 1.5);
   text('GENERAL NOTES', 1100, 124, '700 22px B612', L, { ls: 3 });
-  ['1. DESCRIBE THE APP IN MASRI,', '    FRANCO OR ENGLISH.', '2. IBNI PLANS THE SCREENS', '    AND THE DATA.', '3. IT WRITES THE CODE.', '4. IT TESTS IT, THEN', '    PUBLISHES A LIVE LINK.', '', 'ALL DIMS IN MM. DO NOT SCALE.']
+  ['1. PUT ONE LINK IN YOUR BIO.', '2. CUSTOMERS ORDER OR BOOK', '    FROM IT.', '3. THE ORDER REACHES YOU', '    ON WHATSAPP.', '4. TRACK IT ALL', '    IN ONE PLACE.', '', 'ALL DIMS IN MM. DO NOT SCALE.']
     .forEach((t, i) => text(t, 1100, 190 + i * 40, '24px "Architects Daughter"', L));
   // title block
   ctx.strokeRect(1080, 620, 430, 200); line([[1080, 680], [1510, 680]], 1.5); line([[1080, 750], [1510, 750]], 1.5); line([[1300, 680], [1300, 820]], 1.5);
-  text('MB AI GROUP · IBNI-V2', 1100, 660, '700 20px B612', L, { ls: 2 });
+  text('MB AI GROUP · IBNI', 1100, 660, '700 20px B612', L, { ls: 2 });
   text('DRAWN', 1100, 704, '14px B612', L); text('CLAUDE / MB', 1100, 734, '20px "Architects Daughter"', L);
   text('SHEET', 1320, 704, '14px B612', L); text('1 OF 1', 1320, 734, '20px "Architects Daughter"', L);
-  text('STATUS', 1100, 774, '14px B612', L); text('URL', 1320, 774, '14px B612', L); text('ibni-v2.vercel.app', 1320, 804, '19px "Architects Daughter"', L);
+  text('STATUS', 1100, 774, '14px B612', L); text('URL', 1320, 774, '14px B612', L); text('ibni.app', 1320, 804, '22px "Architects Daughter"', L);
   // the one stamp (red, once)
-  ctx.shadowBlur = 0; ctx.save(); ctx.translate(1190, 800); ctx.rotate(-0.08); ctx.globalAlpha = .88; ctx.strokeStyle = '#D9363E'; ctx.lineWidth = 4; rrect(-90, -30, 180, 46, 6); ctx.stroke();
-  text('PREVIEW', 0, 2, '700 30px B612', '#D9363E', { align: 'center', ls: 4 }); ctx.restore();
+  ctx.shadowBlur = 0; ctx.save(); ctx.translate(1225, 802); ctx.rotate(-0.08); ctx.globalAlpha = .88; ctx.strokeStyle = '#D9363E'; ctx.lineWidth = 4; rrect(-60, -30, 120, 46, 6); ctx.stroke();
+  text('LIVE', 0, 2, '700 30px B612', '#D9363E', { align: 'center', ls: 4 }); ctx.restore();
   grain(10);
 }
 

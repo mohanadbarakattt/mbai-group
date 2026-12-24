@@ -22,9 +22,9 @@ Items that cannot be finished honestly without owner input. Do not invent URLs, 
 - Do not claim lawyer-approved until owner confirms legal review is complete.
 
 ## Venture URLs / assets
-- **Virlo**: site now presents Virlo Studio, linking https://virlo-studio.vercel.app (verified 200, 8 Nov 2026). No marketplace URL invented.
+- **Virlo**: links to https://virlo.studio (Live) since 24 Dec 2026.
 - **Be3ly**: no production URL — keep `/be3ly` internal until owner supplies one. Has its own typographic thumbnail (`/thumbnails/be3ly.webp`) since the Nov 2026 refresh.
-- **IBNI**: site presents the codegen AI app builder at https://ibni-v2.vercel.app (Preview). ibni.app and ibni-umber.vercel.app now serve the COD storefront product and are not linked.
+- **IBNI**: presented as the live store, WhatsApp orders and booking product at https://ibni.app since 24 Dec 2026. The app builder (ibni-v2.vercel.app) is no longer linked.
 - **TUT**: live product is `https://tutapp.co` — confirm domain branding vs older `tut.app` mentions elsewhere.
 
 ## Product count / stats copy

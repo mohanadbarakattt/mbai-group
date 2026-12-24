@@ -3,8 +3,8 @@ import { motion } from "framer-motion";
 const stats = [
   { value: "200+", label: "Leads Delivered", sub: "Across client engagements" },
   { value: "3", label: "MENA Markets Served", sub: "Egypt, UAE and beyond" },
-  { value: "2 wks", label: "Membership Build", sub: "After deposit and approved content" },
-  { value: "AR + EN", label: "Bilingual by Default", sub: "Storefronts, sites and dashboards" },
+  { value: "3 wks", label: "WhatsApp Agent Build", sub: "About three weeks from start to live" },
+  { value: "AR + EN", label: "Bilingual by Default", sub: "Agents, pages and storefronts" },
 ];
 
 export function Stats() {

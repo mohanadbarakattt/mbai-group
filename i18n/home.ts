@@ -36,8 +36,8 @@ const en: HomeCopy = {
   products: {
     tut: 'A travel guide to Egypt that shows its sources.',
     virlo: 'Videos and images from a prompt in Egyptian Arabic.',
-    autoleadss: 'Websites, ads and leads for local businesses.',
-    ibni: 'Describe an app in your own words and get it built.',
+    autoleadss: 'AI agents that answer WhatsApp leads in seconds.',
+    ibni: 'An online store with WhatsApp orders and bookings.',
     be3ly: 'Share a link, earn on the sale.',
     clips: 'Turns livestreams into captioned vertical clips.',
   },
@@ -49,7 +49,7 @@ const en: HomeCopy = {
     ask: 'Ask about this',
     items: {
       site: { tab: 'A website or store', text: 'A fast site with checkout that you own and can edit. We built the Lash Cartel store, which sells online with Stripe checkout.', proof: 'Visit Lash Cartel', message: 'Hi, I need a website or online store.' },
-      leads: { tab: 'More leads and bookings', text: 'Landing pages, ads and quick follow-up, run by AutoLeadss, our growth team for local businesses.', proof: 'Visit AutoLeadss', message: 'Hi, I want more leads and bookings.' },
+      leads: { tab: 'More leads and bookings', text: 'AutoLeadss builds an AI WhatsApp agent that replies in seconds, asks the right questions and books the visit, plus lead pages for your ads.', proof: 'Visit AutoLeadss', message: 'Hi, I want more leads and bookings.' },
       app: { tab: 'An app or AI agent', text: 'Tell us the job it has to do. TUT answers travellers in twelve languages and names the page behind each answer.', proof: 'Try TUT', message: 'Hi, I want to build an app or AI agent.' },
       clips: { tab: 'Clips from my streams', text: 'We find the moments chat went wild for, crop them to vertical, add captions and send them ready to post.', proof: 'Watch the clips', message: 'Hi, I want clips made from my streams.' },
     },
@@ -93,8 +93,8 @@ const ar: HomeCopy = {
   products: {
     tut: 'مرشد سفر لمصر يذكر مصدر كل إجابة.',
     virlo: 'فيديوهات وصور من وصف بالعامية المصرية.',
-    autoleadss: 'مواقع وإعلانات وعملاء جدد للأعمال المحلية.',
-    ibni: 'صِف تطبيقك بكلامك العادي ونحن نبنيه.',
+    autoleadss: 'وكلاء ذكاء اصطناعي يردّون على عملاء واتساب في ثوانٍ.',
+    ibni: 'متجر أونلاين مع طلبات واتساب وحجز المواعيد.',
     be3ly: 'شارك رابطًا واربح من البيع.',
     clips: 'يحوّل البث المباشر إلى مقاطع عمودية مع ترجمة مكتوبة.',
   },
@@ -106,7 +106,7 @@ const ar: HomeCopy = {
     ask: 'اسأل عن هذا',
     items: {
       site: { tab: 'موقع أو متجر', text: 'موقع سريع مع الدفع الإلكتروني، تملكه وتعدّله بنفسك. بنينا متجر Lash Cartel الذي يبيع أونلاين بالدفع عبر Stripe.', proof: 'زر Lash Cartel', message: 'مرحبًا، أحتاج موقعًا أو متجرًا إلكترونيًا.' },
-      leads: { tab: 'عملاء وحجوزات أكثر', text: 'صفحات هبوط وإعلانات ومتابعة سريعة، يديرها AutoLeadss، فريق النمو لدينا للأعمال المحلية.', proof: 'زر AutoLeadss', message: 'مرحبًا، أريد عملاء وحجوزات أكثر.' },
+      leads: { tab: 'عملاء وحجوزات أكثر', text: 'يبني AutoLeadss وكيلًا ذكيًا على واتساب يردّ في ثوانٍ ويسأل الأسئلة المناسبة ويحجز الموعد، مع صفحات هبوط لإعلاناتك.', proof: 'زر AutoLeadss', message: 'مرحبًا، أريد عملاء وحجوزات أكثر.' },
       app: { tab: 'تطبيق أو وكيل ذكي', text: 'أخبرنا بالمهمة المطلوبة. TUT يجيب المسافرين باثنتي عشرة لغة ويذكر الصفحة التي جاءت منها كل إجابة.', proof: 'جرّب TUT', message: 'مرحبًا، أريد بناء تطبيق أو وكيل ذكي.' },
       clips: { tab: 'مقاطع من بثّي', text: 'نجد اللحظات التي اشتعل فيها الشات، ونقصّها عموديًا، ونضيف الترجمة المكتوبة، ونرسلها جاهزة للنشر.', proof: 'شاهد المقاطع', message: 'مرحبًا، أريد مقاطع من البث المباشر الخاص بي.' },
     },
@@ -150,8 +150,8 @@ const franco: HomeCopy = {
   products: {
     tut: 'Guide lel safar fi Masr beywareek el masdar.',
     virlo: 'Videos w sowar men prompt bel masry.',
-    autoleadss: 'Websites w ads w leads lel businesses el ma7alleya.',
-    ibni: 'E7ki el app b kalamak w ehna nebnih.',
+    autoleadss: 'AI agents beyrodo 3ala 3omala2 WhatsApp fi sawany.',
+    ibni: 'Online store b orders 3ala WhatsApp w 7agz mawa3eed.',
     be3ly: 'Share link, w eksab men el bee3.',
     clips: 'Bey7awel el livestreams le clips toleyya b captions.',
   },
@@ -163,7 +163,7 @@ const franco: HomeCopy = {
     ask: 'Es2al 3an da',
     items: {
       site: { tab: 'Website aw store', text: 'Site saree3 b checkout, melkak w te3addel feh. Baneyna store Lash Cartel, w beybee3 online b Stripe.', proof: 'Zoor Lash Cartel', message: 'Hi, me7tag website aw online store.' },
-      leads: { tab: 'Leads w 7ogozat aktar', text: 'Landing pages w ads w follow-up saree3, ma3 AutoLeadss, el growth team bta3na lel businesses el ma7alleya.', proof: 'Zoor AutoLeadss', message: 'Hi, 3ayez leads w 7ogozat aktar.' },
+      leads: { tab: 'Leads w 7ogozat aktar', text: 'AutoLeadss beyebni AI agent 3ala WhatsApp beyrod fi sawany, yes2al el as2ela el sa7, w ye7gez el ma3ad, w kaman lead pages lel ads.', proof: 'Zoor AutoLeadss', message: 'Hi, 3ayez leads w 7ogozat aktar.' },
       app: { tab: 'App aw AI agent', text: '2olna el shoghlana elly el mafrood ye3melha. TUT beyrod 3ala el mosafreen b 12 lugha w bey2ool el page elly gab menha.', proof: 'Garrab TUT', message: 'Hi, 3ayez abni app aw AI agent.' },
       clips: { tab: 'Clips men el streams', text: 'Bnela2i el la7azat elly el chat etgannen feeha, w ne2oss-ha toleyya, w n7ot captions, w neb3atha gahza lel post.', proof: 'Shoof el clips', message: 'Hi, 3ayez clips men el streams bta3ti.' },
     },

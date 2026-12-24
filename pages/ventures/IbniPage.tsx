@@ -6,22 +6,22 @@ const IbniPage: React.FC = () => (
   <VentureShell
     name="IBNI"
     accent="#0b6b5e"
-    tagline="The AI App Builder"
+    tagline="Online Store, WhatsApp Orders and Bookings"
     path="/ibni"
-    status="Preview"
-    externalUrl="https://ibni-v2.vercel.app"
-    externalLabel="Try Ibni"
-    headline={<>Write your idea.<br /><span className="text-[#0b6b5e]">Ibni builds it.</span></>}
-    sub={'IBNI ("build me" in Arabic) turns one sentence into a real app with its own code and database. Write it in Masri, Franco or English, the way you would tell a friend, and Ibni plans it, writes the code, tests it, fixes what breaks and publishes it on your own link.'}
+    status="Live"
+    externalUrl="https://ibni.app"
+    externalLabel="Open ibni.app"
+    headline={<>Your store, your orders,<br /><span className="text-[#0b6b5e]">your bookings. One link.</span></>}
+    sub={'IBNI ("build me" in Arabic) gives Egyptian sellers an online store without code. Customers order or book from one link, and the order reaches you on WhatsApp with the items, address, total and payment method.'}
     pillars={[
-      { title: 'Talk the way you talk', text: 'Ibni understands "3ayez app lel mat3am bta3i" as easily as English. No translation step, no code required.' },
-      { title: 'A real product, not a mockup', text: 'Not a template or a picture of an app: a working backend, database, API, user accounts and Egyptian payment rails on paid plans.' },
-      { title: 'Your code, EGP pricing', text: 'You can see, edit and export the code. Free instant preview with monthly credits; paid plans priced in EGP with Fawry, Vodafone Cash and InstaPay.' },
+      { title: 'Orders arrive ready', text: 'The customer fills the basket and sends you one tidy WhatsApp message from their own phone. Every order is also saved in your dashboard.' },
+      { title: 'Paid the Egyptian way', text: 'Cash on delivery, InstaPay or a mobile wallet, with the transfer screenshot attached to the order. The money goes straight to you and IBNI takes no commission.' },
+      { title: 'Bookings without clashes', text: 'Salons and clinics can take appointments from the same link. Try it free for 7 days, then plans start at $7 a month.' },
     ]}
-    previewLabel="Try the on-site concept preview"
-    previewNote="The full product runs at ibni-v2.vercel.app. The preview below is a lightweight on-site concept."
+    previewLabel="Try an example shop"
+    previewNote="The real product runs at ibni.app. This is a small example of how an order reaches the seller."
   >
-    <img src="/media/ibni-codegen.webp" alt="Ibni AI app builder home page" loading="lazy" decoding="async" className="w-full rounded-2xl border border-[#0f201c]/10 shadow-[0_20px_40px_-24px_rgba(20,17,15,0.45)] mb-8" />
+    <img src="/media/ibni-store.webp" alt="IBNI home page in Arabic" loading="lazy" decoding="async" className="w-full rounded-2xl border border-[#0f201c]/10 mb-8" />
     <IbniDemo />
   </VentureShell>
 );

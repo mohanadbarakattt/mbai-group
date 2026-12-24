@@ -16,16 +16,16 @@ export function CTABanner() {
         className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10"
       >
         <h3 className="text-3xl md:text-4xl font-display font-bold text-primary-foreground mb-4">
-          Ready to Stop Chasing Leads?
+          Losing leads to slow replies?
         </h3>
         <p className="text-primary-foreground/80 text-lg mb-8 max-w-2xl mx-auto leading-relaxed">
-          Let AI find them and our professional callers convert them into appointments — while you focus on closing deals.
+          Your AI agent answers on WhatsApp day and night, and your team gets the booking.
         </p>
         <a
           href="#contact"
           className="inline-flex items-center gap-2 px-8 py-4 bg-white text-primary rounded-xl font-bold text-lg hover:bg-white/90 transition-all duration-300 shadow-lg hover:shadow-xl"
         >
-          Start My Operation
+          Get a quote
           <ArrowRight className="w-5 h-5" />
         </a>
       </motion.div>

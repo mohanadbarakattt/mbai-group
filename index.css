@@ -199,7 +199,7 @@ h1, h2, h3, h4, h5, h6 {
 
 /* ===================== Home ===================== */
 .wrap { width: 100%; max-width: 1360px; margin-inline: auto; padding-inline: clamp(20px, 4vw, 56px); }
-.block { padding-block: clamp(72px, 10vw, 136px); }
+.band { padding-block: clamp(72px, 10vw, 136px); }
 .wrap h2, .index h2 { font-size: clamp(32px, 4.6vw, 64px); line-height: 1.08; text-wrap: balance; }
 .lede { margin-top: 14px; font-size: 18px; line-height: 1.6; color: var(--dim); max-width: 56ch; }
 .lede strong { color: var(--ink); font-weight: 600; }

@@ -126,8 +126,8 @@ function App() {
             <Route path="/autoleads">
               <Suspense fallback={<div className="autoleads-page min-h-screen flex items-center justify-center bg-background text-foreground">Loading...</div>}>
                 <Seo
-                  title="AutoLeadss: Memberships, Websites, Ads & Lead Gen · MB AI Group"
-                  description="AutoLeadss builds membership systems with QR passes, designs and rebuilds websites, runs ads, and sets up AI-assisted lead generation for businesses in Egypt and MENA."
+                  title="AutoLeadss: AI WhatsApp Agents and Lead Pages · MB AI Group"
+                  description="AI WhatsApp agents that reply in seconds, ask the right questions and book the visit. For clinics, real estate and beauty businesses in Egypt and the Gulf."
                   path="/autoleads"
                 />
                 <AutoLeadsHome />

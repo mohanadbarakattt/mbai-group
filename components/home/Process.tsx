@@ -6,7 +6,7 @@ const Process: React.FC = () => {
   const { dict } = useI18n();
   const h = useHome();
   return (
-    <section id="how-we-work" className="wrap block">
+    <section id="how-we-work" className="wrap band">
       <div className="split-head">
         <h2>{h.process.heading}</h2>
         <p className="lede">{dict.howWeWork.avgTimeLabel} <strong>{dict.howWeWork.avgTimeValue}</strong></p>

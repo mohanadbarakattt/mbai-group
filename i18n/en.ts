@@ -42,7 +42,7 @@ const en: Dict = {
     heading2: 'Five ventures.',
     heading3: 'One mission.',
     intro:
-      'Every company in the group attacks a MENA-shaped problem: done-for-you growth for local businesses, a sourced AI travel guide for Egypt, an AI app builder that speaks Masri, an Egyptian AI video and image studio, and affiliate social selling.',
+      'Every company in the group attacks a MENA-shaped problem: AI WhatsApp agents for local businesses, a sourced AI travel guide for Egypt, online stores with WhatsApp orders, an Egyptian AI video and image studio, and affiliate social selling.',
     statusLive: 'Live',
     statusPreview: 'Preview',
     statusComingSoon: 'Coming soon',
@@ -52,18 +52,18 @@ const en: Dict = {
     whyItMatters: 'Why it matters',
     items: {
       ibni: {
-        tagline: 'The AI App Builder',
+        tagline: 'Online Store · WhatsApp Orders · Bookings',
         description:
-          'IBNI ("build me" in Arabic) turns one sentence into a real app with its own code and database. Write your idea in Masri, Franco or English; Ibni plans it, writes the code, tests it, fixes what breaks and publishes it on your own link. Free instant preview; paid plans add a real backend and database, priced in EGP.',
+          'IBNI ("build me" in Arabic) gives Egyptian sellers an online store and booking page without code. Customers order from one link, the order reaches the seller on WhatsApp, and payment is by cash, InstaPay or wallet with no commission.',
         interpretation:
-          'Software creation for Egyptian founders who do not code: describe it the way you talk, and you own the code.',
+          'Orders stop getting lost in messages and comments.',
       },
       autoleadss: {
-        tagline: 'Memberships · Websites · Ads · Lead Gen',
+        tagline: 'AI WhatsApp Agents · Lead Pages',
         description:
-          'AutoLeadss is the done-for-you growth arm of MB AI Group. It builds membership systems for repeat-service businesses in Egypt (subscription storefront, upfront payment to the merchant account, customer QR passes, staff redemption, owner dashboard), designs and rebuilds websites and online stores, runs ads, and sets up AI-assisted lead generation.',
+          'AutoLeadss builds AI WhatsApp agents that reply to every inquiry in seconds in Arabic and English, ask qualifying questions, book the appointment or viewing, and follow up. It also builds lead pages for ads and membership storefronts.',
         interpretation:
-          'One partner for the storefront, the site, the ads and the leads, with the merchant owning the build and the data.',
+          'For clinics, real estate and beauty businesses in Egypt and the Gulf.',
       },
       virlo: {
         tagline: 'Egyptian-First AI Video & Image Studio',

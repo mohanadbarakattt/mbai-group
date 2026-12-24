@@ -10,7 +10,7 @@ const ProductIndex: React.FC = () => {
   const h = useHome();
   const statusLabel = useStatusLabel();
   return (
-    <section id="ventures" className="block">
+    <section id="ventures" className="band">
       <div className="wrap">
         <h2>{h.ventures.heading}</h2>
         <p className="lede">{h.ventures.sub}</p>

@@ -17,16 +17,16 @@ export function Footer() {
               </a>
             </div>
             <p className="text-muted-foreground leading-relaxed text-sm">
-              Done-for-you growth: membership systems, website design and rebuilds, ads management and AI-assisted lead generation.
+              AI WhatsApp agents and lead pages for clinics, real estate and beauty businesses.
             </p>
           </div>
 
           <div>
             <h4 className="font-display font-semibold text-foreground mb-6">Solutions</h4>
             <ul className="space-y-4 text-sm text-muted-foreground">
-              <li><a href="#services" className="hover:text-primary transition-colors">Lead Sourcing</a></li>
-              <li><a href="#services" className="hover:text-primary transition-colors">Lead Tracking</a></li>
-              <li><a href="#services" className="hover:text-primary transition-colors">Cold Calling Team</a></li>
+              <li><a href="#services" className="hover:text-primary transition-colors">AI WhatsApp Agent</a></li>
+              <li><a href="#services" className="hover:text-primary transition-colors">Lead Pages</a></li>
+              <li><a href="#services" className="hover:text-primary transition-colors">Membership Storefronts</a></li>
               <li><a href="#case-study" className="hover:text-primary transition-colors">Example Work</a></li>
             </ul>
           </div>
