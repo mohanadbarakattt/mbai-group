@@ -10,7 +10,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Big+Shoulders+Display:wght@800;900&family=Outfit:wght@500;600&family=Architects+Daughter&family=B612:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Anton&family=Archivo+Black&family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@500;800&family=Alfa+Slab+One&family=Quicksand:wght@600;700&family=VT323&family=Noto+Kufi+Arabic:wght@700&display=block" rel="stylesheet">
 <style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
 </head><body><canvas id="c"></canvas>
-<script src=".out/dogs.js"></script>
 <script>
 const id = new URLSearchParams(location.search).get('id') || 'tut';
 const WIDE = ['autoleads','tut','ibni','virlo','be3ly'];
@@ -427,22 +426,7 @@ function apexone() {
   grain(14);
 }
 
-// ---------- 10. Raad & Spiky · Desktop at dusk ----------
-function raadspiky() {
-  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#131A2B'); g.addColorStop(1, '#0B6B5E');
-  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = '#FFB71B'; ctx.beginPath(); ctx.arc(930, 250, 120, 0, 7); ctx.fill();
-  text('Raad & Spiky', 70, 150, '700 84px Quicksand', '#F5F7F2', { ls: -2 });
-  text('Two desktop dogs that work', 74, 208, '700 31px Quicksand', '#C9D8D2');
-  text('as your AI agents', 74, 250, '700 31px Quicksand', '#C9D8D2');
-  ctx.fillStyle = '#0F201C'; ctx.fillRect(0, 536, W, 64); // the taskbar they stand on
-  for (let i = 0; i < 6; i++) { rrect(436 + i * 56, 552, 32, 32, 8); ctx.fillStyle = i === 2 ? '#FFB71B' : '#35504A'; ctx.fill(); }
-  const pose = { sit: 0, lie: 0, beg: 0, roll: 0, jump: 0, phase: 1, stride: 0, tail: .7, tailSpeed: 8, headTilt: 0, headLook: 0, mouth: .4, eyes: 0, ear: .5, t: .3 };
-  Dogs.drawDog(ctx, 'raad', 690, 536, 1, 2.5, pose);
-  Dogs.drawDog(ctx, 'spiky', 1010, 536, -1, 2.5, { ...pose, mouth: .8, tongue: 1 });
-}
-
-const DRAW = { autoleads, tut, ibni, virlo, be3ly, autoclipper, claudehq, grokhq, apexone, raadspiky };
+const DRAW = { autoleads, tut, ibni, virlo, be3ly, autoclipper, claudehq, grokhq, apexone };
 const FONTS = ['600 20px Jost','400 20px Jost','800 20px "Big Shoulders Display"','600 20px Outfit','20px "Architects Daughter"','400 20px B612','700 20px B612',
   '800 20px "Bricolage Grotesque"','20px Anton','20px "Archivo Black"','400 20px Inter','500 20px Inter','600 20px Inter','700 20px Inter','700 20px "Inter Tight"',
   '500 20px "JetBrains Mono"','800 20px "JetBrains Mono"','20px "Alfa Slab One"','700 20px Quicksand','20px VT323','700 20px "Noto Kufi Arabic"'];

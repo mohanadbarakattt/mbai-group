@@ -45,7 +45,9 @@ const RepoCard: React.FC<{ repo: Repo }> = ({ repo: r }) => {
       )}
       <div className="mt-auto flex flex-wrap gap-4 text-sm font-medium">
         <a href={r.repo} target="_blank" rel="noopener noreferrer" aria-label={`${r.name} on GitHub`} className="inline-flex items-center gap-1.5 text-[#0b6b5e] no-underline hover:underline"><Github size={14} aria-hidden /> View code</a>
-        {r.link && (internal
+        {r.link && (r.link.href.startsWith('#')
+          ? <a href={r.link.href} className={linkClass}>{r.link.label}</a>
+          : internal
           ? <Link href={r.link.href} className={linkClass}>{r.link.label} <ArrowUpRight size={14} aria-hidden /></Link>
           : <a href={r.link.href} target="_blank" rel="noopener noreferrer" className={linkClass}>{r.link.label} <ArrowUpRight size={14} aria-hidden /></a>)}
       </div>
@@ -60,7 +62,7 @@ const OpenSourcePage: React.FC = () => {
     <div className="min-h-screen bg-transparent text-[#0f201c] overflow-x-hidden">
       <Seo
         title="Open-Source Projects · MB AI Group"
-        description="Side projects by Mohanad Barakat with public code: AutoClipper, Raad & Spiky, Claude HQ and Grok HQ, plus ready-made AI kits, skills and prompts."
+        description="Free, open-source AI tools: make your own AI desktop pet, edit videos with AI, clip streams, and use ready-made kits, skills, prompts and video assets."
         path="/open-source"
         jsonLd={jsonLd}
       />
@@ -72,7 +74,7 @@ const OpenSourcePage: React.FC = () => {
           </Link>
           <h1 className="text-3xl md:text-5xl font-semibold mb-4 leading-tight">Open-source projects</h1>
           <p className="text-[#4d5f59] max-w-2xl mb-8">
-            Side projects built in the open, and the kits, skills, prompts and stacks we made them with.
+            Free AI tools you can make your own, and the kits, skills, prompts and assets behind them.
           </p>
           <a href={GITHUB_PROFILE} target="_blank" rel="noopener noreferrer" className="btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-md text-sm no-underline mb-16">
             <Github size={16} aria-hidden /> Follow on GitHub
@@ -81,7 +83,7 @@ const OpenSourcePage: React.FC = () => {
           <section aria-labelledby="oss-tools" className="mb-16">
             <h2 id="oss-tools" className="text-2xl font-semibold mb-2">Free to use and change</h2>
             <p className="text-[#4d5f59] text-sm mb-6 max-w-2xl">Released under the MIT licence.</p>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
               {OPEN_SOURCE.map((r) => <RepoCard key={r.name} repo={r} />)}
             </div>
           </section>

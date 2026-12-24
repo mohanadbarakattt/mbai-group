@@ -1,0 +1,143 @@
+<!doctype html>
+<!--
+  Thumbnails for the kits, skills, prompts, stacks and assets on /open-source, and for repos
+  without a poster of their own. ?id=<name>, drawn at 1200x600 in the MB AI Group brand.
+  Render with: node scripts/thumbnails/render.mjs <name>
+  src/ holds copies: art.js and config.js from ai-pet-creator, gallery.webp from video-engine.
+-->
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>html,body{margin:0;overflow:hidden}canvas{display:block}</style></head>
+<body><canvas id="c" width="1200" height="600"></canvas><img id="gallery" src="src/gallery.webp" hidden>
+<script src="src/config.js"></script><script src="src/art.js"></script>
+<script>
+const W = 1200, H = 600, ctx = document.getElementById('c').getContext('2d');
+const INK = '#0F201C', NILE = '#0B6B5E', SUN = '#FFB71B', NIGHT = '#131A2B', PAPER = '#F5F7F2', LINE = '#D6DDD6', MUTED = '#4D5F59', CORAL = '#E8664A', SKY = '#8FC7D9', WHITE = '#fff';
+const bg = (c) => { ctx.fillStyle = c; ctx.fillRect(0, 0, W, H); };
+const box = (x, y, w, h, c, r = 14) => { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fillStyle = c; ctx.fill(); };
+const ring = (x, y, w, h, c, lw = 4, r = 14) => { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.strokeStyle = c; ctx.lineWidth = lw; ctx.stroke(); };
+const dot = (x, y, r, c) => { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = c; ctx.fill(); };
+const path = (pts, c, lw = 6, close, fill) => { ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(...p) : ctx.moveTo(...p)); if (close) ctx.closePath(); ctx.lineJoin = ctx.lineCap = 'round'; if (fill) { ctx.fillStyle = c; ctx.fill(); } else { ctx.strokeStyle = c; ctx.lineWidth = lw; ctx.stroke(); } };
+const t = (s, x, y, size, c, o = {}) => { ctx.font = `${o.w || 600} ${size}px ${o.mono ? '"JetBrains Mono"' : '"Readex Pro"'}`; ctx.textAlign = o.a || 'left'; ctx.fillStyle = c; ctx.fillText(s, x, y); };
+const tick = (x, y, c = NILE, s = 1) => path([[x - 13 * s, y], [x - 3 * s, y + 11 * s], [x + 15 * s, y - 12 * s]], c, 7 * s);
+const cross = (x, y, c = CORAL, s = 1) => { path([[x - 11 * s, y - 11 * s], [x + 11 * s, y + 11 * s]], c, 7 * s); path([[x + 11 * s, y - 11 * s], [x - 11 * s, y + 11 * s]], c, 7 * s); };
+const arrow = (x, y, w, c, lw = 8) => { path([[x, y], [x + w, y]], c, lw); path([[x + w - 18, y - 18], [x + w, y], [x + w - 18, y + 18]], c, lw); };
+const cursor = (x, y, s = 1, c = INK) => { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); path([[0, 0], [0, 62], [16, 48], [28, 74], [40, 68], [29, 43], [50, 42]], c, 0, true, true); path([[0, 0], [0, 62], [16, 48], [28, 74], [40, 68], [29, 43], [50, 42]], WHITE, 5, true); ctx.restore(); };
+const win = (x, y, w, h, bar = LINE, body = WHITE) => { box(x, y, w, h, body, 18); ctx.save(); ctx.beginPath(); ctx.roundRect(x, y, w, h, 18); ctx.clip(); ctx.fillStyle = bar; ctx.fillRect(x, y, w, 40); ctx.restore(); [CORAL, SUN, NILE].forEach((c, i) => dot(x + 26 + i * 24, y + 20, 7, c)); };
+const person = (x, y, r, skin, shirt) => { ctx.save(); dot(x, y, r, WHITE); ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.clip(); dot(x, y - r * .18, r * .36, skin); box(x - r * .66, y + r * .3, r * 1.32, r, shirt, r * .5); ctx.restore(); };
+const still = (n, x, y, w, h) => { ctx.save(); ctx.beginPath(); ctx.roundRect(x, y, w, h, 14); ctx.clip(); ctx.drawImage(document.getElementById('gallery'), 20 + (n % 4) * 400 + (380 - Math.min(380, 214 * w / h)) * .62, 20 + (n >> 2) * 258, Math.min(380, 214 * w / h), Math.min(214, 380 * h / w), x, y, w, h); ctx.restore(); };
+const pet = (cfg, x, y, dir, size, pose = {}) => drawPet(ctx, PetConfig.lookOf(PetConfig.cleanPet(cfg)), x, y, dir, size, { sit: 0, lie: 0, beg: 0, roll: 0, jump: 0, phase: 1, stride: 0, tail: .6, tailSpeed: 8, headTilt: 0, headLook: 0, mouth: .4, eyes: 0, ear: .5, t: .3, ...pose });
+const layers = (names, colours, x = 330, top = 120) => names.map((n, i) => { const y = top + (names.length - 1 - i) * 84; path([[x, y + 60], [x + 270, y], [x + 540, y + 60], [x + 270, y + 120]], 'rgba(0,0,0,.16)', 0, true, true); path([[x, y + 44], [x + 270, y - 16], [x + 540, y + 44], [x + 270, y + 104]], colours[i], 0, true, true); return [n, y + 44]; }).forEach(([n, y], i) => { path([[x + 520, y], [x + 580, y]], 'rgba(255,255,255,.6)', 3); t(n, x + 596, y + 11, 32, WHITE); });
+
+const DRAW = {
+  // repos and kits
+  videoengine() {
+    bg(NIGHT); [2, 8, 3].forEach((n, i) => still(n, 60 + i * 366, 56, 348, 196));
+    box(60, 292, 1080, 252, '#1D2740', 20);
+    [[84, 210, NILE], [302, 130, '#138A79'], [440, 330, NILE], [778, 176, '#138A79'], [962, 154, NILE]].forEach(([x, w, c]) => box(x, 318, w, 62, c, 10));
+    [[150, 180], [560, 240], [980, 130]].forEach(([x, w]) => box(x, 392, w, 34, SUN, 8));
+    for (let x = 88; x < 1112; x += 9) { const h = 8 + 34 * Math.abs(Math.sin(x * .021) * Math.sin(x * .13)); box(x, 482 - h, 5, h * 2, SKY, 2); }
+    ctx.fillStyle = WHITE; ctx.fillRect(646, 304, 5, 228); dot(648, 304, 13, WHITE);
+  },
+  aikits() {
+    bg(SUN); [['Website', WHITE, INK], ['Marketing', NILE, WHITE], ['Sales', INK, WHITE], ['Reverse', CORAL, WHITE], ['Video', NIGHT, WHITE]].forEach(([n, c, f], i) => {
+      ctx.save(); ctx.translate(190 + i * 205, 330 + Math.abs(i - 2) * 22); ctx.rotate((i - 2) * .075);
+      box(-108, -190, 216, 380, 'rgba(15,32,28,.14)', 22); box(-112, -200, 216, 380, c, 22); t(n, -88, -142, 31, f);
+      [150, 116, 138, 90].forEach((w, k) => { dot(-76, -84 + k * 46, 9, i === 0 ? NILE : SUN); box(-56, -89 + k * 46, w - 14, 10, i === 0 ? LINE : 'rgba(255,255,255,.4)', 5); }); ctx.restore();
+    });
+  },
+  petcreator() {
+    bg(SUN); box(0, 510, W, 90, INK, 0); for (let i = 0; i < 7; i++) box(424 + i * 52, 540, 32, 32, i === 3 ? SUN : '#35504A', 8);
+    box(60, 46, 440, 92, WHITE, 24); t('Hi, I am yours.', 92, 106, 38, INK); path([[150, 134], [150, 176], [196, 134]], WHITE, 0, true, true);
+    pet({ species: 'dog', build: 'slim', markings: 'socks', ears: 'drop', tail: 'curl', coat: '#2b2830', marks: '#c4703a', collar: '#0B6B5E' }, 200, 510, 1, 2.4);
+    pet({ species: 'cat', coat: '#8b8f9a', marks: '#eceef2', collar: '#7c3aed' }, 480, 510, 1, 2.3, { sit: 1 });
+    pet({ species: 'rabbit', coat: '#f3ece0', marks: '#ffffff', collar: '#E8664A' }, 730, 510, -1, 2.2);
+    pet({ species: 'fox', coat: '#e07b39', marks: '#fff1e0', collar: '#0B6B5E' }, 1000, 510, -1, 2.4, { mouth: .7, tongue: 1 });
+  },
+  lashcartel() {
+    bg('#F3D9D2'); const cx = 600, cy = 360;
+    for (let i = 0; i < 17; i++) { const u = (i / 16) * 2 - 1, x = cx + u * 330, y = cy - 165 * (1 - u * u); const L = 100 + 62 * (1 - Math.abs(u - .25)); ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + u * 26, y - L * .55, x + u * 120 + 16, y - L); ctx.strokeStyle = INK; ctx.lineWidth = 11; ctx.lineCap = 'round'; ctx.stroke(); }
+    const lid = () => { ctx.beginPath(); ctx.moveTo(cx - 350, cy); ctx.quadraticCurveTo(cx, cy - 330, cx + 350, cy); ctx.quadraticCurveTo(cx, cy + 230, cx - 350, cy); }; lid(); ctx.fillStyle = WHITE; ctx.fill();
+    ctx.save(); lid(); ctx.clip(); dot(cx, cy - 34, 118, '#7A4B33'); dot(cx, cy - 34, 58, INK); dot(cx + 40, cy - 76, 24, WHITE); ctx.restore();
+    ctx.beginPath(); ctx.moveTo(cx - 356, cy + 4); ctx.quadraticCurveTo(cx, cy - 336, cx + 356, cy - 2); ctx.strokeStyle = INK; ctx.lineWidth = 20; ctx.stroke();
+  },
+  mbaigroup() {
+    bg(NILE); win(150, 70, 900, 600, LINE, PAPER); t('MB AI Group', 200, 168, 26, INK); ['EN', 'عربي', 'Franco'].forEach((s, i) => { box(720 + i * 100, 136, 88, 46, i ? WHITE : INK, 10); t(s, 764 + i * 100, 168, 21, i ? INK : WHITE, { a: 'center' }); });
+    box(200, 220, 800, 220, INK, 16); box(236, 262, 330, 26, WHITE, 8); box(236, 304, 250, 26, WHITE, 8); box(236, 360, 140, 44, SUN, 10); dot(820, 330, 74, SUN); pet({ species: 'dog' }, 820, 440, -1, 1.15);
+    [CORAL, SKY, SUN].forEach((c, i) => box(200 + i * 272, 466, 256, 200, c, 14));
+  },
+  'kit-website'() {
+    bg(SKY); win(120, 70, 700, 560); box(160, 146, 300, 34, INK, 8); box(160, 196, 230, 34, INK, 8); box(160, 258, 280, 14, LINE, 7); box(160, 284, 240, 14, LINE, 7); box(160, 326, 160, 52, NILE, 12); box(500, 146, 280, 232, SUN, 14); dot(640, 262, 62, WHITE);
+    [0, 1, 2].forEach((i) => box(160 + i * 212, 420, 196, 200, PAPER, 14)); box(880, 130, 220, 400, INK, 32); box(894, 146, 192, 368, WHITE, 20); box(912, 176, 130, 22, INK, 6); box(912, 208, 90, 22, INK, 6); box(912, 250, 156, 120, SUN, 10); box(912, 388, 156, 40, NILE, 8); cursor(300, 350, 1.25);
+  },
+  'kit-marketing-team'() {
+    bg(CORAL); [['#C98B63', NILE], ['#8A5A3C', SUN], ['#E2B48F', NIGHT]].forEach(([s, c], i) => { person(170, 130 + i * 170, 70, s, c); arrow(262, 130 + i * 170, 90, WHITE); });
+    box(400, 60, 730, 480, WHITE, 22); ctx.fillStyle = LINE; for (let i = 1; i < 5; i++) ctx.fillRect(400 + i * 146, 116, 3, 424); ctx.fillRect(400, 116, 730, 3); ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].forEach((d, i) => t(d, 473 + i * 146, 100, 24, MUTED, { a: 'center' }));
+    [[0, 140, 110, SUN], [0, 270, 70, SKY], [1, 200, 150, NILE], [2, 140, 80, SKY], [2, 240, 120, CORAL], [3, 180, 130, SUN], [4, 140, 90, NILE], [4, 250, 150, SKY], [1, 380, 70, SUN], [3, 340, 110, NILE]].forEach(([d, y, h, c]) => { box(412 + d * 146, y, 124, h, c, 10); box(424 + d * 146, y + h - 28, 70, 9, 'rgba(255,255,255,.75)', 4); });
+  },
+  'kit-sales-team'() {
+    bg(NILE); [[250, 'rgba(255,255,255,.25)', 640], [340, SKY, 470], [430, SUN, 300]].forEach(([y, c, w], i) => path([[330 - w / 2, y - 150], [330 + w / 2, y - 150], [330 + w / 2 - 62, y - 76], [330 - w / 2 + 62, y - 76]], c, 0, true, true)); dot(330, 420, 34, SUN); tick(330, 420, INK, 1.2); path([[330, 366], [330, 372]], SUN, 8);
+    [[70, 'Fits', 1], [235, 'Fits', 1], [400, 'Not a fit', 0]].forEach(([y, s, ok]) => { box(690, y, 440, 130, WHITE, 20); box(716, y + 28, 74, 74, ok ? NILE : LINE, 16); box(730, y + 50, 46, 52, ok ? SUN : WHITE, 4); t(s, 814, y + 58, 28, ok ? INK : MUTED); box(814, y + 80, ok ? 200 : 130, 12, LINE, 6); ok ? tick(1080, y + 66, NILE, 1.2) : cross(1080, y + 66, CORAL, 1); });
+  },
+  'kit-reverse-engineering'() {
+    bg(NIGHT); const iso = (x, y, w, h, d, c) => { path([[x, y], [x + w, y - w / 2], [x + 2 * w, y], [x + w, y + w / 2]], c[0], 0, true, true); path([[x, y], [x + w, y + w / 2], [x + w, y + w / 2 + d], [x, y + d]], c[1], 0, true, true); path([[x + w, y + w / 2], [x + 2 * w, y], [x + 2 * w, y + d], [x + w, y + w / 2 + d]], c[2], 0, true, true); };
+    const cx = 260; path([[cx + 160, 60], [cx + 160, 560]], 'rgba(255,255,255,.35)', 3);
+    iso(cx, 480, 160, 0, 40, [NILE, '#095649', '#074339']); iso(cx + 30, 360, 130, 0, 34, [SKY, '#6BA6B9', '#5490A3']); iso(cx + 14, 240, 146, 0, 26, [SUN, '#D99A12', '#B97F05']); iso(cx, 120, 160, 0, 34, [PAPER, '#CBD3CB', '#B3BDB4']);
+    [['Case', 120, 0], ['Logic', 240, 14], ['Data', 360, 30], ['Base', 490, 0]].forEach(([s, y, d]) => { path([[cx + 320 - d, y], [720, y]], 'rgba(255,255,255,.5)', 3); dot(720, y, 7, SUN); t(s, 744, y + 12, 34, WHITE); box(900, y - 8, 200, 14, 'rgba(255,255,255,.22)', 7); });
+  },
+  // skills
+  'publish-repo-safely'() {
+    bg(INK); box(90, 70, 560, 460, PAPER, 22); [['No keys', 1], ['No client names', 1], ['Clean history', 1], ['Licence added', 1]].forEach(([s], i) => { box(130, 112 + i * 100, 54, 54, NILE, 12); tick(156, 139 + i * 100, WHITE, 1); t(s, 210, 151 + i * 100, 34, INK); });
+    ctx.beginPath(); ctx.arc(900, 236, 92, Math.PI, 0); ctx.lineWidth = 36; ctx.strokeStyle = LINE; ctx.stroke(); path([[808, 236], [808, 280]], LINE, 36); path([[992, 236], [992, 280]], LINE, 36); box(750, 262, 300, 240, SUN, 34); dot(900, 366, 32, INK); box(886, 380, 28, 66, INK, 10);
+  },
+  'sync-site-with-products'() {
+    bg(PAPER); win(70, 110, 460, 380, NILE); win(670, 110, 460, 380, INK); [[70, NILE], [670, INK]].forEach(([x], i) => { box(x + 36, 184, 388, 110, i ? SUN : SUN, 12); t(i ? '$29' : '$19', x + 60, 258, 52, INK, { w: 700 }); box(x + 36, 320, 300, 16, LINE, 8); box(x + 36, 352, 240, 16, LINE, 8); box(x + 36, 398, 150, 50, i ? INK : NILE, 12); });
+    dot(600, 300, 62, CORAL); path([[574, 286], [626, 286]], WHITE, 11); path([[574, 314], [626, 314]], WHITE, 11); path([[616, 266], [584, 334]], WHITE, 11); ring(100, 200, 170, 82, CORAL, 7, 14); ring(700, 200, 170, 82, CORAL, 7, 14);
+  },
+  'desktop-eyes'() {
+    bg(SKY); box(220, 60, 760, 430, INK, 26); box(246, 86, 708, 378, PAPER, 12); box(540, 490, 120, 50, INK, 0); box(440, 534, 320, 22, INK, 11);
+    ctx.beginPath(); ctx.moveTo(400, 275); ctx.quadraticCurveTo(600, 110, 800, 275); ctx.quadraticCurveTo(600, 440, 400, 275); ctx.fillStyle = WHITE; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 14; ctx.stroke(); dot(600, 275, 70, NILE); dot(600, 275, 34, INK); dot(624, 250, 13, WHITE);
+    ring(290, 120, 90, 60, SUN, 7, 8); cursor(820, 340, 1.4); pet({ species: 'cat', coat: '#e07b39', marks: '#fff1e0' }, 150, 566, 1, 1.5, { sit: 1 });
+  },
+  'ai-shots'() {
+    bg(NIGHT); ctx.save(); ctx.translate(230, 300); ctx.rotate(-.06); box(-170, -180, 340, 360, WHITE, 8); still(1, -148, -158, 296, 260); ctx.restore(); arrow(430, 300, 90, SUN, 12);
+    [[590, 200, .34], [760, 150, .62], [930, 90, 1]].forEach(([x, y, a], i) => { ctx.globalAlpha = a; still(1, x - 20, y, 230 + i * 6, 600 - 2 * y); ctx.globalAlpha = 1; }); ring(910, 90, 242, 420, SUN, 7); path([[1006, 262], [1006, 338], [1072, 300]], WHITE, 0, true, true);
+  },
+  'video-formats'() {
+    bg(NILE); const P = (i, f) => { const x = 60 + i * 185; box(x, 90, 160, 420, INK, 24); box(x + 9, 99, 142, 402, WHITE, 16); f(x + 9); };
+    P(0, (x) => [1, 2, 3].forEach((n, i) => { dot(x + 34, 160 + i * 120, 24, SUN); t(n, x + 34, 170 + i * 120, 28, INK, { a: 'center' }); box(x + 68, 150 + i * 120, 58, 20, LINE, 8); }));
+    P(1, (x) => { box(x, 99, 142, 201, '#F6C6BA', 0); box(x, 300, 142, 201, '#BFE0D8', 0); cross(x + 71, 200, CORAL, 2.4); tick(x + 71, 400, NILE, 2.4); });
+    P(2, (x) => [[260, SUN], [330, SKY], [400, CORAL]].forEach(([y, c], i) => box(x + 12 + i * 41, y, 36, 480 - y, c, 6)));
+    P(3, (x) => { ctx.fillStyle = LINE; ctx.fillRect(x, 99, 71, 402); ctx.fillStyle = SUN; ctx.fillRect(x + 71, 99, 71, 402); ctx.fillStyle = WHITE; ctx.fillRect(x + 67, 99, 8, 402); dot(x + 71, 300, 24, WHITE); t('↔', x + 71, 311, 30, INK, { a: 'center' }); });
+    P(4, (x) => { t('?', x + 71, 270, 150, CORAL, { a: 'center', w: 700 }); box(x + 18, 340, 106, 60, NILE, 14); });
+    P(5, (x) => { t('“', x + 14, 230, 140, SUN, { w: 700 }); [100, 112, 70].forEach((w, i) => box(x + 16, 250 + i * 40, w, 20, INK, 8)); person(x + 42, 440, 28, '#C98B63', NILE); });
+  },
+  // prompts
+  'score-stream-clips'() {
+    bg(NIGHT); for (let i = 0; i < 62; i++) { const x = 60 + i * 17.6, g = Math.exp(-(((i - 38) / 4) ** 2)), h = 26 + 44 * Math.abs(Math.sin(i * 1.7)) + 330 * g; box(x, 540 - h, 11, h, g > .25 ? SUN : '#33415F', 5); } ring(652, 116, 158, 436, CORAL, 7, 18);
+    box(80, 80, 420, 170, WHITE, 24); t('9.2', 112, 196, 96, INK, { w: 700 }); t('out of 10', 296, 192, 34, MUTED);
+  },
+  'site-audit'() {
+    bg(CORAL); win(90, 70, 560, 600); [0, 1, 2, 3].forEach((i) => box(130, 150 + i * 100, 480, 70, i === 1 ? '#FBE3B0' : PAPER, 12)); ctx.save(); path([[560, 420], [650, 520]], INK, 40); dot(470, 320, 142, INK); dot(470, 320, 116, SKY); ctx.beginPath(); ctx.arc(470, 320, 116, 0, 7); ctx.clip(); box(300, 250, 380, 130, '#FBE3B0', 12); cross(470, 316, CORAL, 3); ctx.restore();
+    [['Fix first', CORAL], ['Fix soon', SUN], ['Later', SKY]].forEach(([s, c], i) => { box(760, 120 + i * 130, 370, 104, WHITE, 18); dot(812, 172 + i * 130, 22, c); t(s, 854, 184 + i * 130, 34, INK); });
+  },
+  'plain-copy'() {
+    bg(PAPER); [980, 1060, 900].forEach((w, i) => { box(70, 90 + i * 62, w, 34, LINE, 10); path([[56, 107 + i * 62], [84 + w, 107 + i * 62]], CORAL, 8); }); path([[600, 290], [600, 350]], NILE, 12); path([[574, 326], [600, 354], [626, 326]], NILE, 12); box(70, 392, 1060, 140, NILE, 22); t('We fix your phone today.', 600, 480, 58, WHITE, { a: 'center' });
+  },
+  // stacks
+  'stack-website'() { bg(NILE); layers(['React and Vite', 'Tailwind', 'Three.js', 'GSAP and Motion'], [INK, SKY, SUN, WHITE], 80, 130); },
+  'stack-autoclipper'() {
+    bg(SUN); [['Watch', NIGHT], ['Find', NILE], ['Caption', CORAL], ['Post', INK]].forEach(([s, c], i) => { const x = 60 + i * 284; box(x, 170, 226, 260, c, 26); if (i < 3) arrow(x + 236, 300, 38, INK, 8); t(s, x + 113, 392, 34, WHITE, { a: 'center' }); });
+    ring(124, 214, 98, 66, WHITE, 8, 10); path([[160, 230], [160, 264], [188, 247]], WHITE, 0, true, true); [22, 50, 110, 64, 30].forEach((h, i) => box(396 + i * 24, 320 - h, 15, h, WHITE, 5)); box(662, 226, 158, 34, WHITE, 8); box(690, 274, 102, 34, SUN, 8); path([[1026, 318], [1026, 224]], WHITE, 12); path([[990, 258], [1026, 220], [1062, 258]], WHITE, 12);
+  },
+  'stack-desktop-pets'() { bg(NIGHT); layers(['Electron window', 'Claude Agent SDK', 'Pets drawn in code'], [NILE, CORAL, SUN], 80, 250); pet({ species: 'fox', coat: '#e07b39', marks: '#fff1e0', collar: '#0B6B5E' }, 350, 292, 1, 1.7, { sit: 1 }); },
+  // assets
+  'video-looks'() { bg(INK); [1, 2, 3, 4, 5, 6].forEach((n, i) => still(n, 48 + (i % 3) * 372, 40 + (i >> 1 > 0 && i > 2 ? 264 : 0), 356, 248)); },
+  'sound-effects'() {
+    bg(SKY); const S = [['whoosh', (u) => Math.sin(Math.PI * u) ** 2, NILE], ['hit', (u) => Math.exp(-u * 4.5), INK], ['riser', (u) => u * u, CORAL], ['ding', (u) => Math.exp(-u * 3), NIGHT]];
+    S.forEach(([n, f, c], i) => { const y = 96 + i * 136; box(60, y - 56, 1080, 114, WHITE, 20); dot(118, y, 30, c); path([[110, y - 14], [110, y + 14], [132, y]], WHITE, 0, true, true); t(n, 172, y + 12, 34, INK); for (let k = 0; k < 74; k++) { const h = 3 + 40 * f(k / 74) * (.45 + .55 * Math.abs(Math.sin(k * 2.1))); box(350 + k * 10.4, y - h, 6, h * 2, c, 3); } });
+  },
+};
+const id = new URLSearchParams(location.search).get('id');
+Promise.all([...['400', '600', '700'].map((w) => document.fonts.load(`${w} 20px "Readex Pro"`, 'Aaعربي')), document.getElementById('gallery').decode()]).then(() => setTimeout(() => { DRAW[id](); document.title = 'READY'; }, 100));
+</script></body></html>

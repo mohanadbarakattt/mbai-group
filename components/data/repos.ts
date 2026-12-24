@@ -17,6 +17,35 @@ export const GITHUB_PROFILE = 'https://github.com/mohanadbarakattt';
 
 export const OPEN_SOURCE: Repo[] = [
   {
+    name: 'AI Pet Creator',
+    repo: `${GITHUB_PROFILE}/ai-pet-creator`,
+    text: 'Make your own AI pet for your Windows desktop. Choose the animal, look, name and personality when you install it. It answers questions, sees your screen when you ask and does tasks, and it checks with you before anything risky. Runs on your own Claude Code login.',
+    tags: ['Electron', 'Claude Agent SDK', 'Windows'],
+    license: 'MIT',
+    thumbnail: '/thumbnails/cards/petcreator.webp',
+    install: 'git clone https://github.com/mohanadbarakattt/ai-pet-creator',
+  },
+  {
+    name: 'Video Engine',
+    repo: `${GITHUB_PROFILE}/video-engine`,
+    text: 'Let an AI edit your videos by changing one file. It cuts pauses, cuts to the beat, and adds captions, colour looks, transitions, sound effects and music, all on your own computer.',
+    tags: ['Python', 'FFmpeg', 'AI skills'],
+    license: 'MIT',
+    thumbnail: '/thumbnails/cards/videoengine.webp',
+    install: 'git clone https://github.com/mohanadbarakattt/video-engine',
+    link: { href: '#kit-video-engine', label: 'What it can do' },
+  },
+  {
+    name: 'AI Kits',
+    repo: `${GITHUB_PROFILE}/ai-kits`,
+    text: 'Kits that teach an AI a whole job: building a website, running marketing, finding customers or working out how something was made. For Claude Code, or as one file for ChatGPT, Gemini and others.',
+    tags: ['Claude Code', 'ChatGPT', 'Gemini'],
+    license: 'MIT',
+    thumbnail: '/thumbnails/cards/aikits.webp',
+    install: '/plugin marketplace add mohanadbarakattt/ai-kits',
+    link: { href: '#toolkit', label: 'See each kit' },
+  },
+  {
     name: 'AutoClipper',
     repo: `${GITHUB_PROFILE}/autoclipper`,
     text: 'A self-hosted, $0/month stream clipper. It watches Twitch, Kick and YouTube, finds the moments chat went crazy for, and renders captioned 9:16 Shorts, Reels and TikToks on a posting schedule.',
@@ -25,15 +54,6 @@ export const OPEN_SOURCE: Repo[] = [
     thumbnail: '/thumbnails/cards/autoclipper.webp',
     install: 'git clone https://github.com/mohanadbarakattt/autoclipper',
     link: { href: '/clips', label: 'Watch its clips' },
-  },
-  {
-    name: 'Raad & Spiky',
-    repo: `${GITHUB_PROFILE}/raad-and-spiky`,
-    text: 'Two dogs that live on your Windows desktop and work as AI agents. They answer questions, look at your screen when you ask and do tasks, and they check with you before anything risky. Runs on your own Claude Code login.',
-    tags: ['Electron', 'Claude Agent SDK', 'Windows'],
-    license: 'MIT',
-    thumbnail: '/thumbnails/cards/raadspiky.webp',
-    install: 'git clone https://github.com/mohanadbarakattt/raad-and-spiky',
   },
   {
     name: 'Claude HQ',
@@ -61,12 +81,14 @@ export const PUBLIC_CODE: Repo[] = [
     repo: `${GITHUB_PROFILE}/apexone-knowledge-assistant`,
     text: 'A CPU-only employee knowledge assistant built for a hiring assessment. It checks permission before it searches, verifies every claim and citation, and declines when it cannot support an answer.',
     tags: ['Python', 'RAG', 'Evals'],
+    thumbnail: '/thumbnails/cards/apexone.webp',
   },
   {
     name: 'AutoLeadss',
     repo: `${GITHUB_PROFILE}/autoleadss`,
     text: 'Membership systems for repeat-service businesses: bilingual storefront, online packages, customer QR passes, a staff scanner and an owner dashboard.',
     tags: ['React', 'TypeScript', 'Memberships'],
+    thumbnail: '/thumbnails/cards/autoleads.webp',
     link: { href: 'https://autoleadss.com', label: 'Live site' },
   },
   {
@@ -74,6 +96,7 @@ export const PUBLIC_CODE: Repo[] = [
     repo: `${GITHUB_PROFILE}/lashcartel-store`,
     text: 'The online store AutoLeadss built for Lash Cartel Cosmetics, with Stripe checkout.',
     tags: ['HTML', 'Stripe', 'Client work'],
+    thumbnail: '/thumbnails/cards/lashcartel.webp',
     link: { href: 'https://www.lashcartelcosmetics.com', label: 'Live site' },
   },
   {
@@ -81,5 +104,6 @@ export const PUBLIC_CODE: Repo[] = [
     repo: `${GITHUB_PROFILE}/mbai-group`,
     text: 'The code for this website, including the interactive demos and the clip portfolio.',
     tags: ['React', 'Vite', 'TypeScript'],
+    thumbnail: '/thumbnails/cards/mbaigroup.webp',
   },
 ];

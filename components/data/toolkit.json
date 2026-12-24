@@ -3,7 +3,7 @@
     "id": "kit-video-engine",
     "type": "kit",
     "title": "Video engine",
-    "text": "Give an AI a recording and get a finished video. It cuts pauses, adds captions, titles, b-roll and music, and runs on your own computer.",
+    "text": "Give an AI a recording, or photos and a song, and get a finished video. Everything runs on your own computer.",
     "project": "Video Engine",
     "items": [
       [
@@ -15,8 +15,24 @@
         "Picks the best parts of a long recording"
       ],
       [
+        "Video formats",
+        "Picks a structure: list, myth and fact, how to, story and more"
+      ],
+      [
+        "Beat montage",
+        "Cuts photos and clips to the beat of a song"
+      ],
+      [
+        "Style and motion",
+        "Colour looks, effects, zooms, transitions and sounds"
+      ],
+      [
         "Captions and hooks",
         "Openings, on-screen titles, captions and post text"
+      ],
+      [
+        "AI shots",
+        "Writes prompts that turn a photo into a moving shot"
       ],
       [
         "Make ad",
@@ -32,7 +48,8 @@
       "href": "https://github.com/mohanadbarakattt/video-engine",
       "label": "View code, or use it with another AI"
     },
-    "added": "2026-12-24"
+    "added": "2026-12-24",
+    "thumbnail": "/thumbnails/cards/videoengine.webp"
   },
   {
     "id": "kit-website",
@@ -199,11 +216,117 @@
     "added": "2026-12-24"
   },
   {
+    "id": "video-looks",
+    "type": "asset",
+    "title": "Video colour looks",
+    "text": "Six .cube colour files for CapCut on desktop, Premiere Pro, DaVinci Resolve, FFmpeg and other editors that take LUTs.",
+    "project": "Video Engine",
+    "items": [
+      [
+        "warm",
+        "Soft contrast and golden light"
+      ],
+      [
+        "cinema",
+        "Cool shadows, warm skin and stronger contrast"
+      ],
+      [
+        "faded",
+        "Lifted blacks and gentle colour"
+      ],
+      [
+        "mono",
+        "Black and white with contrast"
+      ],
+      [
+        "night",
+        "Darker, bluer and quieter"
+      ],
+      [
+        "vivid",
+        "Strong colour for products and food"
+      ]
+    ],
+    "link": {
+      "href": "https://github.com/mohanadbarakattt/video-engine/tree/main/assets/looks",
+      "label": "Download from GitHub"
+    },
+    "added": "2026-12-24"
+  },
+  {
+    "id": "sound-effects",
+    "type": "asset",
+    "title": "Sound effects",
+    "text": "Seven short sounds for edits, made in code, free to use in any video.",
+    "project": "Video Engine",
+    "items": [
+      [
+        "whoosh",
+        "A fast move or a change of place"
+      ],
+      [
+        "pop",
+        "A title or sticker appearing"
+      ],
+      [
+        "click",
+        "A button or a small cut"
+      ],
+      [
+        "hit",
+        "A drop or an impact"
+      ],
+      [
+        "riser",
+        "Builds for 1.6 seconds before a reveal"
+      ],
+      [
+        "shutter",
+        "A photo or a freeze"
+      ],
+      [
+        "ding",
+        "A right answer or a tip"
+      ]
+    ],
+    "link": {
+      "href": "https://github.com/mohanadbarakattt/video-engine/tree/main/assets/sounds",
+      "label": "Download from GitHub"
+    },
+    "added": "2026-12-24"
+  },
+  {
+    "id": "video-formats",
+    "type": "skill",
+    "title": "Pick a video format",
+    "text": "Turns \"I want to post something\" into a clear structure, a shot list and a length.",
+    "project": "Video Engine",
+    "body": "---\nname: video-formats\ndescription: Use when someone wants a video but has no structure yet. Picks a short format, such as a list, myth and fact, tutorial, story or before and after, and turns it into a shot list.\n---\n\n# Pick a format\n\nAsk what the person can really show or say, then choose the format that fits it.\n\n| Format | Use it when | Beats |\n|---|---|---|\n| Three tips | They know something useful | Result first, tip, tip, best tip, one action |\n| Myth and fact | People believe something wrong | The myth as people say it, why it seems true, the fact, the proof |\n| Ranking | There are 3 to 5 things to compare | The rule for ranking, last place up to first, why first wins |\n| How to | There are steps to film | Finished result, steps in order, the common mistake, result again |\n| Story | Something happened | The tensest second, how it began, what went wrong, what changed |\n| Before and after | The change is real and filmed the same way | After, before, what was done, after again |\n| Question and answer | Customers keep asking | The question on screen, a one-line answer, the reason |\n| Day in the life | The work is good to look at | Start time, four or five moments, how it ended |\n| Reaction or clip | There is a strong moment | Two seconds of context, the moment, the reaction |\n| Quote | One line stands by itself | The line, who said it, one picture |\n\n1. Write the beats for this video, one line each, with what is said, what is seen and how long.\n2. Mark what is already filmed and what is missing. Ask for the missing shots or change the format.\n3. Titles follow the beats: number the tips and ranks, and show the name of anyone who speaks.\n4. If the length passes 45 seconds, cut the weakest beat and keep the pace.\n\nRankings and comparisons need a reason a viewer can check. Before-and-after pictures must show the same thing, in the same light, with nothing edited.\n",
+    "link": {
+      "href": "https://github.com/mohanadbarakattt/video-engine",
+      "label": "Use it with the video engine"
+    },
+    "added": "2026-12-24"
+  },
+  {
+    "id": "ai-shots",
+    "type": "skill",
+    "title": "Prompts for AI video shots",
+    "text": "Writes prompts that turn a photo into a moving shot, for any AI video tool you use.",
+    "project": "Video Engine",
+    "body": "---\nname: ai-shots\ndescription: Use to write prompts that turn a photo into a moving shot, or to plan b-roll, for any AI video tool the person already uses.\n---\n\n# Prompts for AI shots\n\nThis skill writes the prompts. Making the shot happens in the person's own AI video tool and usually costs credits, so show the prompt and say it may cost before anything runs.\n\n1. Look at the photo and write down what must not change: the face, the product, its label, the clothes, the place.\n2. Give the shot one camera move and one thing that moves. Two of each is where these tools break.\n3. Write the prompt in this order:\n\n   > [What must stay the same]. [One movement in the scene]. Camera: [one move, speed, start and end]. Light: [as in the photo, or one change]. [Seconds]. No text, no new people, no new objects.\n\n4. Moves that usually hold: slow push-in, slow pull-back, a short arc to one side, rising straight up, a still camera with wind, water or steam moving.\n5. Try the shortest length first. Check hands, faces, labels, straight lines and the last second. If it fails, make the movement smaller before you add more words.\n6. Put the shot in your edit and match its colour to the rest.\n\nRules:\n- Use photos of people only with their permission. Never make a real person seem to say or do something they did not.\n- Never use a made shot as proof that a product works, or as a real customer or place.\n- Use the platform's AI label when it asks for one.\n",
+    "link": {
+      "href": "https://github.com/mohanadbarakattt/video-engine",
+      "label": "Use it with the video engine"
+    },
+    "added": "2026-12-24"
+  },
+  {
     "id": "publish-repo-safely",
     "type": "skill",
     "title": "Publish a repo safely",
     "text": "Checks a private project for secrets, personal details and old history before it goes public.",
-    "project": "Raad & Spiky",
+    "project": "AI Pet Creator",
     "body": "---\nname: publish-repo-safely\ndescription: Use before making a private project public or pushing it to a new public repo. Finds secrets, personal data and missing licence files, including in old commits.\n---\n\n# Publish a repo safely\n\nPublic code is copied within minutes, so check first and push last.\n\n1. Work on a copy. Leave the private original as it is.\n2. Search the current files for API keys, tokens, passwords, .env files, email addresses, phone numbers, home folder paths and client names.\n3. Search the history too: `git log -p --all` shows deleted secrets. If one was ever committed, start the public copy with a fresh history and tell the owner to replace that key.\n4. Swap personal config for an example file that a stranger can fill in.\n5. Turn off anything that watches, records or sends data by default. Say in the README what the app reads and where it goes.\n6. Add a LICENSE. Public code without one is not open source.\n7. Follow the README on a clean clone and run the tests.\n8. Show the owner the file list and what you removed. Push only after they say yes.\n",
     "added": "2026-12-24"
   },
@@ -224,13 +347,13 @@
     "id": "desktop-eyes",
     "type": "skill",
     "title": "Let Claude Code see your screen",
-    "text": "Uses the Raad & Spiky desktop dogs as eyes and hands for apps that have no API.",
-    "project": "Raad & Spiky",
+    "text": "Uses your desktop pet as eyes and hands for apps that have no API.",
+    "project": "AI Pet Creator",
     "link": {
-      "href": "https://github.com/mohanadbarakattt/raad-and-spiky",
+      "href": "https://github.com/mohanadbarakattt/ai-pet-creator",
       "label": "Get the app"
     },
-    "body": "---\nname: desktop-eyes\ndescription: Use when you need to see the Windows screen or click through an app that has no API, CLI or MCP. Needs the Raad & Spiky desktop app running.\n---\n\n# Let Claude Code see your screen\n\nRun these from the raad-and-spiky folder:\n\n- `node bin/pets.js look` takes a screenshot and prints its path. Read that image to see the screen.\n- `node bin/pets.js do \"task\"` has the dogs do a task with the mouse and keyboard, then report back.\n- `node bin/pets.js say \"text\"` makes a dog say something on screen.\n\nRules:\n\n- Use `look` when you only need to see something. Use `do` only for clicking and typing.\n- Write each task in full: the app, the steps and what to report back. The dogs do not share your context.\n- Risky steps show an Allow or No card. If the answer is no, do not try again.\n- Never ask the dogs to type passwords or keys, send messages or pay for anything.\n",
+    "body": "---\nname: desktop-eyes\ndescription: Use when you need to see the Windows screen or click through an app that has no API, CLI or MCP. Needs the AI Pet Creator app running.\n---\n\n# Let Claude Code see your screen\n\nRun these from the ai-pet-creator folder:\n\n- `node bin/pets.js look` takes a screenshot and prints its path. Read that image to see the screen.\n- `node bin/pets.js do \"task\"` has the pet do a task with the mouse and keyboard, then report back.\n- `node bin/pets.js say \"text\"` makes the pet say something on screen.\n\nRules:\n\n- Use `look` when you only need to see something. Use `do` only for clicking and typing.\n- Write each task in full: the app, the steps and what to report back. The pet does not share your context.\n- Risky steps show an Allow or No card. If the answer is no, do not try again.\n- Never ask the pet to type passwords or keys, send messages or pay for anything.\n",
     "added": "2026-12-24"
   },
   {
@@ -348,10 +471,10 @@
     "id": "stack-desktop-pets",
     "type": "stack",
     "title": "Desktop AI agent",
-    "text": "Two animated dogs that can see your screen and do tasks when you allow it.",
-    "project": "Raad & Spiky",
+    "text": "An animated pet that can see your screen and do tasks when you allow it.",
+    "project": "AI Pet Creator",
     "link": {
-      "href": "https://github.com/mohanadbarakattt/raad-and-spiky",
+      "href": "https://github.com/mohanadbarakattt/ai-pet-creator",
       "label": "View code"
     },
     "items": [
@@ -365,7 +488,7 @@
       ],
       [
         "Canvas",
-        "The dogs are drawn in code, with no image files"
+        "Every pet is drawn in code from the choices you make, with no image files"
       ],
       [
         "zod",
@@ -373,7 +496,7 @@
       ],
       [
         "Local bridge",
-        "Lets Claude Code ask the dogs for a screenshot"
+        "Lets Claude Code ask the pet for a screenshot"
       ]
     ],
     "added": "2026-12-24"
