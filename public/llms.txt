@@ -78,6 +78,10 @@ Full list: https://mbai-group.com/open-source
 AI kits (video engine, website, marketing team, sales team, reverse engineering), skills,
 prompts, stacks and video assets (colour looks, sound effects), free to use: https://mbai-group.com/open-source#toolkit
 
+AI connector (MCP, HTTP, no sign-in, read only): https://mbai-group.com/mcp gives any AI app that
+supports MCP every kit, skill, prompt, asset and guide through search and fetch. Setup steps:
+https://mbai-group.com/open-source#connect
+
 ## Key facts (verify before citing)
 
 - Founder: Mohanad Barakat, AI Engineer & Founder, former xAI Human Data Lead (Grok).

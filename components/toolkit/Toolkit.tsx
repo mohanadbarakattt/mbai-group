@@ -18,7 +18,7 @@ const KIND: Record<Kind, string> = { kit: 'Kit', skill: 'Skill', prompt: 'Prompt
 const thumb = (e: Entry) => e.thumbnail ?? `/thumbnails/cards/${e.id}.webp`;
 const button = 'inline-flex items-center gap-1.5 min-h-10 px-3.5 rounded-md border border-[#d6ddd6] bg-white text-sm hover:border-[#0f201c] transition-colors';
 
-const CopyButton: React.FC<{ text: string }> = ({ text }) => {
+export const CopyButton: React.FC<{ text: string; label?: string }> = ({ text, label = 'Copy' }) => {
   const [state, setState] = useState<'idle' | 'done' | 'failed'>('idle');
   const timer = useRef<number>(undefined);
   useEffect(() => () => window.clearTimeout(timer.current), []);
@@ -30,7 +30,7 @@ const CopyButton: React.FC<{ text: string }> = ({ text }) => {
   return (
     <button type="button" onClick={copy} className={button} aria-live="polite">
       {state === 'done' ? <Check size={15} aria-hidden /> : <Copy size={15} aria-hidden />}
-      {state === 'done' ? 'Copied' : state === 'failed' ? 'Select the text to copy' : 'Copy'}
+      {state === 'done' ? 'Copied' : state === 'failed' ? 'Select the text to copy' : label}
     </button>
   );
 };
