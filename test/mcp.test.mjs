@@ -71,3 +71,12 @@ test('bad requests get a clear answer', async () => {
   const pre = await fetch(url, { method: 'OPTIONS' });
   assert.ok(pre.status === 204 && pre.headers.get('access-control-allow-origin') === '*');
 });
+// Claude asks these addresses whether a sign-in is needed. A web page in reply makes it refuse the connector.
+test('the site says plainly that there is no sign-in', { skip: !process.env.MCP_URL && 'needs the live site' }, async () => {
+  const paths = ['/.well-known/oauth-protected-resource', '/.well-known/oauth-protected-resource/mcp', '/.well-known/oauth-authorization-server', '/.well-known/oauth-authorization-server/mcp', '/.well-known/openid-configuration', '/mcp/.well-known/openid-configuration', '/register'];
+  for (const p of paths) assert.equal((await fetch(new URL(p, url))).status, 404, p);
+});
+test('the address also works with a slash at the end', { skip: !process.env.MCP_URL && 'needs the live site' }, async () => {
+  const r = await fetch(`${url}/`, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream' }, body: '{"jsonrpc":"2.0","id":1,"method":"ping"}' });
+  assert.equal(r.status, 200);
+});

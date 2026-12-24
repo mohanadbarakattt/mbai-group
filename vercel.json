@@ -1,6 +1,7 @@
 {
   "rewrites": [
     { "source": "/mcp", "destination": "/api/mcp" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/mcp/", "destination": "/api/mcp" },
+    { "source": "/((?!\\.well-known/|mcp/|register$).*)", "destination": "/index.html" }
   ]
 }
