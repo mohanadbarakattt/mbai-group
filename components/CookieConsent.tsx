@@ -42,13 +42,13 @@ export default function CookieConsent() {
     <div
       role="region"
       aria-label="Cookie consent"
-      className="cookie-card fixed bottom-4 left-4 right-4 sm:right-auto sm:max-w-xs z-50 glass-strong rounded-2xl"
+      className="cookie-card fixed bottom-0 inset-x-0 z-50 bg-white border-t border-[#d6ddd6]"
     >
-      <div className="px-5 py-4">
-        <p className="text-sm text-[#f1f5f4]">{c.body}</p>
+      <div className="wrap py-3 flex flex-col md:flex-row md:items-center gap-3 md:gap-8">
+        <p className="text-sm text-[#0f201c] md:flex-1">{c.body}</p>
 
         {manage && (
-          <label className="mt-3 flex items-center gap-2 text-sm text-[#a7b7b4]">
+          <label className="flex items-center gap-2 text-sm text-[#4d5f59]">
             <input
               type="checkbox"
               checked={analytics}
@@ -59,18 +59,18 @@ export default function CookieConsent() {
           </label>
         )}
 
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2 shrink-0">
           <button
             type="button"
             onClick={() => { save(true); setVisible(false); }}
-            className="btn-primary rounded-xl px-4 py-2 text-sm"
+            className="btn-primary rounded-md px-4 py-2 text-sm"
           >
             {c.acceptAll}
           </button>
           <button
             type="button"
             onClick={() => { save(false); setVisible(false); }}
-            className="btn-ghost rounded-xl px-4 py-2 text-sm"
+            className="btn-ghost rounded-md px-4 py-2 text-sm"
           >
             {c.rejectAll}
           </button>
@@ -78,7 +78,7 @@ export default function CookieConsent() {
             <button
               type="button"
               onClick={() => { save(analytics); setVisible(false); }}
-              className="btn-ghost rounded-xl px-4 py-2 text-sm"
+              className="btn-ghost rounded-md px-4 py-2 text-sm"
             >
               {c.saveChoices}
             </button>
@@ -86,7 +86,7 @@ export default function CookieConsent() {
             <button
               type="button"
               onClick={() => setManage(true)}
-              className="rounded-xl px-4 py-2 text-sm text-[#a7b7b4] hover:text-[#f1f5f4] transition-colors"
+              className="rounded-md px-4 py-2 text-sm text-[#4d5f59] hover:text-[#0f201c] transition-colors"
             >
               {c.manage}
             </button>

@@ -13,7 +13,7 @@ import type { Dict } from './types';
  */
 const en: Dict = {
   nav: {
-    ventures: 'Ventures',
+    ventures: 'Products',
     process: 'Process',
     demos: 'Demos',
     clips: 'Clips',
@@ -92,7 +92,7 @@ const en: Dict = {
   footer: {
     explore: 'Explore',
     legal: 'Legal',
-    venturesLink: 'Ventures',
+    venturesLink: 'Products',
     demosLink: 'Demos',
     githubLink: 'GitHub',
     claudeLink: 'Claude',

@@ -18,7 +18,7 @@ interface VideoSlotProps {
  * real clip — so dropping a finished asset into public/media/ is the only
  * change needed to go live, no layout work.
  */
-const VideoSlot: React.FC<VideoSlotProps> = ({ src, poster, label, accent = '#2a9d8f', className = '' }) => {
+const VideoSlot: React.FC<VideoSlotProps> = ({ src, poster, label, accent = '#0b6b5e', className = '' }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -33,7 +33,7 @@ const VideoSlot: React.FC<VideoSlotProps> = ({ src, poster, label, accent = '#2a
   }, [src]);
 
   return (
-    <div className={`relative w-full aspect-video rounded-2xl overflow-hidden border border-[#263437] ${className}`}>
+    <div className={`relative w-full aspect-video rounded-2xl overflow-hidden border border-[#d6ddd6] ${className}`}>
       {src ? (
         <video
           ref={videoRef}
@@ -48,13 +48,13 @@ const VideoSlot: React.FC<VideoSlotProps> = ({ src, poster, label, accent = '#2a
           className="w-full h-full object-cover"
         />
       ) : (
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3" style={{ background: `radial-gradient(circle at 50% 42%, ${accent}22, #10191c 72%)` }}>
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3" style={{ background: `radial-gradient(circle at 50% 42%, ${accent}22, #ffffff 72%)` }}>
           <div className="absolute inset-0 grid-fade opacity-50" />
           <PlayCircle size={38} style={{ color: accent }} className="relative opacity-40" aria-hidden="true" />
-          <p className="relative text-[11px] uppercase tracking-[0.15em] text-[#92a5a1] px-6 text-center">{label}</p>
+          <p className="relative text-[11px] uppercase tracking-[0.15em] text-[#5b6c66] px-6 text-center">{label}</p>
         </div>
       )}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#080d0f]/55 to-transparent pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#f5f7f2]/55 to-transparent pointer-events-none" />
     </div>
   );
 };

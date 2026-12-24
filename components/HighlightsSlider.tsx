@@ -50,14 +50,14 @@ const HighlightsSlider: React.FC = () => {
             {SLIDES.map((s, k) => (
               <div key={s.name} className="w-full shrink-0 grid md:grid-cols-2 gap-6 md:gap-10 p-6 md:p-10 items-center" role="group" aria-roledescription="slide" aria-label={`${k + 1} of ${n}: ${s.name}`} aria-hidden={k !== i}>
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#2a9d8f] mb-3">{s.name} · {s.kicker}</p>
-                  <h3 className="text-2xl md:text-4xl font-semibold leading-tight text-[#f1f5f4] mb-4">{s.title}</h3>
-                  <p className="text-[#c3cecc] text-base leading-relaxed mb-6">{s.text}</p>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0b6b5e] mb-3">{s.name} · {s.kicker}</p>
+                  <h3 className="text-2xl md:text-4xl font-semibold leading-tight text-[#0f201c] mb-4">{s.title}</h3>
+                  <p className="text-[#2c3f39] text-base leading-relaxed mb-6">{s.text}</p>
                   <a href={s.href} target={s.external ? '_blank' : undefined} rel="noopener noreferrer" tabIndex={k === i ? 0 : -1} className="btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm no-underline">
                     {s.cta} <ArrowUpRight size={15} />
                   </a>
                 </div>
-                <div className="rounded-2xl overflow-hidden border border-white/10 shadow-[0_20px_40px_-24px_rgba(20,17,15,0.45)] bg-white/[0.035]">
+                <div className="rounded-2xl overflow-hidden border border-[#0f201c]/10 shadow-[0_20px_40px_-24px_rgba(20,17,15,0.45)] bg-[#0f201c]/[.03]">
                   <img src={s.image} alt={`${s.name} preview`} loading={k === 0 ? 'eager' : 'lazy'} decoding="async" className="w-full aspect-video object-cover object-top" />
                 </div>
               </div>
@@ -68,7 +68,7 @@ const HighlightsSlider: React.FC = () => {
           <div className="flex gap-2" role="group" aria-label="Choose slide">
             {SLIDES.map((s, k) => (
               <button key={s.name} aria-pressed={k === i} aria-label={`Show ${s.name}`} onClick={() => go(k)}
-                className={`h-2 rounded-full transition-all ${k === i ? 'w-8 bg-[#2a9d8f]' : 'w-2 bg-white/20 hover:bg-white/40'}`} />
+                className={`h-2 rounded-full transition-all ${k === i ? 'w-8 bg-[#0b6b5e]' : 'w-2 bg-white/20 hover:bg-white/40'}`} />
             ))}
           </div>
           <div className="flex gap-2">

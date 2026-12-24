@@ -20,7 +20,7 @@ const StatsSection: React.FC = () => {
   }, []);
 
   return (
-    <section ref={ref} className="py-20 px-6 bg-transparent border-y border-[#263437] relative overflow-hidden">
+    <section ref={ref} className="py-20 px-6 bg-transparent border-y border-[#d6ddd6] relative overflow-hidden">
       <div className="max-w-6xl mx-auto relative">
 
         {/* Asymmetric header — left-aligned with large decorative number right */}
@@ -28,11 +28,11 @@ const StatsSection: React.FC = () => {
           className={`mb-10 flex items-end justify-between gap-8 transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
         >
           <div className="shrink-0 hidden sm:block select-none pointer-events-none">
-            <p className="text-7xl md:text-8xl font-semibold text-[#2a9d8f] leading-none">{dict.stats.leadsBig}</p>
-            <p className="text-xs text-[#a7b7b4] mt-1 tracking-wide font-medium">{dict.stats.leadsLabel}</p>
+            <p className="text-7xl md:text-8xl font-semibold text-[#0b6b5e] leading-none">{dict.stats.leadsBig}</p>
+            <p className="text-xs text-[#4d5f59] mt-1 tracking-wide font-medium">{dict.stats.leadsLabel}</p>
           </div>
           <div className="sm:text-right">
-            <p className="text-xs uppercase tracking-[0.18em] text-[#2a9d8f] mb-3">{dict.stats.eyebrow}</p>
+            <p className="text-xs uppercase tracking-[0.18em] text-[#0b6b5e] mb-3">{dict.stats.eyebrow}</p>
             <h2 className="text-3xl md:text-4xl font-semibold tracking-tight leading-snug">
               {dict.stats.heading1}<br className="hidden sm:block" /> {dict.stats.heading2}
             </h2>
@@ -41,13 +41,13 @@ const StatsSection: React.FC = () => {
 
         {/* Stats strip */}
         <div
-          className={`mb-10 grid grid-cols-3 divide-x divide-[#263437] glass-card rounded-2xl overflow-hidden transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
+          className={`mb-10 grid grid-cols-3 divide-x divide-[#d6ddd6] glass-card rounded-2xl overflow-hidden transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
           style={{ transitionDelay: '100ms' }}
         >
           {dict.stats.items.map((s) => (
             <div key={s.label} className="px-4 py-5 text-center">
-              <p className="text-2xl md:text-3xl font-semibold text-[#2a9d8f]">{s.number}</p>
-              <p className="text-xs text-[#a7b7b4] mt-1">{s.label}</p>
+              <p className="text-2xl md:text-3xl font-semibold text-[#0b6b5e]">{s.number}</p>
+              <p className="text-xs text-[#4d5f59] mt-1">{s.label}</p>
             </div>
           ))}
         </div>
@@ -58,8 +58,8 @@ const StatsSection: React.FC = () => {
             className={`glass-card rounded-2xl p-8 text-center transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}
             style={{ transitionDelay: '200ms' }}
           >
-            <Quote size={18} className="text-[#2a9d8f]/70 mx-auto mb-3" />
-            <p className="text-sm text-[#a7b7b4] leading-relaxed max-w-xl mx-auto">
+            <Quote size={18} className="text-[#0b6b5e]/70 mx-auto mb-3" />
+            <p className="text-sm text-[#4d5f59] leading-relaxed max-w-xl mx-auto">
               Client testimonials will appear here once the owner publishes attributed quotes.
               No placeholder reviews are shown.
             </p>
@@ -84,19 +84,19 @@ const StatsSection: React.FC = () => {
                 style={{ transitionDelay: `${200 + i * 100}ms` }}
               >
                 <div className="flex items-start justify-between gap-4">
-                  <span className="text-lg font-semibold text-[#2a9d8f] leading-tight tracking-tight">
+                  <span className="text-lg font-semibold text-[#0b6b5e] leading-tight tracking-tight">
                     {t.outcome}
                   </span>
-                  <Quote size={18} className="text-[#2a9d8f]/70 shrink-0 mt-0.5" />
+                  <Quote size={18} className="text-[#0b6b5e]/70 shrink-0 mt-0.5" />
                 </div>
 
-                <p className="text-[#a7b7b4] text-sm leading-relaxed flex-1">
+                <p className="text-[#4d5f59] text-sm leading-relaxed flex-1">
                   "{t.quote}"
                 </p>
 
-                <div className="pt-4 border-t border-[#263437]">
-                  <p className="text-[#f1f5f4] text-sm font-semibold">{t.name}</p>
-                  <p className="text-[#a7b7b4] text-xs mt-0.5">
+                <div className="pt-4 border-t border-[#d6ddd6]">
+                  <p className="text-[#0f201c] text-sm font-semibold">{t.name}</p>
+                  <p className="text-[#4d5f59] text-xs mt-0.5">
                     {t.role} · {t.company}
                   </p>
                 </div>

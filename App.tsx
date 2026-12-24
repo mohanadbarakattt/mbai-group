@@ -4,13 +4,15 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { TooltipProvider } from './autoleads/components/ui/tooltip';
 import { Toaster } from './autoleads/components/ui/toaster';
 import Navigation from './components/Navigation';
-import Hero from './components/Hero';
-import FounderCredentials from './components/FounderCredentials';
-import HowWeWork from './components/HowWeWork';
+import HeroShow from './components/home/HeroShow';
+import Ticker from './components/home/Ticker';
+import Needs from './components/home/Needs';
+import ProductIndex from './components/home/ProductIndex';
+import ClipReel from './components/home/ClipReel';
+import Process from './components/home/Process';
+import Founder from './components/home/Founder';
+import OpenTools from './components/home/OpenTools';
 import Demos from './components/Demos';
-import Ventures from './components/Ventures';
-import Projects from './components/Projects';
-import AutoClipperSection from './components/AutoClipperSection';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import AboutPage from './components/AboutPage';
@@ -19,36 +21,18 @@ import Seo from './components/Seo';
 import FAQSection from './components/FAQSection';
 import CookieConsent from './components/CookieConsent';
 import { I18nProvider } from './i18n';
+import { HOME } from './i18n/home';
+import { LazyMotion, MotionConfig } from 'motion/react';
+import WhenReady from './components/motion/WhenReady';
 
 const HOME_FAQ_JSONLD = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: 'What is MB AI Group?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: "MB AI Group (MBAI Solutions) is an AI product studio based in Cairo, Egypt and Dubai, UAE, founded by Mohanad Barakat, a former xAI Human Data Lead. It builds AI agents, data systems, and products for MENA businesses, and ships its own ventures — AutoLeadss, TUT, IBNI, Virlo, and Be3ly.",
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'What is AutoLeadss?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'AutoLeadss is the done-for-you growth arm of MB AI Group: membership systems for repeat-service businesses in Egypt (subscription storefront, upfront payment to the merchant account, customer QR passes, staff redemption, owner dashboard), website design and rebuilds, ads management, and AI-assisted lead generation. Live at autoleadss.com.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'How many products has MB AI Group shipped or demoed?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: "Five ventures (AutoLeadss, TUT, IBNI, Virlo Studio, Be3ly) plus interactive engineering demos and open-source projects are shown on mbai-group.com. Live products: AutoLeadss (autoleadss.com) and TUT (tutapp.co). IBNI (ibni-v2.vercel.app) and Virlo Studio (virlo-studio.vercel.app) are previews; Be3ly is building.",
-      },
-    },
-  ],
+  mainEntity: HOME.en.faq.items.map(({ q, a }) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
 };
 
 const AutoLeadsHome = lazy(() => import('./autoleads/pages/Home'));
@@ -59,36 +43,46 @@ const IbniPage = lazy(() => import('./pages/ventures/IbniPage'));
 const TutPage = lazy(() => import('./pages/ventures/TutPage'));
 const Be3lyPage = lazy(() => import('./pages/ventures/Be3lyPage'));
 const ClipsPage = lazy(() => import('./pages/ClipsPage'));
+const ScrollMotion = lazy(() => import('./components/motion/ScrollMotion'));
+const motionFeatures = () => import('./components/motion/features').then((x) => x.default);
+const BrandPage = lazy(() => import('./pages/BrandPage'));
 const OpenSourcePage = lazy(() => import('./pages/OpenSourcePage'));
 const PrivacyPolicy = lazy(() => import('./components/legal/PrivacyPolicy'));
 const TermsOfService = lazy(() => import('./components/legal/TermsOfService'));
 
 const PageLoader = () => (
-  <div className="min-h-screen flex items-center justify-center bg-transparent text-[#a7b7b4]">Loading…</div>
+  <div className="min-h-screen flex items-center justify-center bg-transparent text-[#4d5f59]">Loading…</div>
 );
 
 const queryClient = new QueryClient();
 
 function Home() {
   return (
-    <div className="min-h-screen bg-transparent text-[#f1f5f4] overflow-x-hidden">
+    <div className="min-h-screen bg-transparent text-[#0f201c] overflow-x-hidden">
       <Seo
-        title="MB AI Group — Frontier AI for MENA · Cairo & Dubai"
-        description="MB AI Group — founded by former xAI Human Data Lead Mohanad Barakat. AutoLeadss, TUT, IBNI, Virlo Studio, and Be3ly: AI products and growth services for the MENA region."
+        title="MB AI Group: websites, apps and AI agents, live in weeks"
+        description="AI product studio in Cairo and Dubai. We design and build websites, apps, AI agents and video tools in Arabic and English, and run our own products: TUT, AutoLeadss, IBNI, Virlo Studio and Be3ly."
         path="/"
         jsonLd={HOME_FAQ_JSONLD}
       />
       <Navigation />
       <main>
-        <Hero />
-        <Ventures />
-        <AutoClipperSection />
+        <LazyMotion features={motionFeatures} strict>
+        <MotionConfig reducedMotion="user">
+        <HeroShow />
+        <Ticker />
+        <Needs />
+        <ProductIndex />
+        <ClipReel />
         <Demos />
-        <Projects />
-        <HowWeWork />
-        <FounderCredentials />
+        <Process />
+        <Founder />
+        <OpenTools />
         <FAQSection />
         <Contact />
+        </MotionConfig>
+        </LazyMotion>
+        <WhenReady><ScrollMotion /></WhenReady>
       </main>
       <Footer />
     </div>
@@ -159,6 +153,9 @@ function App() {
             </Route>
             <Route path="/open-source">
               <Suspense fallback={<PageLoader />}><OpenSourcePage /></Suspense>
+            </Route>
+            <Route path="/brand">
+              <Suspense fallback={<PageLoader />}><BrandPage /></Suspense>
             </Route>
             <Route path="/privacy">
               <Suspense fallback={<PageLoader />}><PrivacyPolicy /></Suspense>

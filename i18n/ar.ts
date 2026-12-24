@@ -9,7 +9,7 @@ import type { Dict } from './types';
  */
 const ar: Dict = {
   nav: {
-    ventures: 'المشاريع',
+    ventures: 'المنتجات',
     process: 'طريقة العمل',
     demos: 'التجارب التفاعلية',
     clips: 'المقاطع',
@@ -88,7 +88,7 @@ const ar: Dict = {
   footer: {
     explore: 'استكشف',
     legal: 'قانوني',
-    venturesLink: 'المشاريع',
+    venturesLink: 'المنتجات',
     demosLink: 'التجارب',
     githubLink: 'GitHub',
     claudeLink: 'Claude',

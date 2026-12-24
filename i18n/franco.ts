@@ -11,7 +11,7 @@ import type { Dict } from './types';
  */
 const franco: Dict = {
   nav: {
-    ventures: 'El Mashari3',
+    ventures: 'El Products',
     process: 'Shoghlana',
     demos: 'Demos',
     clips: 'Clips',
@@ -90,7 +90,7 @@ const franco: Dict = {
   footer: {
     explore: 'Estakshef',
     legal: 'Legal',
-    venturesLink: 'El Mashari3',
+    venturesLink: 'El Products',
     demosLink: 'Demos',
     githubLink: 'GitHub',
     claudeLink: 'Claude',

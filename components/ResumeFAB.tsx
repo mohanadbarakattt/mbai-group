@@ -46,7 +46,7 @@ const ResumeFAB: React.FC = () => {
         <FileText size={24} />
         <span className="font-semibold tracking-wide text-sm uppercase">Download CV</span>
         
-        <div className="absolute inset-0 rounded-full bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
+        <div className="absolute inset-0 rounded-full bg-[#0f201c]/10 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
       </button>
     </div>
   );

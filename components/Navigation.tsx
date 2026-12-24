@@ -11,11 +11,11 @@ const LanguageSwitcher: React.FC<{ compact?: boolean }> = ({ compact }) => {
   const { locale, setLocale, dict } = useI18n();
   return (
     <div
-      className={`inline-flex items-center gap-0.5 rounded-full border border-[#263437] bg-[#11191c] p-1 ${compact ? 'w-full justify-center' : ''}`}
+      className={`inline-flex items-center gap-0.5 rounded-full border border-[#d6ddd6] bg-[#ffffff] p-1 ${compact ? 'w-full justify-center' : ''}`}
       role="group"
       aria-label={dict.nav.languageLabel}
     >
-      <Globe size={13} className="hidden lg:block text-[#a7b7b4] ml-1.5 mr-0.5 shrink-0" aria-hidden />
+      <Globe size={13} className="hidden lg:block text-[#4d5f59] ml-1.5 mr-0.5 shrink-0" aria-hidden />
       {LOCALES.map((l) => (
         <button
           key={l}
@@ -25,7 +25,7 @@ const LanguageSwitcher: React.FC<{ compact?: boolean }> = ({ compact }) => {
           aria-label={LOCALE_NAMES[l]}
           title={LOCALE_NAMES[l]}
           className={`px-1.5 lg:px-2.5 py-1 rounded-full text-[10px] lg:text-[11px] font-semibold uppercase tracking-wide transition-colors ${
-            locale === l ? 'bg-white/10 text-[#f1f5f4]' : 'text-[#a7b7b4] hover:text-[#f1f5f4]'
+            locale === l ? 'bg-[#0f201c]/10 text-[#0f201c]' : 'text-[#4d5f59] hover:text-[#0f201c]'
           }`}
         >
           {LOCALE_LABELS[l]}
@@ -38,18 +38,11 @@ const LanguageSwitcher: React.FC<{ compact?: boolean }> = ({ compact }) => {
 const Navigation: React.FC = () => {
   const { dict } = useI18n();
   const [location, navigate] = useLocation();
-  const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('');
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  useEffect(() => {
-    const sectionIds = ['ventures', 'demos', 'how-we-work', 'contact'];
+    const sectionIds = ['ventures', 'demos'];
     const observers: IntersectionObserver[] = [];
     const sectionVisibility: Record<string, number> = {};
 
@@ -104,25 +97,22 @@ const Navigation: React.FC = () => {
     }
   };
 
-  // Ordered to match the actual scroll flow of the homepage (Ventures then
-  // Demos then How We Work then Contact — see App.tsx's Home section order).
+  // Same order as the home page.
   const navLinks = [
     { id: 'ventures', name: dict.nav.ventures, href: '/#ventures', sectionId: 'ventures' },
-    { id: 'demos', name: dict.nav.demos, href: '/#demos', sectionId: 'demos' },
     { id: 'clips', name: dict.nav.clips, href: '/clips', isExternal: true },
+    { id: 'demos', name: dict.nav.demos, href: '/#demos', sectionId: 'demos' },
     { id: 'open-source', name: dict.nav.openSource, href: '/open-source', isExternal: true },
-    { id: 'process', name: dict.nav.process, href: '/#how-we-work', sectionId: 'how-we-work' },
-    { id: 'contact', name: dict.nav.contact, href: '/#contact', sectionId: 'contact' },
     { id: 'our-story', name: dict.nav.ourStory, href: '/about', isExternal: true },
   ];
 
   const linkClass = (sectionId?: string) => {
     const isActive = sectionId && activeSection === sectionId;
     return [
-      'text-xs lg:text-sm font-medium transition-colors uppercase tracking-wide',
+      'text-[15px] transition-colors border-b-2',
       isActive
-        ? 'text-[#f1f5f4] border-b-2 border-[#2a9d8f] pb-0.5'
-        : 'text-[#a7b7b4] hover:text-[#f1f5f4]',
+        ? 'text-[#0f201c] border-[#0f201c]'
+        : 'text-[#0f201c] border-transparent hover:border-[#0f201c]',
     ].join(' ');
   };
 
@@ -130,13 +120,13 @@ const Navigation: React.FC = () => {
     const isActive = sectionId && activeSection === sectionId;
     return [
       'font-medium py-2 transition-colors',
-      isActive ? 'text-[#f1f5f4] font-semibold' : 'text-[#a7b7b4] hover:text-[#f1f5f4]',
+      isActive ? 'text-[#0f201c] font-semibold' : 'text-[#4d5f59] hover:text-[#0f201c]',
     ].join(' ');
   };
 
   return (
-    <nav className={`fixed inset-x-3 md:inset-x-6 z-50 transition-all duration-300 ${isScrolled ? 'top-3' : 'top-4 md:top-5'}`}>
-      <div className={`max-w-6xl mx-auto px-4 lg:px-5 py-2.5 rounded-full flex justify-between items-center gap-2 transition-all duration-300 ${isScrolled || isMobileMenuOpen ? 'glass-strong' : 'glass'}`}>
+    <nav className="fixed inset-x-0 top-0 z-50 bg-[#f5f7f2] border-b border-[#d6ddd6]">
+      <div className="wrap h-[68px] flex justify-between items-center gap-4">
 
         <a href="/" onClick={(e) => {
           if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -153,7 +143,7 @@ const Navigation: React.FC = () => {
           <span className="hidden lg:inline-flex"><Logo size={30} withWordmark /></span>
         </a>
 
-        <div className="hidden xl:flex items-center gap-6 min-w-0">
+        <div className="hidden lg:flex items-center gap-6 min-w-0">
           {navLinks.map((link) =>
             'isExternal' in link && link.isExternal ? (
               <Link key={link.id} href={link.href}
@@ -171,7 +161,7 @@ const Navigation: React.FC = () => {
           <LanguageSwitcher />
           <a
             href="/#contact"
-            className="btn-primary min-w-0 text-xs lg:text-sm font-semibold px-3 lg:px-5 py-2 lg:py-2.5 rounded-xl truncate max-w-[130px] lg:max-w-none no-underline inline-flex items-center justify-center"
+            className="btn-primary min-w-0 text-xs lg:text-sm font-semibold px-3 lg:px-5 py-2 lg:py-2.5 rounded-md no-underline inline-flex items-center justify-center"
             title={dict.nav.bookCall}
             onClick={(e) => handleAnchorClick(e, '/#contact')}
           >
@@ -179,13 +169,13 @@ const Navigation: React.FC = () => {
           </a>
         </div>
 
-        <button className="xl:hidden text-[#f1f5f4]" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} aria-label="Menu">
+        <button className="lg:hidden text-[#0f201c]" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} aria-label="Menu" aria-expanded={isMobileMenuOpen}>
           {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
 
       {isMobileMenuOpen && (
-        <div className="xl:hidden absolute top-full mt-2 inset-x-0 glass-strong rounded-2xl">
+        <div className="lg:hidden absolute top-full inset-x-0 bg-[#f5f7f2] border-b border-[#d6ddd6]">
           <div className="flex flex-col py-4 px-6 gap-4">
             {navLinks.map((link) =>
               'isExternal' in link && link.isExternal ? (

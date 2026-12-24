@@ -18,7 +18,7 @@ const ClipCard: React.FC<{ clip: Clip; showCaption?: boolean }> = ({ clip, showC
 
   return (
     <article id={clip.id} className="glass-card rounded-2xl overflow-hidden flex flex-col scroll-mt-28">
-      <div className="relative aspect-[9/16] bg-[#080d0f]">
+      <div className="relative aspect-[9/16] bg-[#0f201c]">
         <video
           ref={videoRef}
           src={clip.video}
@@ -36,7 +36,7 @@ const ClipCard: React.FC<{ clip: Clip; showCaption?: boolean }> = ({ clip, showC
             className="absolute inset-0 flex items-center justify-center bg-black/20 hover:bg-black/35 transition-colors group"
             aria-label={`Play: ${clip.title}`}
           >
-            <span className="w-16 h-16 rounded-full bg-[#2a9d8f] flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+            <span className="w-16 h-16 rounded-full bg-[#0b6b5e] flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
               <Play size={28} className="text-white ml-1" fill="currentColor" />
             </span>
           </button>
@@ -51,14 +51,14 @@ const ClipCard: React.FC<{ clip: Clip; showCaption?: boolean }> = ({ clip, showC
         </span>
       </div>
       <div className="p-4 flex flex-col gap-2 flex-grow">
-        <p className="text-[11px] uppercase tracking-[0.15em] text-[#2a9d8f] font-semibold">
+        <p className="text-[11px] uppercase tracking-[0.15em] text-[#0b6b5e] font-semibold">
           {clip.streamer} · {clip.game}
         </p>
-        <h3 dir="auto" className="text-sm font-semibold leading-snug text-[#f1f5f4]">{clip.title}</h3>
+        <h3 dir="auto" className="text-sm font-semibold leading-snug text-[#0f201c]">{clip.title}</h3>
         {showCaption && (
           <>
-            <p dir="auto" className="text-xs text-[#a7b7b4] leading-relaxed">{clip.caption}</p>
-            <p dir="auto" className="text-[11px] text-[#a7b7b4]/80">{clip.tags.join(' ')}</p>
+            <p dir="auto" className="text-xs text-[#4d5f59] leading-relaxed">{clip.caption}</p>
+            <p dir="auto" className="text-[11px] text-[#4d5f59]/80">{clip.tags.join(' ')}</p>
           </>
         )}
       </div>

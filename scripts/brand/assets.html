@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8">
+<!-- Source for og-image.png (?og) and the app icons (?icon). Render with render.py in this folder. -->
+<style>
+@font-face{font-family:R;src:url(../../node_modules/@fontsource-variable/readex-pro/files/readex-pro-latin-wght-normal.woff2);font-weight:160 700}
+*{margin:0;box-sizing:border-box}body{font-family:R;background:#ffb71b;color:#0f201c;overflow:hidden}
+#icon{width:512px;height:512px;display:grid;place-items:center}#icon svg{width:350px}
+#og{width:1200px;height:630px;padding:64px 72px;position:relative}
+#og header{display:flex;align-items:center;gap:20px;font-size:34px;font-weight:600}#og header svg{width:84px}
+#og h1{font-size:104px;line-height:1.04;letter-spacing:-.04em;font-weight:650;margin-top:64px}
+#og p{position:absolute;left:72px;bottom:56px;font-size:30px}
+#og i{position:absolute;top:0;bottom:0;width:44px}
+</style>
+<body><script>
+const m='<svg viewBox="0 0 164 134"><path fill="#0f201c" fill-rule="evenodd" d="M8 8 L56 56 L99 16 H120 C139 16 151 29 151 46 C151 56 147 63 139 69 C150 75 156 84 156 96 C156 114 142 126 123 126 H86 V62 H119 C128 62 135 55 135 46 C135 38 128 32 119 32 H105 L56 80 L24 48 V126 H8 Z M102 78 V110 H123 C132 110 139 104 139 95 C139 86 132 78 123 78 Z"/></svg>';
+const tones=['#f2a985','#f77fb4','#1c4b9c','#0b6b5e','#131a2b'];
+document.body.innerHTML=location.search==='?icon'?`<div id=icon>${m}</div>`:
+`<div id=og><header>${m}MB AI Group</header><h1>Got an idea?<br>We'll get it live<br>in weeks.</h1><p>Websites, apps, AI agents and video tools. Cairo and Dubai.</p>${tones.map((t,i)=>`<i style="background:${t};right:${i*44}px"></i>`).join('')}</div>`;
+</script>

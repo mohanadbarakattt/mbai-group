@@ -40,7 +40,7 @@ const ClipsPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-transparent text-[#f1f5f4] overflow-x-hidden">
+    <div className="min-h-screen bg-transparent text-[#0f201c] overflow-x-hidden">
       <Seo
         title="Stream Clips by AutoClipper · MB AI Group"
         description="Vertical Shorts, Reels and TikToks cut automatically from livestreams by AutoClipper: chat-spike detection, action-following crop, captions and hooks."
@@ -50,17 +50,17 @@ const ClipsPage: React.FC = () => {
       <Navigation />
       <main className="pt-36 pb-24 px-6">
         <div className="max-w-7xl mx-auto">
-          <Link href="/#autoclipper" className="inline-flex items-center gap-2 text-sm text-[#a7b7b4] hover:text-[#f1f5f4] no-underline mb-8">
+          <Link href="/#autoclipper" className="inline-flex items-center gap-2 text-sm text-[#4d5f59] hover:text-[#0f201c] no-underline mb-8">
             <ArrowLeft size={16} /> Back to MB AI Group
           </Link>
 
-          <p className="text-[#2a9d8f] text-xs font-semibold uppercase tracking-[0.2em] mb-3 flex items-center gap-2">
+          <p className="text-[#0b6b5e] text-xs font-semibold uppercase tracking-[0.2em] mb-3 flex items-center gap-2">
             <Scissors size={14} /> Clip portfolio
           </p>
           <h1 className="text-3xl md:text-5xl font-semibold mb-4 leading-tight">
-            Your stream, cut into <span className="text-[#2a9d8f]">clips people finish.</span>
+            Your stream, cut into <span className="text-[#0b6b5e]">clips people finish.</span>
           </h1>
-          <p className="text-[#a7b7b4] max-w-2xl mb-8">
+          <p className="text-[#4d5f59] max-w-2xl mb-8">
             Every clip below was found, cut, cropped to 9:16, captioned and given a hook by AutoClipper, with no
             manual editing. Streamers: want this running on your channel? Get in touch.
           </p>
@@ -68,7 +68,7 @@ const ClipsPage: React.FC = () => {
             <a href="mailto:mohanad.barakat@mbai-group.com?subject=Clips%20for%20my%20stream" className="btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-md text-sm no-underline">
               <Mail size={16} /> Get clips for your stream
             </a>
-            <a href={AUTOCLIPPER_REPO} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md text-sm border border-[#263437] text-[#f1f5f4] hover:border-[#2a9d8f] no-underline transition-colors">
+            <a href={AUTOCLIPPER_REPO} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md text-sm border border-[#d6ddd6] text-[#0f201c] hover:border-[#0b6b5e] no-underline transition-colors">
               <Github size={16} /> How it works (GitHub)
             </a>
           </div>
@@ -80,7 +80,7 @@ const ClipsPage: React.FC = () => {
                 type="button"
                 aria-pressed={streamer === s}
                 onClick={() => setStreamer(s)}
-                className={`px-4 py-2 rounded-full text-sm border transition-colors ${streamer === s ? 'border-[#2a9d8f] bg-[#2a9d8f]/15 text-[#f1f5f4]' : 'border-[#263437] text-[#a7b7b4] hover:text-[#f1f5f4]'}`}
+                className={`px-4 py-2 rounded-full text-sm border transition-colors ${streamer === s ? 'border-[#0b6b5e] bg-[#0b6b5e]/15 text-[#0f201c]' : 'border-[#d6ddd6] text-[#4d5f59] hover:text-[#0f201c]'}`}
               >
                 {s ? STREAMER_NAMES[s] ?? s : 'All'} ({s ? CLIPS.filter((c) => c.streamer === s).length : CLIPS.length})
               </button>
@@ -91,7 +91,7 @@ const ClipsPage: React.FC = () => {
             {shown.map((c) => <ClipCard key={c.id} clip={c} showCaption />)}
           </div>
 
-          <p className="text-xs text-[#a7b7b4]/80 mt-10 max-w-2xl">
+          <p className="text-xs text-[#4d5f59]/80 mt-10 max-w-2xl">
             Footage belongs to the streamers shown and is used here only to demonstrate the clipping tool.
             Streamers can ask for any clip to be removed at mohanad.barakat@mbai-group.com.
           </p>
