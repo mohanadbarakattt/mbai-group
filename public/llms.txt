@@ -65,8 +65,13 @@ Full list: https://mbai-group.com/open-source
   Clip portfolio for streamers: https://mbai-group.com/clips
   (machine-readable list: https://mbai-group.com/clips.json; link one clip with
   https://mbai-group.com/clips#clip-N).
+- Raad & Spiky: open-source desktop dogs for Windows that work as AI agents through
+  Claude Code (https://github.com/mohanadbarakattt/raad-and-spiky).
 - Claude HQ: open-source mission control for Claude Code (https://github.com/mohanadbarakattt/claude-hq).
 - Grok HQ: open-source mission control for Grok / xAI (https://github.com/mohanadbarakattt/grok-hq).
+
+AI kits (video engine, website, marketing team, sales team, reverse engineering), skills,
+prompts and stacks, free to use: https://mbai-group.com/open-source#toolkit
 
 ## Key facts (verify before citing)
 

@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, rmSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { buildSync } from 'esbuild';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '../..');
@@ -12,8 +13,11 @@ const tmp = join(here, '.out');
 mkdirSync(outDir, { recursive: true }); mkdirSync(tmp, { recursive: true });
 
 const WIDE = ['autoleads', 'tut', 'ibni', 'virlo', 'be3ly'];
-const ALL = [...WIDE, 'autoclipper', 'claudehq', 'grokhq', 'apexone'];
+const ALL = [...WIDE, 'autoclipper', 'claudehq', 'grokhq', 'apexone', 'raadspiky'];
 const ids = process.argv.slice(2).length ? process.argv.slice(2) : ALL;
+
+// The dogs poster uses the site's own dog drawing code.
+if (ids.includes('raadspiky')) buildSync({ entryPoints: [join(root, 'components/brand/dogs.ts')], bundle: true, format: 'iife', globalName: 'Dogs', outfile: join(tmp, 'dogs.js') });
 
 const browsers = [
   'C:/Program Files/Google/Chrome/Application/chrome.exe',

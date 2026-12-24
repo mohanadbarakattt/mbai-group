@@ -1,0 +1,381 @@
+[
+  {
+    "id": "kit-video-engine",
+    "type": "kit",
+    "title": "Video engine",
+    "text": "Give an AI a recording and get a finished video. It cuts pauses, adds captions, titles, b-roll and music, and runs on your own computer.",
+    "project": "Video Engine",
+    "items": [
+      [
+        "Edit video",
+        "The whole job, from recording to finished file"
+      ],
+      [
+        "Find moments",
+        "Picks the best parts of a long recording"
+      ],
+      [
+        "Captions and hooks",
+        "Openings, on-screen titles, captions and post text"
+      ],
+      [
+        "Make ad",
+        "Short ads from real product facts"
+      ],
+      [
+        "Review cut",
+        "Checks a draft before you post it"
+      ]
+    ],
+    "install": "/plugin marketplace add mohanadbarakattt/ai-kits\n/plugin install video-engine@ai-kits",
+    "link": {
+      "href": "https://github.com/mohanadbarakattt/video-engine",
+      "label": "View code, or use it with another AI"
+    },
+    "added": "2026-12-24"
+  },
+  {
+    "id": "kit-website",
+    "type": "kit",
+    "title": "Website kit",
+    "text": "Plan, design, write, build and check a site that does not look like a template.",
+    "project": "AI Kits",
+    "items": [
+      [
+        "Plan site",
+        "Decides what each page is for before any design"
+      ],
+      [
+        "Design direction",
+        "Picks a look that belongs to this business"
+      ],
+      [
+        "Write site copy",
+        "Writes plain text that sells without inventing"
+      ],
+      [
+        "Build site",
+        "Builds it fast, accessible and easy to change"
+      ],
+      [
+        "Add motion",
+        "Adds movement that helps instead of slowing the page"
+      ],
+      [
+        "Check site",
+        "Finds real problems before visitors do"
+      ]
+    ],
+    "install": "/plugin marketplace add mohanadbarakattt/ai-kits\n/plugin install website@ai-kits",
+    "link": {
+      "href": "https://github.com/mohanadbarakattt/ai-kits/blob/main/ready/website.md",
+      "label": "One file for ChatGPT, Gemini and others"
+    },
+    "added": "2026-12-24"
+  },
+  {
+    "id": "kit-marketing-team",
+    "type": "kit",
+    "title": "Marketing team",
+    "text": "A researcher, a writer and an editor that turn a brief into a campaign you can post.",
+    "project": "AI Kits",
+    "items": [
+      [
+        "Marketing brief",
+        "Turns a business into a one-page brief"
+      ],
+      [
+        "Run campaign",
+        "Runs the team from brief to ready posts"
+      ],
+      [
+        "Content calendar",
+        "Makes a calendar one person can keep"
+      ],
+      [
+        "Measure marketing",
+        "Reads the numbers and says what to do next"
+      ],
+      [
+        "Market researcher",
+        "Finds what customers and rivals say"
+      ],
+      [
+        "Campaign writer",
+        "Writes the posts, ads and emails"
+      ],
+      [
+        "Campaign editor",
+        "Fails anything vague, false or dull"
+      ]
+    ],
+    "install": "/plugin marketplace add mohanadbarakattt/ai-kits\n/plugin install marketing-team@ai-kits",
+    "link": {
+      "href": "https://github.com/mohanadbarakattt/ai-kits/blob/main/ready/marketing-team.md",
+      "label": "One file for ChatGPT, Gemini and others"
+    },
+    "added": "2026-12-24"
+  },
+  {
+    "id": "kit-sales-team",
+    "type": "kit",
+    "title": "Sales team",
+    "text": "Finds companies that fit, writes first messages, prepares calls and drafts proposals.",
+    "project": "AI Kits",
+    "items": [
+      [
+        "Ideal customer",
+        "Defines who to sell to and who to skip"
+      ],
+      [
+        "First message",
+        "Writes short first messages with a real reason"
+      ],
+      [
+        "Prepare call",
+        "Prepares a sales call and writes it up after"
+      ],
+      [
+        "Write proposal",
+        "Turns a call into a clear offer"
+      ],
+      [
+        "Review pipeline",
+        "Finds stuck deals and the next move for each"
+      ],
+      [
+        "Account researcher",
+        "Checks one company before you write to it"
+      ],
+      [
+        "Deal critic",
+        "Reads your message or proposal as the buyer"
+      ]
+    ],
+    "install": "/plugin marketplace add mohanadbarakattt/ai-kits\n/plugin install sales-team@ai-kits",
+    "link": {
+      "href": "https://github.com/mohanadbarakattt/ai-kits/blob/main/ready/sales-team.md",
+      "label": "One file for ChatGPT, Gemini and others"
+    },
+    "added": "2026-12-24"
+  },
+  {
+    "id": "kit-reverse-engineering",
+    "type": "kit",
+    "title": "Reverse engineering kit",
+    "text": "Works out how code, a product, a file or an API behaves, then helps you build your own version.",
+    "project": "AI Kits",
+    "items": [
+      [
+        "Start here",
+        "Sets the goal, the limits and the notes"
+      ],
+      [
+        "Map codebase",
+        "Explains an unfamiliar codebase with proof"
+      ],
+      [
+        "Study product",
+        "Learns how a product works by using it"
+      ],
+      [
+        "Decode format",
+        "Works out an undocumented file format"
+      ],
+      [
+        "Trace api",
+        "Documents an API by watching your own traffic"
+      ],
+      [
+        "Rebuild clean",
+        "Builds your own version without copying"
+      ]
+    ],
+    "install": "/plugin marketplace add mohanadbarakattt/ai-kits\n/plugin install reverse-engineering@ai-kits",
+    "link": {
+      "href": "https://github.com/mohanadbarakattt/ai-kits/blob/main/ready/reverse-engineering.md",
+      "label": "One file for ChatGPT, Gemini and others"
+    },
+    "added": "2026-12-24"
+  },
+  {
+    "id": "publish-repo-safely",
+    "type": "skill",
+    "title": "Publish a repo safely",
+    "text": "Checks a private project for secrets, personal details and old history before it goes public.",
+    "project": "Raad & Spiky",
+    "body": "---\nname: publish-repo-safely\ndescription: Use before making a private project public or pushing it to a new public repo. Finds secrets, personal data and missing licence files, including in old commits.\n---\n\n# Publish a repo safely\n\nPublic code is copied within minutes, so check first and push last.\n\n1. Work on a copy. Leave the private original as it is.\n2. Search the current files for API keys, tokens, passwords, .env files, email addresses, phone numbers, home folder paths and client names.\n3. Search the history too: `git log -p --all` shows deleted secrets. If one was ever committed, start the public copy with a fresh history and tell the owner to replace that key.\n4. Swap personal config for an example file that a stranger can fill in.\n5. Turn off anything that watches, records or sends data by default. Say in the README what the app reads and where it goes.\n6. Add a LICENSE. Public code without one is not open source.\n7. Follow the README on a clean clone and run the tests.\n8. Show the owner the file list and what you removed. Push only after they say yes.\n",
+    "added": "2026-12-24"
+  },
+  {
+    "id": "sync-site-with-products",
+    "type": "skill",
+    "title": "Match your site to your products",
+    "text": "Compares what a company site says about each product with the live product, then fixes the text, links and images.",
+    "project": "MB AI Group",
+    "link": {
+      "href": "https://github.com/mohanadbarakattt/mbai-group",
+      "label": "See the site code"
+    },
+    "body": "---\nname: sync-site-with-products\ndescription: Use when a company or portfolio site may be out of date with the products it lists, or after a product changes what it does, its price or its domain.\n---\n\n# Match your site to your products\n\n1. Open every live product and write down what it says today: what it does, who it is for, price, status and address. Use only these facts.\n2. Search the whole site repo for each product, not just the home page. Check translations, link lists, page titles, structured data, llms.txt, images and demos.\n3. List each mismatch as \"site says\" and \"product says\". Ask the owner about any that look deliberate.\n4. Fix the text in every language in the same change.\n5. Replace screenshots and drawings that show the old product.\n6. Search again for the old names, claims and links. Nothing should be left.\n7. Check the built pages on a phone and a desktop size. Report any claim you could not confirm.\n",
+    "added": "2026-12-24"
+  },
+  {
+    "id": "desktop-eyes",
+    "type": "skill",
+    "title": "Let Claude Code see your screen",
+    "text": "Uses the Raad & Spiky desktop dogs as eyes and hands for apps that have no API.",
+    "project": "Raad & Spiky",
+    "link": {
+      "href": "https://github.com/mohanadbarakattt/raad-and-spiky",
+      "label": "Get the app"
+    },
+    "body": "---\nname: desktop-eyes\ndescription: Use when you need to see the Windows screen or click through an app that has no API, CLI or MCP. Needs the Raad & Spiky desktop app running.\n---\n\n# Let Claude Code see your screen\n\nRun these from the raad-and-spiky folder:\n\n- `node bin/pets.js look` takes a screenshot and prints its path. Read that image to see the screen.\n- `node bin/pets.js do \"task\"` has the dogs do a task with the mouse and keyboard, then report back.\n- `node bin/pets.js say \"text\"` makes a dog say something on screen.\n\nRules:\n\n- Use `look` when you only need to see something. Use `do` only for clicking and typing.\n- Write each task in full: the app, the steps and what to report back. The dogs do not share your context.\n- Risky steps show an Allow or No card. If the answer is no, do not try again.\n- Never ask the dogs to type passwords or keys, send messages or pay for anything.\n",
+    "added": "2026-12-24"
+  },
+  {
+    "id": "score-stream-clips",
+    "type": "prompt",
+    "title": "Score a livestream clip",
+    "text": "The scoring prompt AutoClipper uses to decide which clips are worth posting, with its hook-writing rules.",
+    "project": "AutoClipper",
+    "link": {
+      "href": "https://github.com/mohanadbarakattt/autoclipper",
+      "label": "See it in AutoClipper"
+    },
+    "body": "You decide which livestream clips get posted as Shorts/Reels/TikToks for a page about: [YOUR NICHE].\nSource: [PLATFORM] streamer \"[NAME]\".\nWhat happens on screen: [SUMMARY]\nSpoken words: [TRANSCRIPT]\n\nScore standalone viral potential 1-10 for a cold viewer scrolling TikTok who doesn't know the streamer.\nJudge the MOMENT (what happens + the reaction), not how much is said.\n  9-10: instantly shareable - absurd/shocking event or huge reaction anyone gets in 2 seconds\n  7-8:  clear payoff a stranger understands: a funny fail, a glitch, a big reaction, a great line\n  5-6:  mildly amusing but needs context, or the payoff is weak\n  1-4:  normal gameplay, chatting, menus, nothing happens\n\nCopywriting rules:\n- Hook: max 6 words, in the clip's language. Open a curiosity gap or promise the payoff without revealing the ending. Name the thing that happens. No emojis, hashtags or ending punctuation. Never claim anything the clip does not show.\n- Title: lead with the most searchable words (game, person), then the tension.\n- Caption: one punchy line, then a short question that invites comments.\n\nReturn ONLY JSON:\n{\"viral_score\": float, \"top_banner_hook\": \"\", \"title\": \"max 90 chars\", \"caption\": \"1-2 sentences, credit the streamer by name\", \"hashtags\": [\"5 relevant tags without #\"]}",
+    "added": "2026-12-24"
+  },
+  {
+    "id": "site-audit",
+    "type": "prompt",
+    "title": "Audit my website",
+    "text": "Gets a ranked list of real problems with proof, instead of a page of generic tips.",
+    "project": "MB AI Group",
+    "body": "Audit my website: [URL]. The code is in this folder.\n\nOpen every page on a phone size and a desktop size. Check broken links, console errors, sideways scrolling, load weight, missing alt text, keyboard use, page titles and share images. Then read the text as a customer would. Can I tell what is sold, who it is for and what to do next within five seconds?\n\nCompare every claim, number and testimonial with something you can verify. List the ones you cannot.\n\nGive me one list, worst first. For each problem: where it is, what a visitor sees, how you confirmed it and the fix. Leave out generic advice. Do not change anything until I pick what to fix.",
+    "added": "2026-12-24"
+  },
+  {
+    "id": "plain-copy",
+    "type": "prompt",
+    "title": "Rewrite this in plain words",
+    "text": "Turns marketing text into short sentences a customer understands, without adding claims.",
+    "project": "MB AI Group",
+    "link": {
+      "href": "/brand",
+      "label": "Read our brand voice"
+    },
+    "body": "Rewrite the text below for [WHO IT IS FOR].\n\n- Say what it does. Talk to one person.\n- Short sentences and everyday words. No slogans or filler.\n- Only claim what is true. Do not add numbers, results or features that are not in the text.\n- If something is vague, keep it out and ask me about it at the end.\n- Keep product names and prices exactly as written.\n- If I ask for more than one language, write each one naturally instead of translating word for word.\n\nText:\n[PASTE HERE]",
+    "added": "2026-12-24"
+  },
+  {
+    "id": "stack-website",
+    "type": "stack",
+    "title": "This website",
+    "text": "A fast, animated site in three languages that still works on a cheap phone.",
+    "project": "MB AI Group",
+    "link": {
+      "href": "https://github.com/mohanadbarakattt/mbai-group",
+      "label": "View code"
+    },
+    "items": [
+      [
+        "React 19 + Vite",
+        "Pages load their code only when opened"
+      ],
+      [
+        "TypeScript",
+        "Catches mistakes before they ship"
+      ],
+      [
+        "Tailwind CSS 4",
+        "Styling"
+      ],
+      [
+        "three.js, GSAP, Motion, p5.js",
+        "Movement; the 3D and p5 parts stay off on phones"
+      ],
+      [
+        "wouter",
+        "Small page router"
+      ],
+      [
+        "Vercel",
+        "Publishes every push to main"
+      ]
+    ],
+    "added": "2026-12-24"
+  },
+  {
+    "id": "stack-autoclipper",
+    "type": "stack",
+    "title": "Stream clipper",
+    "text": "Finds and edits vertical clips on your own PC.",
+    "project": "AutoClipper",
+    "link": {
+      "href": "https://github.com/mohanadbarakattt/autoclipper",
+      "label": "View code"
+    },
+    "items": [
+      [
+        "Python + FastAPI",
+        "The app and its dashboard"
+      ],
+      [
+        "yt-dlp + Streamlink",
+        "Get the stream"
+      ],
+      [
+        "Gemini",
+        "Watches each clip and finds the moment"
+      ],
+      [
+        "Claude Code",
+        "Optional second opinion on the best clips"
+      ],
+      [
+        "faster-whisper",
+        "Word-by-word captions"
+      ],
+      [
+        "FFmpeg",
+        "Cuts, crops and renders"
+      ]
+    ],
+    "added": "2026-12-24"
+  },
+  {
+    "id": "stack-desktop-pets",
+    "type": "stack",
+    "title": "Desktop AI agent",
+    "text": "Two animated dogs that can see your screen and do tasks when you allow it.",
+    "project": "Raad & Spiky",
+    "link": {
+      "href": "https://github.com/mohanadbarakattt/raad-and-spiky",
+      "label": "View code"
+    },
+    "items": [
+      [
+        "Electron",
+        "See-through window over the desktop"
+      ],
+      [
+        "Claude Agent SDK",
+        "The brain, through your Claude Code login"
+      ],
+      [
+        "Canvas",
+        "The dogs are drawn in code, with no image files"
+      ],
+      [
+        "zod",
+        "Checks what the tools receive"
+      ],
+      [
+        "Local bridge",
+        "Lets Claude Code ask the dogs for a screenshot"
+      ]
+    ],
+    "added": "2026-12-24"
+  }
+]

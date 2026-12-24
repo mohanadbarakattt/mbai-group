@@ -27,6 +27,15 @@ export const OPEN_SOURCE: Repo[] = [
     link: { href: '/clips', label: 'Watch its clips' },
   },
   {
+    name: 'Raad & Spiky',
+    repo: `${GITHUB_PROFILE}/raad-and-spiky`,
+    text: 'Two dogs that live on your Windows desktop and work as AI agents. They answer questions, look at your screen when you ask and do tasks, and they check with you before anything risky. Runs on your own Claude Code login.',
+    tags: ['Electron', 'Claude Agent SDK', 'Windows'],
+    license: 'MIT',
+    thumbnail: '/thumbnails/cards/raadspiky.webp',
+    install: 'git clone https://github.com/mohanadbarakattt/raad-and-spiky',
+  },
+  {
     name: 'Claude HQ',
     repo: `${GITHUB_PROFILE}/claude-hq`,
     text: 'Mission control for Claude Code: a live usage dashboard for rate-limit windows, search across every past session, briefings for new sessions, and a cheap-model agent trio. Python standard library only, no telemetry.',

@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowUpRight, Github, Scale } from 'lucide-react';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
 import Seo from '../components/Seo';
+import Toolkit from '../components/toolkit/Toolkit';
 import { GITHUB_PROFILE, OPEN_SOURCE, PUBLIC_CODE, type Repo } from '../components/data/repos';
 
 const jsonLd = {
@@ -59,7 +60,7 @@ const OpenSourcePage: React.FC = () => {
     <div className="min-h-screen bg-transparent text-[#0f201c] overflow-x-hidden">
       <Seo
         title="Open-Source Projects · MB AI Group"
-        description="Side projects by Mohanad Barakat with public code: AutoClipper, Claude HQ, Grok HQ and more. Free to read, run and build on."
+        description="Side projects by Mohanad Barakat with public code: AutoClipper, Raad & Spiky, Claude HQ and Grok HQ, plus ready-made AI kits, skills and prompts."
         path="/open-source"
         jsonLd={jsonLd}
       />
@@ -71,7 +72,7 @@ const OpenSourcePage: React.FC = () => {
           </Link>
           <h1 className="text-3xl md:text-5xl font-semibold mb-4 leading-tight">Open-source projects</h1>
           <p className="text-[#4d5f59] max-w-2xl mb-8">
-            Side projects built in the open. Clone one, run it on your own machine, or open an issue if something breaks.
+            Side projects built in the open, and the kits, skills, prompts and stacks we made them with.
           </p>
           <a href={GITHUB_PROFILE} target="_blank" rel="noopener noreferrer" className="btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-md text-sm no-underline mb-16">
             <Github size={16} aria-hidden /> Follow on GitHub
@@ -80,10 +81,12 @@ const OpenSourcePage: React.FC = () => {
           <section aria-labelledby="oss-tools" className="mb-16">
             <h2 id="oss-tools" className="text-2xl font-semibold mb-2">Free to use and change</h2>
             <p className="text-[#4d5f59] text-sm mb-6 max-w-2xl">Released under the MIT licence.</p>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {OPEN_SOURCE.map((r) => <RepoCard key={r.name} repo={r} />)}
             </div>
           </section>
+
+          <Toolkit />
 
           <section aria-labelledby="oss-code">
             <h2 id="oss-code" className="text-2xl font-semibold mb-2">Code you can read</h2>

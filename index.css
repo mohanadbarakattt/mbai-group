@@ -339,7 +339,7 @@ h1, h2, h3, h4, h5, h6 {
 .founder :focus-visible, .contact :focus-visible { outline-color: currentColor; }
 
 /* Open source */
-.tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 40px; }
+.tools { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 40px; }
 .tools img { width: 100%; aspect-ratio: 2/1; object-fit: cover; border-radius: 10px; margin-bottom: 14px; transition: transform .3s; }
 .tools a:hover img { transform: translateY(-6px); }
 .tools a { display: block; }
