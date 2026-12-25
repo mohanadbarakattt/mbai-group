@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Check, Copy, Download, X } from 'lucide-react';
 import SmartLink from '../SmartLink';
+import { JoinForm, useMember } from './member';
 import data from '../data/toolkit.json';
 
 type Kind = 'kit' | 'skill' | 'prompt' | 'stack' | 'asset';
@@ -55,7 +56,9 @@ const Card: React.FC<{ entry: Entry; open: () => void }> = ({ entry: e, open }) 
   </li>
 );
 
-const Details: React.FC<{ entry: Entry }> = ({ entry: e }) => (
+const Details: React.FC<{ entry: Entry }> = ({ entry: e }) => {
+  const member = useMember();
+  return (
     <div>
       {e.items && (
         <dl className="grid sm:grid-cols-[minmax(0,15rem)_1fr] gap-x-6 mb-5">
@@ -76,16 +79,17 @@ const Details: React.FC<{ entry: Entry }> = ({ entry: e }) => (
           <pre tabIndex={0} aria-label={`How to install ${e.title}`} className="mb-4 whitespace-pre-wrap break-words rounded-lg border border-[#d6ddd6] bg-white p-4 text-[13px] leading-relaxed font-mono">{e.install}</pre>
         </>
       )}
-      <div className="flex flex-wrap items-center gap-3">
+      {!member ? <JoinForm source={e.id} why="Enter your email once to copy and download everything" button="Unlock, free" /> : <div className="flex flex-wrap items-center gap-3">
         {e.install && <CopyButton text={e.install} />}
         {e.body && <CopyButton text={e.body} />}
         {e.type === 'skill' && e.body && (
           <button type="button" onClick={() => download(e.body!)} className={button}><Download size={15} aria-hidden /> Download SKILL.md</button>
         )}
         {e.link && <SmartLink href={e.link.href} className="text-sm font-medium text-[#0b6b5e] underline underline-offset-4 py-2">{e.link.label}</SmartLink>}
-      </div>
+      </div>}
     </div>
-);
+  );
+};
 
 const Toolkit: React.FC = () => {
   const [filter, setFilter] = useState<Kind | 'all'>('all');
@@ -115,7 +119,7 @@ const Toolkit: React.FC = () => {
   return (
     <section id="toolkit" aria-labelledby="toolkit-title" className="pt-8 mb-16 scroll-mt-28">
       <h2 id="toolkit-title" className="text-2xl font-semibold mb-2">Kits, skills, prompts and assets</h2>
-      <p className="text-[#4d5f59] mb-6 max-w-2xl">What we use while building, added as we go. Open one to read it and copy it. A kit teaches an AI a whole job, and works with Claude, ChatGPT, Gemini and others. For a single skill, save the file as <code className="font-mono text-[0.9em]">.claude/skills/its-name/SKILL.md</code> and Claude Code picks it up.</p>
+      <p className="text-[#4d5f59] mb-6 max-w-2xl">What we use while building, added as we go. Open one to read it. Your email, once, unlocks copying and downloads. A kit teaches an AI a whole job, and works with Claude, ChatGPT, Gemini and others. For a single skill, save the file as <code className="font-mono text-[0.9em]">.claude/skills/its-name/SKILL.md</code> and Claude Code picks it up.</p>
       <div role="group" aria-label="Show" className="flex flex-wrap gap-2 mb-6">
         {FILTERS.map((f) => (
           <button key={f.id} type="button" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}

@@ -1,5 +1,122 @@
 [
   {
+    "id": "kit-product-launch",
+    "type": "kit",
+    "title": "Product launch kit",
+    "text": "Takes an idea from market check to first customers, for one person with a small budget.",
+    "project": "AI Kits",
+    "items": [
+      [
+        "Check the market",
+        "Rivals, free options and name clashes, with a verdict"
+      ],
+      [
+        "Test demand",
+        "Pass marks set before each test"
+      ],
+      [
+        "Set a price",
+        "What is left after fees, costs and refunds"
+      ],
+      [
+        "Claims you can prove",
+        "What you may say, what you may not, and the proof"
+      ],
+      [
+        "Get found",
+        "Google, and answers from ChatGPT, Claude and Gemini"
+      ],
+      [
+        "Launch in a month",
+        "A daily plan, numbers to count and a stop rule"
+      ]
+    ],
+    "install": "/plugin marketplace add mohanadbarakattt/ai-kits\n/plugin install product-launch@ai-kits",
+    "link": {
+      "href": "https://github.com/mohanadbarakattt/ai-kits/blob/main/ready/product-launch.md",
+      "label": "One file for ChatGPT, Gemini and others"
+    },
+    "added": "2026-12-25"
+  },
+  {
+    "id": "kit-desktop-app",
+    "type": "kit",
+    "title": "Desktop app kit",
+    "text": "Plans, builds, tests and ships an app that works offline and that people's own AI can use.",
+    "project": "AI Kits",
+    "items": [
+      [
+        "Plan offline app",
+        "What runs where, and which risky part to test first"
+      ],
+      [
+        "One project file",
+        "Undo, crash safety and fast exports"
+      ],
+      [
+        "Let AI use your app",
+        "Connects it to Claude, ChatGPT and others with MCP"
+      ],
+      [
+        "Learn from choices",
+        "Suggestions from real choices, used only after a yes"
+      ],
+      [
+        "Check licences",
+        "Finds code, models, fonts and sounds you may not ship"
+      ],
+      [
+        "Test like a stranger",
+        "A clean computer, no internet, and after a crash"
+      ],
+      [
+        "Ship an installer",
+        "Packaging, signing, downloads and updates for Windows"
+      ]
+    ],
+    "install": "/plugin marketplace add mohanadbarakattt/ai-kits\n/plugin install desktop-app@ai-kits",
+    "link": {
+      "href": "https://github.com/mohanadbarakattt/ai-kits/blob/main/ready/desktop-app.md",
+      "label": "One file for ChatGPT, Gemini and others"
+    },
+    "added": "2026-12-25"
+  },
+  {
+    "id": "kit-explainer-video",
+    "type": "kit",
+    "title": "Explainer video kit",
+    "text": "Turns a topic into an animated video drawn with code: script, drawings, movement, voice and a review.",
+    "project": "AI Kits",
+    "items": [
+      [
+        "Write explainer",
+        "Checked facts, three openings and one picture for each sentence"
+      ],
+      [
+        "Draw scenes",
+        "Draws the video in a web page and saves an MP4, with working code"
+      ],
+      [
+        "Move with meaning",
+        "Timing for movement, camera, impacts and on-screen text"
+      ],
+      [
+        "Voice and sound",
+        "Chooses a voice and times the pictures to its words"
+      ],
+      [
+        "Review animation",
+        "Checks story, picture, movement and text before you post"
+      ]
+    ],
+    "install": "/plugin marketplace add mohanadbarakattt/ai-kits\n/plugin install explainer-video@ai-kits",
+    "link": {
+      "href": "https://github.com/mohanadbarakattt/ai-kits/blob/main/ready/explainer-video.md",
+      "label": "One file for ChatGPT, Gemini and others"
+    },
+    "added": "2026-12-25"
+  },
+  {
     "id": "kit-video-engine",
     "type": "kit",
     "title": "Video engine",
@@ -37,6 +154,18 @@
       [
         "Make ad",
         "Short ads from real product facts"
+      ],
+      [
+        "Gaming video",
+        "A session or stream becomes a story, not a list of clips"
+      ],
+      [
+        "Lesson video",
+        "Tutorials and courses people can follow and repeat"
+      ],
+      [
+        "Fill the phone",
+        "Wide recordings become tall videos that fill the screen"
       ],
       [
         "Review cut",
@@ -294,6 +423,15 @@
       "label": "Download from GitHub"
     },
     "added": "2026-12-24"
+  },
+  {
+    "id": "benchmark-ai-work",
+    "type": "skill",
+    "title": "Test the work of an AI",
+    "text": "Finds out if an AI feature or prompt is good enough: a pass mark set first, a blind vote and an honest report.",
+    "project": "AI Kits",
+    "body": "---\nname: benchmark-ai-work\ndescription: Use to find out if an AI, a prompt or an automatic feature is good enough to use or sell. Sets the pass mark first, compares against a simple baseline, runs a blind vote and reports the misses.\n---\n\n# Test the work of an AI\n\n\"It looks good\" is not a result. Decide what good means, then try to prove yourself wrong.\n\n## 1. Write the rules before you look\n- The one job being tested, in a sentence.\n- Who has to be happy with it, and what they would do with the result.\n- The pass mark, as a number. For example: 70 out of 100 results can be used without changes.\n- What you will do if it passes and if it fails.\n\nSave this with a date. Do not move the pass mark after you see results.\n\n## 2. Collect real cases\nUse 20 or more, from different people and sources. Include dull, messy and difficult ones. Keep out anything you used while building or tuning, because the AI has already met it. Save the list so the next version meets the same cases.\n\n## 3. Pick something to beat\nA score means little alone. Compare with:\n- a very simple method, such as equal cuts, the first result or a template\n- what people use now\n- the previous version\n\nIf a simple method scores nearly the same, the AI adds little.\n\n## 4. Test the skill with a known answer\nWhere a right answer exists, ask for that answer and measure how close it gets. For example, give the AI a finished edit and the raw recording, and ask it to rebuild the edit. This checks that it can follow instructions. It does not show that it has good taste, so do not stop here.\n\n## 5. Run a blind vote\n- Show two results side by side with no names, one from the AI and one to beat.\n- Swap left and right by chance, because people favour a side.\n- Ask two separate questions: \"Which is better?\" and \"Would you use this one as it is?\" An AI can win the first every time and still fail the second.\n- Use at least three judges who did not build it. If AI judges stand in for people, say so and check a sample yourself.\n\n## 6. Read the misses\nSort every failure by cause. Fix the largest group first, then run the same cases again with the same pass mark. Keep a few new cases aside for the final check.\n\n## 7. Report it straight\n| | Result |\n|---|---|\n| Pass mark, set on | |\n| Passed? | |\n| Score, and the score of the simple method | |\n| Better in the blind vote | x of n |\n| Usable as it is | x of n |\n| Cases, judges, and who they were | |\n| Biggest cause of failure | |\n| What this does not show | |\n\nIf it missed the mark, write that in the first line. Never publish \"preferred 9 times out of 10\" without the usable number next to it.\n",
+    "added": "2026-12-25"
   },
   {
     "id": "video-formats",

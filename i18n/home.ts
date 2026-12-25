@@ -17,7 +17,7 @@ export interface HomeCopy {
   ventures: { heading: string; sub: string };
   clips: { heading1: string; heading2: string; text: string; cta: string; all: string; code: string; message: string };
   demos: { heading: string; sub: string };
-  process: { heading: string };
+  process: { heading: string; film: string };
   founder: { quote: string; role: string; story: string };
   open: { heading: string; sub: string; all: string; code: string };
   faq: { heading: string; items: { q: string; a: string }[] };
@@ -61,7 +61,7 @@ const en: HomeCopy = {
     cta: 'Get clips for your stream', all: 'Watch all clips', code: 'Read the code', message: 'Hi, I want clips made from my streams.',
   },
   demos: { heading: 'Try something', sub: 'Nine small demos that run right on this page.' },
-  process: { heading: 'How it goes' },
+  process: { heading: 'How it goes', film: 'A short animation: an idea becomes a plan, the plan becomes a website and a phone version, and visitors arrive.' },
   founder: {
     quote: 'I worked on the alignment systems behind frontier models. Now I use that same precision to build AI products for businesses here.',
     role: 'Founder. Former Human Data Lead at xAI.',
@@ -118,7 +118,7 @@ const ar: HomeCopy = {
     cta: 'احصل على مقاطع لبثّك', all: 'شاهد كل المقاطع', code: 'اطّلع على الكود', message: 'مرحبًا، أريد مقاطع من البث المباشر الخاص بي.',
   },
   demos: { heading: 'جرّب بنفسك', sub: 'تسع تجارب صغيرة تعمل داخل هذه الصفحة.' },
-  process: { heading: 'كيف نعمل' },
+  process: { heading: 'كيف نعمل', film: 'رسم متحرك قصير: فكرة تصبح خطة، ثم موقعًا ونسخة للهاتف، ثم يصل الزوار.' },
   founder: {
     quote: 'عملت على أنظمة المواءمة وراء أكثر النماذج تقدمًا. واليوم أستخدم الدقة نفسها لبناء منتجات ذكاء اصطناعي للأعمال هنا.',
     role: 'المؤسس. قائد سابق لفريق البيانات البشرية في xAI.',
@@ -175,7 +175,7 @@ const franco: HomeCopy = {
     cta: 'Hat clips lel stream bta3ak', all: 'Shoof kol el clips', code: 'Shoof el code', message: 'Hi, 3ayez clips men el streams bta3ti.',
   },
   demos: { heading: 'Garrab b nafsak', sub: '9 demos so3ayareen shaghaleen fel page di.' },
-  process: { heading: 'Ezay benashtaghal' },
+  process: { heading: 'Ezay benashtaghal', film: 'Animation 2osayara: el fekra betb2a plan, w el plan yeb2a website w version lel mobile, w ba3dein el nas tewsal.' },
   founder: {
     quote: 'Eshtaghalt 3ala el alignment systems elly wara a2wa el models. Delwa2ti basta5dem nafs el de22a 3ashan abni AI products lel businesses hena.',
     role: 'Founder. Kan Human Data Lead fi xAI.',

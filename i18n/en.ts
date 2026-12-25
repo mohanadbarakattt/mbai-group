@@ -20,6 +20,7 @@ const en: Dict = {
     openSource: 'Open Source',
     contact: 'Contact',
     ourStory: 'Our Story',
+    book: 'Consultation',
     bookCall: 'Get in touch',
     languageLabel: 'Language',
   },

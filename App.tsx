@@ -18,6 +18,7 @@ import Footer from './components/Footer';
 import AboutPage from './components/AboutPage';
 import NotFound from './components/NotFound';
 import Seo from './components/Seo';
+import Consult from './components/home/Consult';
 import FAQSection from './components/FAQSection';
 import CookieConsent from './components/CookieConsent';
 import { I18nProvider } from './i18n';
@@ -37,6 +38,9 @@ const HOME_FAQ_JSONLD = {
 
 const AutoLeadsHome = lazy(() => import('./autoleads/pages/Home'));
 const ThreeArabyApp = lazy(() => import('./3araby/App'));
+const BookPage = lazy(() => import('./pages/BookPage'));
+const BookingsAdmin = lazy(() => import('./components/admin/BookingsAdmin'));
+const PeopleAdmin = lazy(() => import('./components/admin/PeopleAdmin'));
 const TestimonialsAdmin = lazy(() => import('./components/admin/TestimonialsAdmin'));
 const VirloPage = lazy(() => import('./pages/ventures/VirloPage'));
 const IbniPage = lazy(() => import('./pages/ventures/IbniPage'));
@@ -77,6 +81,7 @@ function Home() {
         <Demos />
         <Process />
         <Founder />
+        <Consult />
         <OpenTools />
         <FAQSection />
         <Contact />
@@ -151,6 +156,9 @@ function App() {
             <Route path="/clips">
               <Suspense fallback={<PageLoader />}><ClipsPage /></Suspense>
             </Route>
+            <Route path="/book">
+              <Suspense fallback={<PageLoader />}><BookPage /></Suspense>
+            </Route>
             <Route path="/open-source">
               <Suspense fallback={<PageLoader />}><OpenSourcePage /></Suspense>
             </Route>
@@ -171,6 +179,18 @@ function App() {
                   path="/3araby"
                 />
                 <ThreeArabyApp />
+              </Suspense>
+            </Route>
+            <Route path="/admin/bookings">
+              <Suspense fallback={<div className="min-h-screen" />}>
+                <Seo title="Consultations · MB AI Group" description="Private list of consultations." path="/admin/bookings" noindex />
+                <BookingsAdmin />
+              </Suspense>
+            </Route>
+            <Route path="/admin/people">
+              <Suspense fallback={<div className="min-h-screen" />}>
+                <Seo title="Library emails · MB AI Group" description="Private list of people who use the library." path="/admin/people" noindex />
+                <PeopleAdmin />
               </Suspense>
             </Route>
             <Route path="/admin">

@@ -44,6 +44,11 @@
 - [Be3ly](/be3ly): Prototype Egyptian affiliate / social-selling connector.
   Still building, no public product URL.
 
+## Paid consultation
+
+One to one online call with Mohanad Barakat: 30 minutes for $350 or 60 minutes for $500, paid by wire
+transfer. Pick a time at [/book](/book). Project quotes are free by WhatsApp or email.
+
 ## Other interactive demos on this site
 
 The [demos section](/#demos) also hosts self-contained interactive
@@ -78,9 +83,10 @@ Full list: https://mbai-group.com/open-source
 AI kits (video engine, website, marketing team, sales team, reverse engineering), skills,
 prompts, stacks and video assets (colour looks, sound effects), free to use: https://mbai-group.com/open-source#toolkit
 
-AI connector (MCP, HTTP, no sign-in, read only): https://mbai-group.com/mcp gives any AI app that
-supports MCP every kit, skill, prompt, asset and guide through search and fetch. Setup steps:
-https://mbai-group.com/open-source#connect
+AI connector (MCP, HTTP, no password, read only): gives any AI app that supports MCP every kit, skill,
+prompt, asset and guide through search and fetch. Each person gets their own free address by entering
+their email once: https://mbai-group.com/open-source#connect. The plain address,
+https://mbai-group.com/mcp, can search and list the library but not open items.
 
 ## Key facts (verify before citing)
 

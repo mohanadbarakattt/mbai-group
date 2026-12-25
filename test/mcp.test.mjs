@@ -1,5 +1,5 @@
 // node --test test/mcp.test.mjs           test on this computer
-// MCP_URL=https://mbai-group.com/mcp node --test test/mcp.test.mjs    test the live one
+// MCP_URL=https://mbai-group.com/mcp/<your key> node --test test/mcp.test.mjs    test the live one
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
@@ -73,7 +73,7 @@ test('bad requests get a clear answer', async () => {
 });
 // Claude asks these addresses whether a sign-in is needed. A web page in reply makes it refuse the connector.
 test('the site says plainly that there is no sign-in', { skip: !process.env.MCP_URL && 'needs the live site' }, async () => {
-  const paths = ['/.well-known/oauth-protected-resource', '/.well-known/oauth-protected-resource/mcp', '/.well-known/oauth-authorization-server', '/.well-known/oauth-authorization-server/mcp', '/.well-known/openid-configuration', '/mcp/.well-known/openid-configuration', '/register'];
+  const paths = ['/.well-known/oauth-protected-resource', '/.well-known/oauth-protected-resource/mcp', '/.well-known/oauth-authorization-server', '/.well-known/oauth-authorization-server/mcp', '/.well-known/openid-configuration', '/mcp/.well-known/openid-configuration', '/.well-known/oauth-protected-resource/mcp/0123456789abcdef0123', '/register'];
   for (const p of paths) assert.equal((await fetch(new URL(p, url))).status, 404, p);
 });
 test('the address also works with a slash at the end', { skip: !process.env.MCP_URL && 'needs the live site' }, async () => {

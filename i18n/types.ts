@@ -49,6 +49,7 @@ export interface Dict {
     openSource: string;
     contact: string;
     ourStory: string;
+    book: string;
     bookCall: string;
     languageLabel: string;
   };

@@ -13,6 +13,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://mbai-group.com/book</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://mbai-group.com/virlo</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>monthly</changefreq>

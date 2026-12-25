@@ -18,6 +18,7 @@ const franco: Dict = {
     openSource: 'Open Source',
     contact: 'Kalemna',
     ourStory: "2essetna",
+    book: 'Consultation',
     bookCall: 'Kalemna',
     languageLabel: 'El Lugha',
   },

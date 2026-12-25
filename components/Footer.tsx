@@ -11,6 +11,7 @@ const Footer: React.FC = () => {
     { id: 'github', label: dict.footer.githubLink, href: '/open-source' },
     { id: 'how-we-work', label: dict.nav.process, href: '/#how-we-work' },
     { id: 'claude', label: dict.footer.claudeLink, href: '/about#claude' },
+    { id: 'book', label: dict.nav.book, href: '/book' },
     { id: 'contact', label: dict.footer.contactLink, href: '/#contact' },
     { id: 'brand', label: 'Brand', href: '/brand' },
     { id: 'our-story', label: dict.footer.ourStory, href: '/about' },

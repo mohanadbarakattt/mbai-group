@@ -16,6 +16,7 @@ const ar: Dict = {
     openSource: 'مفتوح المصدر',
     contact: 'تواصل معنا',
     ourStory: 'قصتنا',
+    book: 'استشارة',
     bookCall: 'تواصل معنا',
     languageLabel: 'اللغة',
   },

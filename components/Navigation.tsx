@@ -103,6 +103,7 @@ const Navigation: React.FC = () => {
     { id: 'clips', name: dict.nav.clips, href: '/clips', isExternal: true },
     { id: 'demos', name: dict.nav.demos, href: '/#demos', sectionId: 'demos' },
     { id: 'open-source', name: dict.nav.openSource, href: '/open-source', isExternal: true },
+    { id: 'book', name: dict.nav.book, href: '/book', isExternal: true },
     { id: 'our-story', name: dict.nav.ourStory, href: '/about', isExternal: true },
   ];
 

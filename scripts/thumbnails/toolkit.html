@@ -86,6 +86,27 @@ const DRAW = {
     [['Case', 120, 0], ['Logic', 240, 14], ['Data', 360, 30], ['Base', 490, 0]].forEach(([s, y, d]) => { path([[cx + 320 - d, y], [720, y]], 'rgba(255,255,255,.5)', 3); dot(720, y, 7, SUN); t(s, 744, y + 12, 34, WHITE); box(900, y - 8, 200, 14, 'rgba(255,255,255,.22)', 7); });
   },
   // skills
+  'kit-explainer-video'() {
+    bg(SUN); win(90, 60, 760, 440, INK); box(110, 120, 720, 360, NIGHT, 6); dot(300, 300, 86, SKY); ctx.save(); ctx.globalAlpha = .35; dot(330, 282, 86, NIGHT); ctx.restore();
+    path([[410, 380], [520, 250], [610, 320], [770, 170]], CORAL, 12); path([[732, 170], [770, 170], [766, 208]], CORAL, 12); [[200, 180], [640, 420], [470, 170], [740, 330]].forEach(([x, y]) => dot(x, y, 6, WHITE));
+    box(90, 526, 1020, 16, 'rgba(15,32,28,.2)', 8); box(90, 526, 610, 16, INK, 8); dot(700, 534, 22, INK);
+    [[NILE, 60], [CORAL, 212], [SKY, 364]].forEach(([c, y], i) => { box(890, y, 220, 132, c, 14); if (i === 0) { path([[930, y + 66], [1070, y + 66]], WHITE, 10); path([[930, y + 92], [1020, y + 92]], WHITE, 10); } if (i === 1) { dot(970, y + 66, 28, SUN); arrow(1010, y + 66, 60, WHITE); } if (i === 2) [0, 1, 2, 3, 4, 5].forEach((n) => { const h = [28, 62, 40, 78, 50, 24][n]; box(930 + n * 25, y + 66 - h / 2, 12, h, INK, 6); }); });
+  },
+  'kit-desktop-app'() {
+    bg(NILE); box(150, 60, 760, 430, INK, 26); box(172, 82, 716, 386, WHITE, 12); box(80, 490, 900, 34, SKY, 17); box(172, 82, 170, 386, PAPER, 12); [0, 1, 2, 3].forEach((i) => box(194, 116 + i * 46, i ? 110 : 126, 24, i ? LINE : SUN, 8));
+    box(366, 110, 498, 204, NIGHT, 12); path([[590, 172], [590, 252], [660, 212]], SUN, 0, true, true); [[366, 340, 210, SKY], [586, 340, 278, CORAL], [366, 392, 150, SUN], [526, 392, 200, NILE], [736, 392, 128, SKY]].forEach(([x, y, w, c]) => box(x, y, w, 40, c, 8));
+    box(850, 280, 280, 250, SUN, 26); path([[990, 322], [990, 420]], INK, 16); path([[952, 386], [990, 424], [1028, 386]], INK, 16); path([[918, 440], [918, 474], [1062, 474], [1062, 440]], INK, 16);
+  },
+  'kit-product-launch'() {
+    bg(CORAL); [[NIGHT, 150], [NILE, 250], [SKY, 350], [SUN, 460]].forEach(([c, h], i) => { box(80 + i * 200, 540 - h, 184, h + 80, c, 16); if (i < 3) tick(172 + i * 200, 540 - h + 56, WHITE, 1.7); });
+    box(764, 14, 10, 70, INK, 3); path([[774, 16], [860, 36], [774, 58]], WHITE, 0, true, true);
+    box(920, 90, 220, 400, WHITE, 22); [0, 1, 2, 3, 4].forEach((r) => [0, 1, 2, 3].forEach((c) => box(942 + c * 46, 170 + r * 58, 36, 42, r * 4 + c < 13 ? NILE : LINE, 8))); box(942, 116, 120, 24, INK, 8);
+  },
+  'benchmark-ai-work'() {
+    bg(SKY); [[70, 'A', NILE], [440, 'B', CORAL]].forEach(([x, s, c]) => { box(x, 80, 330, 380, WHITE, 22); box(x + 24, 104, 282, 200, c, 14); dot(x + 165, 204, 46, WHITE); t(s, x + 165, 224, 56, INK, { a: 'center' }); box(x + 24, 330, 230, 16, LINE, 8); box(x + 24, 360, 170, 16, LINE, 8); });
+    dot(236, 486, 46, SUN); tick(236, 486, INK, 1.7);
+    box(830, 80, 300, 440, INK, 22); const y0 = 480; [[866, 330, SUN], [956, 210, SKY], [1046, 120, CORAL]].forEach(([x, h, c]) => box(x, y0 - h, 56, h, c, 8)); ctx.setLineDash([14, 12]); path([[852, 236], [1108, 236]], WHITE, 6); ctx.setLineDash([]);
+  },
   'publish-repo-safely'() {
     bg(INK); box(90, 70, 560, 460, PAPER, 22); [['No keys', 1], ['No client names', 1], ['Clean history', 1], ['Licence added', 1]].forEach(([s], i) => { box(130, 112 + i * 100, 54, 54, NILE, 12); tick(156, 139 + i * 100, WHITE, 1); t(s, 210, 151 + i * 100, 34, INK); });
     ctx.beginPath(); ctx.arc(900, 236, 92, Math.PI, 0); ctx.lineWidth = 36; ctx.strokeStyle = LINE; ctx.stroke(); path([[808, 236], [808, 280]], LINE, 36); path([[992, 236], [992, 280]], LINE, 36); box(750, 262, 300, 240, SUN, 34); dot(900, 366, 32, INK); box(886, 380, 28, 66, INK, 10);

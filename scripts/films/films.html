@@ -1,0 +1,126 @@
+<!doctype html><meta charset="utf-8"><canvas width="1280" height="720"></canvas>
+<script>
+// Three silent looping films without any words, so they work in every language. Everything is drawn from the time
+// alone. One yellow shape goes through each story from start to end. Watch one: films.html?film=book
+const g = document.querySelector('canvas').getContext('2d'), W = 1280, H = 720, TAU = Math.PI * 2
+const INK = '#0f201c', NILE = '#0b6b5e', SUN = '#ffb71b', NIGHT = '#131a2b', PAPER = '#f5f7f2', LINE = '#d6ddd6', SKY = '#8fc7ee', CORAL = '#f0705a'
+const clamp = (x) => Math.max(0, Math.min(1, x)), mix = (a, b, p) => a + (b - a) * p
+const smooth = (p) => (p = clamp(p), p < .5 ? 4 * p ** 3 : 1 - (2 - 2 * p) ** 3 / 2)
+const out = (t, from, len) => 1 - (1 - clamp((t - from) / len)) ** 3
+const pop = (t, from, len = .55) => { const p = clamp((t - from) / len); return p === 0 ? 0 : 1 + 2.3 * (p - 1) ** 3 + 1.3 * (p - 1) ** 2 }
+/** Value at time t from stops [time, value], easing between them. */
+const k = (t, ...s) => { if (t <= s[0][0]) return s[0][1]; for (let i = 1; i < s.length; i++) if (t < s[i][0]) return mix(s[i - 1][1], s[i][1], smooth((t - s[i - 1][0]) / (s[i][0] - s[i - 1][0]))); return s.at(-1)[1] }
+const fill = (c) => { g.fillStyle = c; g.fill() }
+const box = (x, y, w, h, r, c) => { if (w <= 0 || h <= 0) return; g.beginPath(); g.roundRect(x, y, w, h, Math.min(r, w / 2, h / 2)); if (c) fill(c) }
+const dot = (x, y, r, c) => { if (r <= 0) return; g.beginPath(); g.arc(x, y, r, 0, TAU); fill(c) }
+const line = (pts, c, w, p = 1) => { // draws the first part p of a path
+  let len = 0; for (let i = 1; i < pts.length; i++) len += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])
+  if (p <= 0) return; g.save(); g.setLineDash([len * p, len]); g.lineWidth = w; g.strokeStyle = c; g.lineCap = p < .02 ? 'butt' : 'round'; g.lineJoin = 'round'
+  g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke(); g.restore()
+}
+const at = (x, y, s, f, a = 1, r = 0) => { if (s <= 0 || a <= 0) return; g.save(); g.globalAlpha *= a; g.translate(x, y); g.rotate(r); g.scale(s, s); f(); g.restore() }
+const tick = (x, y, s, c, p) => line([[x - 11 * s, y], [x - 3 * s, y + 9 * s], [x + 12 * s, y - 9 * s]], c, 5 * s, p)
+const cursor = (x, y, press = 0) => at(x, y, 1.5 - .18 * press, () => { g.beginPath(); [[0, 0], [0, 27], [6.5, 21], [11, 31], [16, 29], [11.5, 19], [20, 19]].forEach(([a, b], i) => (i ? g.lineTo(a, b) : g.moveTo(a, b))); g.closePath(); g.lineWidth = 3; g.lineJoin = 'round'; g.strokeStyle = '#fff'; g.stroke(); fill(INK) })
+const ring = (x, y, r, a, c = SUN) => { if (a <= 0) return; g.save(); g.globalAlpha *= a; g.lineWidth = 5; g.strokeStyle = c; g.beginPath(); g.arc(x, y, r, 0, TAU); g.stroke(); g.restore() }
+const person = (x, y, s, skin, shirt) => at(x, y, s, () => { g.beginPath(); g.ellipse(0, 78, 62, 52, 0, Math.PI, 0); fill(shirt); dot(0, -4, 34, skin) })
+
+const films = {
+  // A day is picked, the money travels, the receipt is ticked, the call starts.
+  book: { seconds: 10, draw(t) {
+    g.fillStyle = NIGHT; g.fillRect(0, 0, W, H)
+    const cal = Math.min(pop(t, .15), 1.2), gone = smooth((t - 2.5) / .6), cx = 640 + 73, cy = 360 + 52
+    at(640, 360 + gone * 40, cal, () => {
+      box(-230, -210, 460, 420, 26, PAPER); g.save(); box(-230, -210, 460, 420, 26); g.clip(); g.fillStyle = NILE; g.fillRect(-230, -210, 460, 92); g.restore()
+      box(-150, -232, 16, 50, 8, SKY); box(134, -232, 16, 50, 8, SKY)
+      for (let r = 0; r < 4; r++) for (let c = 0; c < 5; c++) { const on = pop(t, .45 + (r + c) * .05, .4); at(-146 + c * 73, -74 + r * 63, on, () => box(-24, -22, 48, 44, 10, (r * 5 + c) % 7 === 3 ? '#e4eae3' : LINE)) }
+    }, 1 - gone)
+    // two ends of the transfer
+    const ends = smooth((t - 2.8) / .6) * (1 - smooth((t - 4.9) / .5))
+    at(250, 380, 1, () => { g.beginPath(); g.moveTo(-105, -48); g.lineTo(0, -112); g.lineTo(105, -48); g.closePath(); fill(PAPER); for (const x of [-72, -24, 24, 72]) box(x - 12, -34, 24, 96, 4, PAPER); box(-105, 74, 210, 24, 6, PAPER) }, ends)
+    at(1030, 370, 1, () => { box(-72, -138, 144, 276, 26, PAPER); box(-58, -122, 116, 244, 14, NILE); box(-20, -134, 40, 7, 4, LINE) }, ends)
+    if (ends > 0) { g.save(); g.globalAlpha = ends * .5; g.setLineDash([2, 20]); g.lineCap = 'round'; g.lineWidth = 6; g.strokeStyle = SKY; g.beginPath(); g.moveTo(390, 330); g.quadraticCurveTo(650, 90, 930, 330); g.stroke(); g.restore() }
+    // receipt
+    const rec = pop(t, 5.05) * (1 - smooth((t - 6.9) / .45)), ry = 350
+    at(640, ry, rec, () => { g.beginPath(); g.moveTo(-135, -190); g.lineTo(135, -190); g.lineTo(135, 170); for (let i = 0; i < 9; i++) g.lineTo(135 - (i + .5) * 30, i % 2 ? 190 : 170 + (i % 2 ? 0 : 20)), g.lineTo(135 - (i + 1) * 30, 170); g.closePath(); fill(PAPER)
+      ;[190, 130, 170, 100].forEach((w, i) => box(-100, -145 + i * 38, w * out(t, 5.35 + i * .1, .4), 14, 7, i ? LINE : NILE)) }, 1, -.05 * rec)
+    // call
+    const call = pop(t, 7.1) * (1 - smooth((t - 9.45) / .45)), talk = (i) => .5 + .5 * Math.sin(t * 9 + i * 1.7) * Math.sin(t * 5.3 + i)
+    at(640, 360, call, () => {
+      box(-390, -230, 780, 460, 28, '#232c42'); g.save(); box(-366, -206, 356, 340, 18); g.clip(); g.fillStyle = NILE; g.fillRect(-366, -206, 356, 340); person(-188, 34, 1.35, '#e8b48c', PAPER); g.restore()
+      g.save(); box(10, -206, 356, 340, 18); g.clip(); g.fillStyle = SKY; g.fillRect(10, -206, 356, 340); person(188, 34, 1.35, '#8a5a3c', NIGHT); g.restore()
+      for (let i = 0; i < 5; i++) { const h = 10 + 30 * talk(i); box(-104 + i * 17 - 150, 182 - h / 2, 8, h, 4, PAPER) }
+      dot(258, 182, 21, CORAL); box(247, 178, 22, 8, 4, '#fff')
+    })
+    // the yellow shape
+    const x = k(t, [2.55, cx], [3.1, 390], [3.25, 390], [4.65, 930], [5.05, 930], [5.5, 725], [6.95, 725], [7.45, 640], [9.4, 640], [9.8, cx])
+    const flying = clamp((t - 3.25) / 1.4), y = k(t, [2.55, cy], [3.1, 330]) + 0, arc = -4 * smooth(flying) * (1 - smooth(flying)) * 122
+    const yy = t < 3.25 ? y : t < 4.9 ? 330 + arc : k(t, [5.05, 330], [5.5, 455], [6.95, 455], [7.45, 542], [9.4, 542], [9.8, cy])
+    const size = k(t, [1.55, 0], [1.8, 60], [2.55, 60], [3.1, 78], [4.7, 78], [5.05, 40], [5.5, 92], [6.95, 92], [7.45, 46], [9.4, 46], [9.75, 0])
+    ring(cx, cy, 30 + 60 * out(t, 1.65, .7), t > 1.65 ? 1 - out(t, 1.65, .7) : 0)
+    box(x - size / 2, yy - size / 2, size, size, k(t, [2.4, 12], [3, 40]), SUN)
+    if (size > 40) { const m = smooth((t - 2.9) / .3) * (1 - smooth((t - 4.75) / .25)); if (m > 0) { g.save(); g.globalAlpha = m; box(x - 5, yy - 20, 10, 40, 5, INK); g.restore(); ring(x, yy, 27, m * .55, INK) } }
+    if (t > 5.4 && t < 7.2) tick(x, yy, 1.7 * size / 92, INK, out(t, 5.65, .35)); if (t > 1.7 && t < 2.7) tick(x, yy, .9, INK, out(t, 1.8, .3))
+    if (t > 7.4 && t < 9.5) at(x, yy, size / 46, () => { box(-7, -13, 14, 19, 7, INK); line([[-11, 1], [-7, 9], [0, 11], [7, 9], [11, 1]], INK, 3) })
+    if (t < 2.6) at(0, 0, 1, () => cursor(k(t, [.6, 1010], [1.5, cx + 4]), k(t, [.6, 640], [1.5, cy + 6]), k(t, [1.45, 0], [1.6, 1], [1.8, 0])), smooth((t - .5) / .3) * (1 - smooth((t - 2.2) / .3)))
+  } },
+  // An idea becomes a plan, the plan becomes a site, and people arrive.
+  process: { seconds: 11, draw(t) {
+    g.fillStyle = NILE; g.fillRect(0, 0, W, H)
+    const end = smooth((t - 10.1) / .7), L = 330, T = 130, bw = 620, bh = 430
+    // bulb
+    const bulb = smooth((t - .75) / .4) * (1 - smooth((t - 2) / .4))
+    at(640, 330, 1, () => { for (let i = 0; i < 8; i++) { const a = i / 8 * TAU - Math.PI / 2, p = out(t, .95 + i * .03, .4); if (i !== 4) line([[Math.cos(a) * 130, Math.sin(a) * 130], [Math.cos(a) * (130 + 42 * p), Math.sin(a) * (130 + 42 * p)]], SUN, 11, p) } box(-34, 98, 68, 15, 7, PAPER); box(-26, 121, 52, 15, 7, PAPER) }, bulb)
+    // plan: outlines draw themselves, then the real thing fills them
+    const parts = [[L + 40, T + 86, 250, 34, SKY], [L + 40, T + 140, 200, 16, LINE], [L + 40, T + 168, 225, 16, LINE], [L + 340, T + 86, 240, 165, CORAL], [L + 40, T + 290, 165, 104, LINE], [L + 227, T + 290, 165, 104, LINE], [L + 414, T + 290, 166, 104, LINE]]
+    const frame = (x, y, w, h, p, a) => { g.save(); g.globalAlpha *= a; line([[x, y], [x + w, y], [x + w, y + h], [x, y + h], [x, y]], PAPER, 4, p); g.restore() }
+    const build = smooth((t - 4.2) / .5), shift = -120 * smooth((t - 6.6) / .7), a = 1 - end
+    g.save(); g.globalAlpha = a; g.translate(shift, 30 * end)
+    if (t > 2.2 && build < 1) { frame(L, T, bw, bh, out(t, 2.3, .8), 1 - build); parts.forEach(([x, y, w, h], i) => frame(x, y, w, h, out(t, 2.75 + i * .12, .6), 1 - build)) }
+    if (build > 0) {
+      g.save(); g.globalAlpha *= build; box(L, T, bw, bh, 20, PAPER); box(L, T, bw, 52, 20, INK); g.fillStyle = INK; g.fillRect(L, T + 26, bw, 26); [CORAL, SUN, SKY].forEach((c, i) => dot(L + 30 + i * 24, T + 26, 7, c)); g.restore()
+      parts.forEach(([x, y, w, h, c], i) => at(x + w / 2, y + h / 2, pop(t, 4.5 + i * .16, .5), () => { box(-w / 2, -h / 2, w, h, Math.min(14, h / 2), c); if (i === 3) { dot(-60, -30, 20, SUN); g.save(); box(-w / 2, -h / 2, w, h, 14); g.clip(); g.beginPath(); g.moveTo(-120, 83); g.lineTo(-30, -5); g.lineTo(28, 50); g.lineTo(62, 18); g.lineTo(130, 83); fill('#c94f3b'); g.restore() } if (i > 3) { box(-w / 2 + 16, -h / 2 + 18, 34, 34, 9, NILE); box(-w / 2 + 16, h / 2 - 32, w - 60, 12, 6, '#b9c5bd') } }))
+    }
+    g.restore()
+    // the phone version
+    const ph = smooth((t - 6.8) / .7)
+    at(1010, 380 + (1 - ph) * 640 + 30 * end, 1, () => { box(-98, -196, 196, 392, 32, INK); box(-84, -180, 168, 360, 20, PAPER); box(-66, -156, 104, 20, 10, SKY); box(-66, -124, 130, 96, 12, CORAL); box(-66, 48, 132, 46, 10, LINE); box(-66, 106, 132, 46, 10, LINE); box(-66, -14, 132, 38, 10, SUN) }, a)
+    // people arriving at the button
+    const bx = L + 100 + shift, by = T + 232
+    for (let i = 0; i < 9; i++) { const from = 8 + i * .16, p = clamp((t - from) / .8), an = 2.2 + i * .37, sx = bx + Math.cos(an) * 520, sy = by + Math.sin(an) * 420; if (p > 0 && p < 1) dot(mix(sx, bx, smooth(p)), mix(sy, by, smooth(p)), 15 * (1 - .5 * p), [PAPER, SKY, CORAL][i % 3]) }
+    for (let i = 0; i < 3; i++) { const p = out(t, 8.7 + i * .42, .8); ring(bx, by, 40 + 75 * p, t > 8.7 + i * .42 ? (1 - p) * a : 0) }
+    // the yellow shape: spark, bulb, button
+    const w = k(t, [.15, 0], [.5, 46], [.8, 46], [1.15, 176], [2.1, 176], [2.6, 120], [10.1, 120], [10.7, 0]), h = k(t, [.15, 0], [.5, 46], [.8, 46], [1.15, 176], [2.1, 176], [2.6, 42], [10.1, 42], [10.7, 0])
+    const x = k(t, [2.1, 640], [2.6, L + 100]) + shift, y = k(t, [.15, 470], [.7, 330], [2.1, 330], [2.6, by]) + 30 * end
+    const press = 1 - .08 * k(t, [8.5, 0], [8.7, 1], [8.9, 0])
+    box(x - w * press / 2, y - h * press / 2, w * press, h * press, k(t, [2.1, 90], [2.6, 14]), SUN)
+    if (t > 2.6 && t < 10.5) box(x - 34, y - 5, 68 * (1 - end), 10, 5, INK)
+    if (bulb > 0) at(640, 330, 1, () => line([[-26, 6], [-12, 34], [0, 6], [12, 34], [26, 6]], INK, 7, out(t, 1.1, .5)), bulb)
+  } },
+  // A question goes to the library, the right card comes back, and the work gets done.
+  connect: { seconds: 9, draw(t) {
+    g.fillStyle = NIGHT; g.fillRect(0, 0, W, H)
+    const end = smooth((t - 8.2) / .6), a = 1 - end, lx = 90, ly = 90
+    at(lx + 235, ly + 270, 1, () => { box(-235, -270, 470, 540, 28, '#232c42'); box(-205, 206, 410, 42, 21, '#323d58') }, smooth(t / .4) * a)
+    const cards = [[0, 0, SKY], [1, 0, NILE], [2, 0, CORAL], [0, 1, CORAL], [1, 1, PAPER], [2, 1, NILE], [0, 2, NILE], [1, 2, SKY], [2, 2, PAPER]], cw = 142, ch = 158, px = (c) => 775 + c * 166, py = (r) => 178 + r * 182
+    const pick = 4, sx = px(1), sy = py(1), search = smooth((t - 2.5) / .3) * (1 - smooth((t - 4.6) / .5))
+    const draw = (c, i) => { box(-cw / 2, -ch / 2, cw, ch, 16, c); const d = c === PAPER || c === SKY ? INK : PAPER; g.save(); g.globalAlpha *= .85; [[dot, () => dot(-34, -36, 18, d)], [box, () => box(-52, -54, 36, 36, 9, d)], [line, () => line([[-52, -20], [-34, -52], [-16, -20]], d, 9)]][i % 3][1](); box(-52, 14, 104, 11, 6, d); box(-52, 36, 70, 11, 6, d); g.restore() }
+    cards.forEach(([c, r, col], i) => { if (i === pick && t > 3.6) return; const wave = i === pick ? 0 : search * .62; at(px(c), py(r), pop(t, .2 + (c + r) * .09, .5) * (i === pick ? 1 + .1 * k(t, [3, 0], [3.4, 1]) : 1), () => draw(col, i), (1 - wave) * a) })
+    // the question
+    const q = pop(t, .9, .5)
+    at(lx + 300, ly + 84, q, () => { box(-130, -38, 260, 76, 24, SKY); box(-100, -17, 200 * out(t, 1.1, .4), 11, 6, NIGHT); box(-100, 7, 130 * out(t, 1.3, .4), 11, 6, NIGHT) }, a)
+    // the yellow messenger
+    const p = clamp((t - 1.75) / 1.1), e = smooth(p), mx = mix(470, sx, e), my = mix(174, sy, e) - 4 * e * (1 - e) * 50
+    if (p > 0 && p < 1) for (let i = 1; i < 7; i++) { const b = smooth(p - i * .028); g.save(); g.globalAlpha = .32 * (1 - i / 7); dot(mix(470, sx, b), mix(174, sy, b) - 4 * b * (1 - b) * 50, 17 - i * 1.5, SUN); g.restore() }
+    if (t > 1.6 && t < 3) dot(mx, my, 19 * pop(t, 1.6, .25) * (1 - smooth((p - .92) / .08)), SUN)
+    ring(sx, sy, 60 + 90 * out(t, 2.85, .7), t > 2.85 ? 1 - out(t, 2.85, .7) : 0)
+    // the card comes back
+    if (t > 3.1) { const b = smooth((t - 3.6) / 1), x = mix(sx, lx + 118, b), y = mix(sy, ly + 256, b) - 4 * b * (1 - b) * 70, s = mix(1.1, .92, b); at(x, y, s, () => { box(-cw / 2 - 7, -ch / 2 - 7, cw + 14, ch + 14, 21, SUN); draw(PAPER, pick) }, a, Math.sin(b * Math.PI) * -.12) }
+    // the work gets done
+    for (let i = 0; i < 3; i++) { const from = 4.95 + i * .55, y = ly + 196 + i * 58, on = pop(t, from, .4); at(lx + 232, y, on, () => dot(0, 0, 18, SUN), a); g.save(); g.globalAlpha = a; if (on) tick(lx + 232, y, .85, INK, out(t, from + .15, .25)); box(lx + 264, y - 7, [170, 130, 154][i] * out(t, from + .1, .45), 14, 7, PAPER); g.restore() }
+    at(lx + 235, ly + 408, pop(t, 6.75, .5), () => { box(-205, -44, 410, 74, 18, NILE); dot(-165, -7, 17, PAPER); g.beginPath(); g.moveTo(-170, -16); g.lineTo(-155, -7); g.lineTo(-170, 2); fill(NILE); box(-130, -13, 300, 12, 6, '#0a5449'); box(-130, -13, 300 * smooth((t - 7) / 1.1), 12, 6, SUN) }, a)
+  } },
+}
+const name = new URLSearchParams(location.search).get('film') ?? 'book', f = films[name]
+window.film = { fps: 30, seconds: f.seconds, draw(t) { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.setLineDash([]); f.draw(t) } }
+if (!navigator.webdriver) (function loop() { film.draw(performance.now() / 1000 % f.seconds); requestAnimationFrame(loop) })()
+</script>

@@ -4,3 +4,5 @@ dist
 .DS_Store
 attached_assets/
 .vercel
+
+scripts/films/.out
