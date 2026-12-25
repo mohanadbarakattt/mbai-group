@@ -21,7 +21,7 @@ const HeroShow: React.FC = () => {
   const statusLabel = useStatusLabel();
   const [viewport, embla] = useEmblaCarousel({ loop: true, align: 'center', direction: dir });
   const [index, setIndex] = useState(0);
-  const [playing, setPlaying] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [playing, setPlaying] = useState(() => typeof window === 'undefined' || !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [held, setHeld] = useState(false);
 
   useEffect(() => { embla?.reInit({ direction: dir }); }, [embla, dir]);

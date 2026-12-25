@@ -486,3 +486,7 @@ h1, h2, h3, h4, h5, h6 {
 .brand th, .brand td { text-align: start; vertical-align: top; padding: 14px 16px 14px 0; border-bottom: 1px solid var(--line-2); font-weight: 400; }
 .brand tbody th { font-weight: 600; }
 .brand td:last-child { color: var(--dim); text-decoration: line-through; }
+.book-refund { margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--line); max-width: 70ch; }
+.book-refund h2 { font-size: 22px; font-weight: 600; margin-bottom: 14px; }
+.book-refund ul { list-style: disc; padding-inline-start: 1.2em; display: grid; gap: 8px; }
+.book-refund p { margin-top: 14px; font-size: 15px; color: var(--dim); }

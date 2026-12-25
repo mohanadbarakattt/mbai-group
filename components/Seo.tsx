@@ -1,34 +1,24 @@
 import { useEffect } from 'react';
 
 /**
- * Lightweight, dependency-free per-route SEO manager.
- *
- * This is a pure client-rendered SPA (Vite + React, no SSR/prerendering), so
- * this component cannot make route-specific <title>/<meta>/OG tags visible to
- * crawlers that don't execute JavaScript — that gap is a real, larger effort
- * (SSR or a prerender step) tracked separately. What it *does* fix: today
- * every route shares one static, identical <title>/description/OG set from
- * index.html. This gives every route its own real per-page title, description,
- * canonical URL, OG/Twitter tags, and optional JSON-LD once the page hydrates —
- * which is what any JS-executing crawler (including Google, and most social
- * unfurlers) actually sees, and a real improvement for browser tabs, bookmarks,
- * and share-link previews regardless.
- *
- * Deliberately avoids react-helmet-async: it has no confirmed React 19 peer
- * range at the time of writing, and this ~50-line hook covers everything this
- * project actually needs without adding a dependency.
+ * Title, description, canonical address, share tags and structured data for one page.
+ * In the browser it updates the head. While scripts/prerender.mjs writes the static
+ * pages there is no browser, so it leaves the values in `page` for that script.
  */
+export const page: { current: SeoProps | null } = { current: null };
 
 const SITE_URL = 'https://mbai-group.com';
 const DEFAULT_IMAGE = `${SITE_URL}/og-image.png`;
 
-interface SeoProps {
+export interface SeoProps {
   title: string;
   description: string;
   path?: string;
   image?: string;
   type?: 'website' | 'article' | 'profile';
   noindex?: boolean;
+  /** English address of a page that also exists in Arabic under /ar. */
+  translated?: string;
   /** Extra JSON-LD object(s) to inject only while this route is mounted. */
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
@@ -53,7 +43,9 @@ export default function Seo({
   type = 'website',
   noindex = false,
   jsonLd,
+  translated,
 }: SeoProps) {
+  if (typeof window === 'undefined') page.current = { title, description, path, image, type, noindex, jsonLd, translated };
   useEffect(() => {
     const prevTitle = document.title;
     document.title = title;

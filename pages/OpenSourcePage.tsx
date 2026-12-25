@@ -65,7 +65,7 @@ const OpenSourcePage: React.FC = () => {
   return (
     <div className="min-h-screen bg-transparent text-[#0f201c] overflow-x-hidden">
       <Seo
-        title="Open-Source Projects · MB AI Group"
+        title="Free Claude skills, AI kits and tools on GitHub · MB AI Group"
         description="Free, open-source AI tools: make your own AI desktop pet, edit videos with AI, clip streams, and connect Claude, ChatGPT or Grok to ready-made kits, skills and prompts."
         path="/open-source"
         jsonLd={jsonLd}

@@ -66,6 +66,14 @@ const DRAW = {
     box(200, 220, 800, 220, INK, 16); box(236, 262, 330, 26, WHITE, 8); box(236, 304, 250, 26, WHITE, 8); box(236, 360, 140, 44, SUN, 10); dot(820, 330, 74, SUN); pet({ species: 'dog' }, 820, 440, -1, 1.15);
     [CORAL, SKY, SUN].forEach((c, i) => box(200 + i * 272, 466, 256, 200, c, 14));
   },
+  'kit-seo'() {
+    bg(NIGHT); box(60, 70, 620, 96, WHITE, 48); ctx.beginPath(); ctx.arc(118, 114, 19, 0, 7); ctx.strokeStyle = NILE; ctx.lineWidth = 7; ctx.stroke(); path([[132, 128], [146, 142]], NILE, 8);
+    t('dog trainer', 172, 131, 38, INK); box(398, 94, 4, 48, SUN, 2);
+    [['dog trainer near me', 340, SUN], ['dog trainer price', 270, SUN], ['puppy classes', 190, SKY], ['dog trainer salary', 96, '#4A5670']].forEach(([s, w, c], i) => { const y = 206 + i * 86; box(60, y, 620, 70, '#1D2740', 16); t(s, 92, y + 45, 27, WHITE, { w: 500 }); box(660 - w * .72, y + 26, w * .72 - 24, 18, c, 9); });
+    win(760, 70, 380, 472); box(796, 146, 250, 30, INK, 8); [[308, 206], [290, 236], [308, 266], [190, 296]].forEach(([w, y]) => box(796, y, w, 14, LINE, 7));
+    box(796, 344, 144, 82, SKY, 12); box(960, 344, 144, 82, SUN, 12); box(796, 456, 150, 50, NILE, 25);
+    ctx.save(); ctx.globalAlpha = .16; dot(1010, 330, 176, SUN); ctx.restore(); ctx.beginPath(); ctx.arc(1010, 330, 176, 0, 7); ctx.strokeStyle = SUN; ctx.lineWidth = 14; ctx.stroke(); path([[1134, 454], [1186, 506]], SUN, 26);
+  },
   'kit-website'() {
     bg(SKY); win(120, 70, 700, 560); box(160, 146, 300, 34, INK, 8); box(160, 196, 230, 34, INK, 8); box(160, 258, 280, 14, LINE, 7); box(160, 284, 240, 14, LINE, 7); box(160, 326, 160, 52, NILE, 12); box(500, 146, 280, 232, SUN, 14); dot(640, 262, 62, WHITE);
     [0, 1, 2].forEach((i) => box(160 + i * 212, 420, 196, 200, PAPER, 14)); box(880, 130, 220, 400, INK, 32); box(894, 146, 192, 368, WHITE, 20); box(912, 176, 130, 22, INK, 6); box(912, 208, 90, 22, INK, 6); box(912, 250, 156, 120, SUN, 10); box(912, 388, 156, 40, NILE, 8); cursor(300, 350, 1.25);

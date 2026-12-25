@@ -1,10 +1,13 @@
 import React from 'react';
 import LegalPageShell from './LegalPageShell';
+import { BOOK } from '../../i18n/book';
+
+const { en } = BOOK;
 
 const TermsOfService: React.FC = () => (
   <LegalPageShell
     title="Terms of Service"
-    updated="July 2026"
+    updated="December 2026"
     path="/terms"
     seoDescription="The terms that apply to using mbai-group.com and the ventures and demos hosted on it."
   >
@@ -42,6 +45,12 @@ const TermsOfService: React.FC = () => (
         described on the site reflect specific client engagements and aren't a guarantee of results for any other
         business.
       </p>
+    </section>
+
+    <section id="refunds">
+      <h2>{en.refund[0]}: paid consultations</h2>
+      <ul>{en.refund[1].map((r) => <li key={r}>{r}</li>)}</ul>
+      <p>{en.refund[2]} To cancel or move a call, message us on WhatsApp or email with your booking reference.</p>
     </section>
 
     <section>

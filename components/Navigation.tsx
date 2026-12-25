@@ -36,7 +36,7 @@ const LanguageSwitcher: React.FC<{ compact?: boolean }> = ({ compact }) => {
 };
 
 const Navigation: React.FC = () => {
-  const { dict } = useI18n();
+  const { dict, locale } = useI18n();
   const [location, navigate] = useLocation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('');
@@ -84,6 +84,7 @@ const Navigation: React.FC = () => {
     };
   }, []);
 
+  const home = locale === 'ar' ? '/ar' : '/';
   const handleAnchorClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     const hashIndex = href.indexOf('#');
     if (hashIndex === -1) return;
@@ -99,11 +100,11 @@ const Navigation: React.FC = () => {
 
   // Same order as the home page.
   const navLinks = [
-    { id: 'ventures', name: dict.nav.ventures, href: '/#ventures', sectionId: 'ventures' },
+    { id: 'ventures', name: dict.nav.ventures, href: `${home}#ventures`, sectionId: 'ventures' },
     { id: 'clips', name: dict.nav.clips, href: '/clips', isExternal: true },
-    { id: 'demos', name: dict.nav.demos, href: '/#demos', sectionId: 'demos' },
+    { id: 'demos', name: dict.nav.demos, href: `${home}#demos`, sectionId: 'demos' },
     { id: 'open-source', name: dict.nav.openSource, href: '/open-source', isExternal: true },
-    { id: 'book', name: dict.nav.book, href: '/book', isExternal: true },
+    { id: 'book', name: dict.nav.book, href: locale === 'ar' ? '/ar/book' : '/book', isExternal: true },
     { id: 'our-story', name: dict.nav.ourStory, href: '/about', isExternal: true },
   ];
 
@@ -129,14 +130,14 @@ const Navigation: React.FC = () => {
     <nav className="fixed inset-x-0 top-0 z-50 bg-[#f5f7f2] border-b border-[#d6ddd6]">
       <div className="wrap h-[68px] flex justify-between items-center gap-4">
 
-        <a href="/" onClick={(e) => {
+        <a href={home} onClick={(e) => {
           if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
           e.preventDefault();
           setIsMobileMenuOpen(false);
-          if (location === '/') {
+          if (location === home) {
             window.scrollTo({ top: 0, behavior: 'smooth' });
           } else {
-            navigate('/');
+            navigate(home);
           }
         }} className="flex items-center shrink-0 group">
           {/* Dark mark for cream nav */}
@@ -161,7 +162,7 @@ const Navigation: React.FC = () => {
           )}
           <LanguageSwitcher />
           <a
-            href="/#contact"
+            href={`${home}#contact`}
             className="btn-primary min-w-0 text-xs lg:text-sm font-semibold px-3 lg:px-5 py-2 lg:py-2.5 rounded-md no-underline inline-flex items-center justify-center"
             title={dict.nav.bookCall}
             onClick={(e) => handleAnchorClick(e, '/#contact')}
@@ -195,7 +196,7 @@ const Navigation: React.FC = () => {
             )}
             <LanguageSwitcher compact />
             <a
-              href="/#contact"
+              href={`${home}#contact`}
               className="btn-primary text-sm font-semibold px-5 py-2.5 rounded-md w-full no-underline inline-flex items-center justify-center"
               onClick={(e) => { setIsMobileMenuOpen(false); handleAnchorClick(e, '/#contact'); }}
             >

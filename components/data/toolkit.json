@@ -1,5 +1,40 @@
 [
   {
+    "id": "kit-seo",
+    "type": "kit",
+    "title": "SEO and GEO skill",
+    "text": "Finds what people really search for, what hides your site from Google and AI answers, and what to fix first.",
+    "project": "AI Kits",
+    "items": [
+      [
+        "Real searches",
+        "Collects them from Google, YouTube, Bing and DuckDuckGo, in Arabic too"
+      ],
+      [
+        "Demand",
+        "Sorts buyers from readers and job hunters. Never invents a volume"
+      ],
+      [
+        "Site check",
+        "Reads your pages the way a crawler does, without JavaScript"
+      ],
+      [
+        "Page plan",
+        "One page for each wish, with the proof only you have"
+      ],
+      [
+        "AI answers",
+        "Tests who ChatGPT, Claude and others name, and why"
+      ]
+    ],
+    "install": "npx skills add mohanadbarakattt/seo-geo-skill",
+    "link": {
+      "href": "https://github.com/mohanadbarakattt/seo-geo-skill",
+      "label": "See it work, or use it with another AI"
+    },
+    "added": "2026-12-25"
+  },
+  {
     "id": "kit-student-projects",
     "type": "kit",
     "title": "Student projects kit",
@@ -78,10 +113,10 @@
         "One video, many channels, drafts first"
       ]
     ],
-    "install": "/plugin marketplace add mohanadbarakattt/ai-kits\n/plugin install content-manager@ai-kits",
+    "install": "npx skills add mohanadbarakattt/video-studio-skills",
     "link": {
-      "href": "https://github.com/mohanadbarakattt/ai-kits/blob/main/ready/content-manager.md",
-      "label": "One file for ChatGPT, Gemini and others"
+      "href": "https://github.com/mohanadbarakattt/video-studio-skills",
+      "label": "See it work, or use it with another AI"
     },
     "added": "2026-12-25"
   },
@@ -105,10 +140,10 @@
         "A two-minute answer to \"Tell me about yourself\", live or on video"
       ]
     ],
-    "install": "/plugin marketplace add mohanadbarakattt/ai-kits\n/plugin install job-search@ai-kits",
+    "install": "npx skills add mohanadbarakattt/cv-skill",
     "link": {
-      "href": "https://github.com/mohanadbarakattt/ai-kits/blob/main/ready/job-search.md",
-      "label": "One file for ChatGPT, Gemini and others"
+      "href": "https://github.com/mohanadbarakattt/cv-skill",
+      "label": "See it work, or use it with another AI"
     },
     "added": "2026-12-25"
   },
@@ -144,10 +179,10 @@
         "A daily plan, numbers to count and a stop rule"
       ]
     ],
-    "install": "/plugin marketplace add mohanadbarakattt/ai-kits\n/plugin install product-launch@ai-kits",
+    "install": "npx skills add mohanadbarakattt/product-launch-skills",
     "link": {
-      "href": "https://github.com/mohanadbarakattt/ai-kits/blob/main/ready/product-launch.md",
-      "label": "One file for ChatGPT, Gemini and others"
+      "href": "https://github.com/mohanadbarakattt/product-launch-skills",
+      "label": "See it work, or use it with another AI"
     },
     "added": "2026-12-25"
   },
@@ -187,10 +222,10 @@
         "Packaging, signing, downloads and updates for Windows"
       ]
     ],
-    "install": "/plugin marketplace add mohanadbarakattt/ai-kits\n/plugin install desktop-app@ai-kits",
+    "install": "npx skills add mohanadbarakattt/desktop-app-skills",
     "link": {
-      "href": "https://github.com/mohanadbarakattt/ai-kits/blob/main/ready/desktop-app.md",
-      "label": "One file for ChatGPT, Gemini and others"
+      "href": "https://github.com/mohanadbarakattt/desktop-app-skills",
+      "label": "See it work, or use it with another AI"
     },
     "added": "2026-12-25"
   },
@@ -222,10 +257,10 @@
         "Checks story, picture, movement and text before you post"
       ]
     ],
-    "install": "/plugin marketplace add mohanadbarakattt/ai-kits\n/plugin install explainer-video@ai-kits",
+    "install": "npx skills add mohanadbarakattt/explainer-video-skills",
     "link": {
-      "href": "https://github.com/mohanadbarakattt/ai-kits/blob/main/ready/explainer-video.md",
-      "label": "One file for ChatGPT, Gemini and others"
+      "href": "https://github.com/mohanadbarakattt/explainer-video-skills",
+      "label": "See it work, or use it with another AI"
     },
     "added": "2026-12-25"
   },
@@ -325,10 +360,10 @@
         "Finds real problems before visitors do"
       ]
     ],
-    "install": "/plugin marketplace add mohanadbarakattt/ai-kits\n/plugin install website@ai-kits",
+    "install": "npx skills add mohanadbarakattt/website-skills",
     "link": {
-      "href": "https://github.com/mohanadbarakattt/ai-kits/blob/main/ready/website.md",
-      "label": "One file for ChatGPT, Gemini and others"
+      "href": "https://github.com/mohanadbarakattt/website-skills",
+      "label": "See it work, or use it with another AI"
     },
     "added": "2026-12-24"
   },
@@ -368,10 +403,10 @@
         "Fails anything vague, false or dull"
       ]
     ],
-    "install": "/plugin marketplace add mohanadbarakattt/ai-kits\n/plugin install marketing-team@ai-kits",
+    "install": "npx skills add mohanadbarakattt/marketing-team-skills",
     "link": {
-      "href": "https://github.com/mohanadbarakattt/ai-kits/blob/main/ready/marketing-team.md",
-      "label": "One file for ChatGPT, Gemini and others"
+      "href": "https://github.com/mohanadbarakattt/marketing-team-skills",
+      "label": "See it work, or use it with another AI"
     },
     "added": "2026-12-24"
   },
@@ -411,10 +446,10 @@
         "Reads your message or proposal as the buyer"
       ]
     ],
-    "install": "/plugin marketplace add mohanadbarakattt/ai-kits\n/plugin install sales-team@ai-kits",
+    "install": "npx skills add mohanadbarakattt/sales-team-skills",
     "link": {
-      "href": "https://github.com/mohanadbarakattt/ai-kits/blob/main/ready/sales-team.md",
-      "label": "One file for ChatGPT, Gemini and others"
+      "href": "https://github.com/mohanadbarakattt/sales-team-skills",
+      "label": "See it work, or use it with another AI"
     },
     "added": "2026-12-24"
   },
@@ -450,10 +485,10 @@
         "Builds your own version without copying"
       ]
     ],
-    "install": "/plugin marketplace add mohanadbarakattt/ai-kits\n/plugin install reverse-engineering@ai-kits",
+    "install": "npx skills add mohanadbarakattt/reverse-engineering-skills",
     "link": {
-      "href": "https://github.com/mohanadbarakattt/ai-kits/blob/main/ready/reverse-engineering.md",
-      "label": "One file for ChatGPT, Gemini and others"
+      "href": "https://github.com/mohanadbarakattt/reverse-engineering-skills",
+      "label": "See it work, or use it with another AI"
     },
     "added": "2026-12-24"
   },

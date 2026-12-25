@@ -1,9 +1,29 @@
 {
+  "buildCommand": "npm run build",
   "rewrites": [
-    { "source": "/mcp", "destination": "/api/mcp" },
-    { "source": "/mcp/", "destination": "/api/mcp" },
-    { "source": "/mcp/:key([a-f0-9]{20})", "destination": "/api/mcp?key=:key" },
-    { "source": "/mcp/:key([a-f0-9]{20})/", "destination": "/api/mcp?key=:key" },
-    { "source": "/((?!\\.well-known/|mcp/|register$).*)", "destination": "/index.html" }
+    {
+      "source": "/mcp",
+      "destination": "/api/mcp"
+    },
+    {
+      "source": "/mcp/",
+      "destination": "/api/mcp"
+    },
+    {
+      "source": "/mcp/:key([a-f0-9]{20})",
+      "destination": "/api/mcp?key=:key"
+    },
+    {
+      "source": "/mcp/:key([a-f0-9]{20})/",
+      "destination": "/api/mcp?key=:key"
+    },
+    {
+      "source": "/admin",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/admin/:page*",
+      "destination": "/app.html"
+    }
   ]
 }
