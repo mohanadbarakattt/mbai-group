@@ -68,7 +68,7 @@ const HeroShow: React.FC = () => {
         onMouseEnter={() => setHeld(true)} onMouseLeave={() => setHeld(false)}
         onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}
       >
-        <div className="show" ref={viewport}>
+        <div className="show" ref={viewport} dir={dir}>
           <div className="show-track">
             {SLIDES.map((p, i) => (
               <div key={p.id} className="show-slide" data-active={i === index} aria-roledescription="slide" aria-label={`${i + 1} / ${SLIDES.length}`} aria-hidden={i !== index}>

@@ -24,9 +24,9 @@ const Experience: React.FC = () => {
   });
 
   return (
-    <section id="experience" className="py-24 px-4 md:px-6 max-w-7xl mx-auto relative overflow-hidden md:overflow-visible">
+    <section id="experience" dir="ltr" className="py-24 px-4 md:px-6 max-w-7xl mx-auto relative overflow-hidden md:overflow-visible">
       <h2 className="text-3xl md:text-4xl font-semibold mb-20 text-center text-[#0f201c]">
-        Professional Evolution
+        Work
         <div className="w-24 h-1 bg-[#0b6b5e] mx-auto mt-4 rounded-full"></div>
       </h2>
 
@@ -45,7 +45,7 @@ const Experience: React.FC = () => {
           </div>
 
           {/* Card */}
-          <div className="ml-16 md:ml-0 md:max-w-4xl md:mx-auto">
+          <div className="ml-16 md:max-w-4xl md:mx-auto">
              <div className="relative group">
                 <div className="absolute -inset-1 bg-[#0b6b5e]/10 rounded-2xl blur opacity-40 group-hover:opacity-55 transition duration-1000"></div>
                 <div className="relative glass-card rounded-2xl p-6 md:p-10 border border-[#d6ddd6]">
@@ -69,7 +69,7 @@ const Experience: React.FC = () => {
                   </div>
 
                   <p className="text-[#4d5f59] mb-6 leading-relaxed max-w-3xl text-base md:text-lg">
-                    Spearheading the premier <strong className="text-[#0f201c] font-semibold">Sovereign AI Infrastructure</strong> in Egypt. My mission is to <strong className="text-[#4d5f59]">automize and develop workflows</strong> for local enterprises, deploying localized, high-performance AI agents that bridge the gap between global innovation and regional needs.
+                    I build AI agents, apps and websites for businesses in Egypt and the Gulf, and run our own products.
                   </p>
                 </div>
              </div>
@@ -102,18 +102,18 @@ const Experience: React.FC = () => {
                     <p className="text-[#4d5f59] font-medium mb-4 text-lg">Human Data Lead (AI Pre- & Post-Training), Grok</p>
                     
                     <p className="text-[#4d5f59] text-sm leading-relaxed mb-4">
-                       Worked at <strong className="text-[#0f201c]">xAI — the world's leading frontier AI company</strong> founded by Elon Musk, competing directly with OpenAI and Google DeepMind. Played a direct role in <strong className="text-[#4d5f59]">developing and training Grok</strong>, xAI's flagship large language model powering hundreds of millions of users on X (Twitter).
+                       Worked on Grok, the AI model used by people on X.
                     </p>
                     
                     <div className="space-y-3 mb-6">
                        <div className="flex items-start gap-2 md:justify-end">
-                          <p className="text-[#4d5f59] text-sm"><strong className="text-[#0f201c]">Trained Grok's reasoning engine</strong> — designed and executed RLHF (Reinforcement Learning from Human Feedback) workflows that directly shaped how Grok thinks, reasons, and responds</p>
+                          <p className="text-[#4d5f59] text-sm"><strong className="text-[#0f201c]">Trained its reasoning</strong> with human feedback (RLHF)</p>
                        </div>
                        <div className="flex items-start gap-2 md:justify-end">
-                          <p className="text-[#4d5f59] text-sm"><strong className="text-[#0f201c]">Led human data quality</strong> — established rigorous evaluation protocols for coding logic, mathematical reasoning, and multimodal inputs (text, image, audio)</p>
+                          <p className="text-[#4d5f59] text-sm"><strong className="text-[#0f201c]">Led data quality</strong> for code, maths, images and audio</p>
                        </div>
                        <div className="flex items-start gap-2 md:justify-end">
-                          <p className="text-[#4d5f59] text-sm"><strong className="text-[#0f201c]">Shaped Grok 4's intelligence</strong> — contributed to the training data pipeline that evolved Grok from a competitive model to a frontier-class AI system</p>
+                          <p className="text-[#4d5f59] text-sm"><strong className="text-[#0f201c]">Helped build</strong> the training data for Grok 4</p>
                        </div>
                     </div>
                  
@@ -171,10 +171,10 @@ const Experience: React.FC = () => {
                           <Quote size={16} className="text-[#4d5f59]/60 mt-1 flex-shrink-0" />
                           <div>
                              <p className="text-[#4d5f59] text-sm leading-relaxed italic">
-                                "Mohanad has worked on 10+ projects, consistently demonstrating reliability, flexibility, and curiosity. His QA scores and lead times on most projects are at least average, if not frequently better than the average... His efforts to elevate both his contributions and the broader quality of our data make him a valued member of the xAI team."
+                                "Mohanad has worked on 10+ projects, consistently demonstrating reliability, flexibility, and curiosity."
                              </p>
                              <p className="text-[#4d5f59]/60 text-xs mt-2 group-hover:text-[#4d5f59] transition-colors">
-                                {expandedReview === 'excellence' ? 'Click to collapse' : 'Click to see full review screenshot'}
+                                {expandedReview === 'excellence' ? 'Close' : 'See the full review'}
                              </p>
                           </div>
                        </div>
@@ -192,10 +192,10 @@ const Experience: React.FC = () => {
                           <Quote size={16} className="text-[#4d5f59]/60 mt-1 flex-shrink-0" />
                           <div>
                              <p className="text-[#4d5f59] text-sm leading-relaxed italic">
-                                "Mohanad brings a thoughtful and respectful presence to every project he works on... I am grateful to have Mohanad on the Grok, Paper, Scissors team, and I value his contributions every day."
+                                "Mohanad brings a thoughtful and respectful presence to every project he works on..."
                              </p>
                              <p className="text-[#4d5f59]/60 text-xs mt-2 group-hover:text-[#4d5f59] transition-colors">
-                                {expandedReview === 'impact' ? 'Click to collapse' : 'Click to see full review screenshot'}
+                                {expandedReview === 'impact' ? 'Close' : 'See the full review'}
                              </p>
                           </div>
                        </div>
@@ -209,7 +209,7 @@ const Experience: React.FC = () => {
 
                  <div className="mt-5 pt-4 border-t border-[#d6ddd6] flex items-center gap-2">
                     <div className="w-2 h-2 rounded-full bg-[#0b6b5e] animate-pulse"></div>
-                    <span className="text-[10px] text-[#4d5f59] uppercase tracking-wider">Verified Internal Review — xAI Official Performance Evaluation</span>
+                    <span className="text-[10px] text-[#4d5f59] uppercase tracking-wider">From xAI performance reviews</span>
                  </div>
               </div>
            </div>
@@ -238,7 +238,7 @@ const Experience: React.FC = () => {
                  <p className="text-[#0f201c] font-medium mb-4">AI Trainer (LLM Evaluation)</p>
                  
                  <p className="text-[#4d5f59] text-sm leading-relaxed mb-4">
-                   Operated at the bridge between raw machine learning and polished, safe AI interactions, teaching frontier models how to think and maintain context.
+                   Taught AI models to give safer, more useful answers.
                  </p>
 
                  <div className="space-y-4">
@@ -247,8 +247,8 @@ const Experience: React.FC = () => {
                           <ArrowUpCircle size={14} />
                        </div>
                        <div>
-                          <p className="text-[#0f201c] text-sm font-semibold">RLHF Pipeline Management</p>
-                          <p className="text-[#4d5f59] text-xs">Evaluated and ranked LLM outputs to create "gold standard" ground truth data, directly adjusting model weights for helpfulness and safety.</p>
+                          <p className="text-[#0f201c] text-sm font-semibold">Ranking answers</p>
+                          <p className="text-[#4d5f59] text-xs">Compared model answers to build training data.</p>
                        </div>
                     </div>
                     
@@ -257,8 +257,8 @@ const Experience: React.FC = () => {
                           <BrainCircuit size={14} />
                        </div>
                        <div>
-                          <p className="text-[#0f201c] text-sm font-semibold">Context & Nuance Optimization</p>
-                          <p className="text-[#4d5f59] text-xs">Enhanced context awareness and tone understanding, transforming robotic responses into intuitive, memory-aware dialogue systems.</p>
+                          <p className="text-[#0f201c] text-sm font-semibold">Context and tone</p>
+                          <p className="text-[#4d5f59] text-xs">Made replies sound natural and remember the conversation.</p>
                        </div>
                     </div>
 
@@ -267,8 +267,8 @@ const Experience: React.FC = () => {
                           <ShieldCheck size={14} />
                        </div>
                        <div>
-                          <p className="text-[#0f201c] text-sm font-semibold">Factual Precision & De-hallucination</p>
-                          <p className="text-[#4d5f59] text-xs">Mitigated risks in finance and technical sectors by verifying data claims and refining the model's ability to distinguish between accurate data and hallucinations.</p>
+                          <p className="text-[#0f201c] text-sm font-semibold">Fact checking</p>
+                          <p className="text-[#4d5f59] text-xs">Checked finance and technical answers for made-up facts.</p>
                        </div>
                     </div>
                  </div>
@@ -296,12 +296,12 @@ const Experience: React.FC = () => {
                  <div className="text-[#4d5f59] text-xs font-mono mb-2">Oct 2025 – Nov 2025 · Contract</div>
                  <p className="text-[#4d5f59] font-medium mb-4">AI Trainer (Evaluation)</p>
                  <p className="text-[#4d5f59] text-sm leading-relaxed">
-                   Model evaluation projects on the Labelbox platform, including function-calling and video function-calling evaluation.
+                   Tested how well models use tools, including with video.
                  </p>
                  <div className="mt-6 pt-5 border-t border-[#0f201c]/10">
                    <h4 className="text-lg font-bold text-[#0f201c]">Elements Real Estate</h4>
                    <div className="text-[#4d5f59] text-xs font-mono mb-2">Jan 2023 – Jun 2023</div>
-                   <p className="text-[#4d5f59] text-sm leading-relaxed">Real Estate Sales Agent. Handled buyer, seller and renter inquiries on listings, pricing and neighbourhoods; that client-facing work shapes how AutoLeadss scopes tools for real-estate clients.
+                   <p className="text-[#4d5f59] text-sm leading-relaxed">Real estate sales agent for buyers, sellers and renters.
                  </p>
                  </div>
               </div>

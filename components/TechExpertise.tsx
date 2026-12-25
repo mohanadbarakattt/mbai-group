@@ -29,7 +29,7 @@ const Separator = () => (
 );
 
 const TechExpertise: React.FC = () => {
-  const { locale, dict } = useI18n();
+  const { dict } = useI18n();
   const doubled = [...techs, ...techs];
 
   return (
@@ -39,15 +39,6 @@ const TechExpertise: React.FC = () => {
 
       <div className="max-w-4xl mx-auto px-6 mb-4 text-left md:text-center">
         <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-[#0b6b5e]/80 mb-2">{dict.techExpertise.eyebrow}</p>
-        {locale === 'en' ? (
-          <p className="text-sm md:text-[15px] text-[#4d5f59] leading-relaxed">
-            The same disciplines that align frontier models — <span className="text-[#0f201c] font-semibold">RLHF</span>,{' '}
-            <span className="text-[#0f201c] font-semibold">signal extraction</span>, and{' '}
-            <span className="text-[#0f201c] font-semibold">reasoning-grade data pipelines</span> — now power the MB AI Group ventures.
-          </p>
-        ) : (
-          <p className="text-sm md:text-[15px] text-[#4d5f59] leading-relaxed">{dict.techExpertise.body}</p>
-        )}
       </div>
 
       <div className="flex whitespace-nowrap tech-marquee" style={{ width: 'max-content' }}>

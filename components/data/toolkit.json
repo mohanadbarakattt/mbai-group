@@ -1,5 +1,44 @@
 [
   {
+    "id": "kit-content-manager",
+    "type": "kit",
+    "title": "Content manager kit",
+    "text": "Runs a small video studio on your own computer: the setup, the voice, the music and the posting.",
+    "project": "AI Kits",
+    "items": [
+      [
+        "Set up a studio",
+        "Free tools for each job, their licence traps and a folder plan"
+      ],
+      [
+        "Study a video",
+        "Measures why a video you like works, so you copy the method"
+      ],
+      [
+        "Direct the voice",
+        "A tone for every line, then a check of speed and pauses"
+      ],
+      [
+        "Drawn presenter",
+        "A talking drawn host, made offline"
+      ],
+      [
+        "Make music with code",
+        "Tracks that loop, with nothing sampled"
+      ],
+      [
+        "Post everywhere",
+        "One video, many channels, drafts first"
+      ]
+    ],
+    "install": "/plugin marketplace add mohanadbarakattt/ai-kits\n/plugin install content-manager@ai-kits",
+    "link": {
+      "href": "https://github.com/mohanadbarakattt/ai-kits/blob/main/ready/content-manager.md",
+      "label": "One file for ChatGPT, Gemini and others"
+    },
+    "added": "2026-12-25"
+  },
+  {
     "id": "kit-product-launch",
     "type": "kit",
     "title": "Product launch kit",
@@ -345,6 +384,76 @@
     "added": "2026-12-24"
   },
   {
+    "id": "music-tracks",
+    "type": "asset",
+    "title": "Background music",
+    "text": "Fourteen tracks made from code, with no samples. Each one loops, and they are free in any video.",
+    "project": "Video Engine",
+    "items": [
+      [
+        "evening",
+        "Warm electric piano, slow swing"
+      ],
+      [
+        "window",
+        "Gentle piano, thinking"
+      ],
+      [
+        "clouds",
+        "Soft and wide, almost no beat"
+      ],
+      [
+        "sunny",
+        "Happy plucked strings and claps"
+      ],
+      [
+        "steps",
+        "Light and busy, moving forward"
+      ],
+      [
+        "kitchen",
+        "Funky and playful"
+      ],
+      [
+        "drive",
+        "Night drive, steady beat"
+      ],
+      [
+        "arcade",
+        "Old video game"
+      ],
+      [
+        "rush",
+        "Fast and loud, for a chase"
+      ],
+      [
+        "bounce",
+        "Deep bass, slow and heavy"
+      ],
+      [
+        "shadow",
+        "Dark and tense"
+      ],
+      [
+        "rise",
+        "Builds from quiet to big"
+      ],
+      [
+        "letters",
+        "Tender guitar and piano"
+      ],
+      [
+        "dusk",
+        "Middle Eastern scale and drum"
+      ]
+    ],
+    "link": {
+      "href": "https://github.com/mohanadbarakattt/video-engine/tree/main/assets/music",
+      "label": "Download from GitHub"
+    },
+    "added": "2026-12-25"
+  },
+  {
     "id": "video-looks",
     "type": "asset",
     "title": "Video colour looks",
@@ -386,36 +495,40 @@
     "id": "sound-effects",
     "type": "asset",
     "title": "Sound effects",
-    "text": "Seven short sounds for edits, made in code, free to use in any video.",
+    "text": "54 short sounds: seven made in code, the rest public domain. Free in any video.",
     "project": "Video Engine",
     "items": [
       [
-        "whoosh",
-        "A fast move or a change of place"
+        "whoosh, hit, riser, shutter",
+        "Moves, drops, build-ups and freezes"
       ],
       [
-        "pop",
-        "A title or sticker appearing"
+        "pop, click, tick, sticker",
+        "Titles, buttons and small things appearing"
       ],
       [
-        "click",
-        "A button or a small cut"
+        "ding, success, bell, question, error, glitch, scratch",
+        "Right, wrong and surprise"
       ],
       [
-        "hit",
-        "A drop or an impact"
+        "punch, thud, knock, metal, glass",
+        "Impacts"
       ],
       [
-        "riser",
-        "Builds for 1.6 seconds before a reveal"
+        "page, paper, papers, tear, tape, wrap, scissors, stamp, sign, book, card, cardflip, box, boxtap",
+        "Paper and desk"
       ],
       [
-        "shutter",
-        "A photo or a freeze"
+        "pencil, underline, chalk, chalkline, chalkmark",
+        "Drawing and writing"
       ],
       [
-        "ding",
-        "A right answer or a tip"
+        "door, cup, tin, pour, spill, match, flame, cloth, cord, bed, shovel",
+        "Around the house"
+      ],
+      [
+        "car, steps, wings, rooster",
+        "Outside"
       ]
     ],
     "link": {
@@ -528,6 +641,56 @@
     },
     "body": "Rewrite the text below for [WHO IT IS FOR].\n\n- Say what it does. Talk to one person.\n- Short sentences and everyday words. No slogans or filler.\n- Only claim what is true. Do not add numbers, results or features that are not in the text.\n- If something is vague, keep it out and ask me about it at the end.\n- Keep product names and prices exactly as written.\n- If I ask for more than one language, write each one naturally instead of translating word for word.\n\nText:\n[PASTE HERE]",
     "added": "2026-12-24"
+  },
+  {
+    "id": "stack-video-app",
+    "type": "stack",
+    "title": "Offline video studio",
+    "text": "The open-source tools behind a Windows app that records, cuts, voices and animates video without the internet.",
+    "project": "Virlo Studio",
+    "items": [
+      [
+        "Electron + React",
+        "The app window and its pages"
+      ],
+      [
+        "FFmpeg (LGPL build)",
+        "Cuts, joins and exports. The LGPL build matters if you sell the app"
+      ],
+      [
+        "Whisper",
+        "Writes captions on the computer; it runs inside FFmpeg"
+      ],
+      [
+        "ONNX Runtime + Supertonic 3",
+        "Reads scripts aloud, offline"
+      ],
+      [
+        "three.js + @napi-rs/canvas",
+        "Draw the 3D and flat scenes"
+      ],
+      [
+        "Mediabunny",
+        "Reads and writes video files in the browser"
+      ],
+      [
+        "MCP SDK",
+        "Lets Claude or ChatGPT use the app as a tool"
+      ],
+      [
+        "Playwright",
+        "Clicks through the app to test it"
+      ],
+      [
+        "electron-builder",
+        "Makes the Windows installer"
+      ],
+      [
+        "Worth reading",
+        "video-use, cinetic, cpp-motion-guide, claude-animated-shorts and reanimate, all MIT, for how to edit and animate with code"
+      ]
+    ],
+    "added": "2026-12-25"
   },
   {
     "id": "stack-website",

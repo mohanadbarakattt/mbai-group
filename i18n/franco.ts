@@ -104,8 +104,8 @@ const franco: Dict = {
   },
 
   cookieConsent: {
-    body: 'Benesta5dem essential cookies 3ashan el site yeshtaghal. Ma beneshaghalsh analytics delwa2ti; law 2ablet analytics ta7t, han7faz el preference law zedna tool ba3dein.',
-    analyticsLabel: "Tahlilat (ekhtiary, mesh sha3ala delwa2ti) — preference lel future analytics",
+    body: 'Benesta5dem bas el cookies elly el site me7tagha. Momken tesma7 bel analytics lel mosta2bal.',
+    analyticsLabel: 'Analytics (ekhtiary, mesh shaghala delwa2ti)',
     acceptAll: 'Mwafa2a 3ala el kol',
     rejectAll: 'Rafd 8eir el asasy',
     manage: 'Edara',
@@ -128,7 +128,7 @@ const franco: Dict = {
     headingPre: 'Et3araf 3ala',
     headingGradient: 'El Founder w AI Engineer',
     blurb:
-      'AI Engineer w Founder | Ex-xAI Human Data Lead (Grok). Beyebni AI products w agents 3arabi awalan lel MENA men el Cairo w Dubai.',
+      'Kan Human Data Lead fi xAI (Grok). Delwa2ti beyebni AI products fel Qahera w Dubai.',
     downloadCv: 'Download el CV',
   },
 
@@ -163,7 +163,7 @@ const franco: Dict = {
   },
 
   techExpertise: {
-    eyebrow: 'El Mo7arrek Wara el Group',
+    eyebrow: 'W beyesta5dem kaman',
     body: 'Nafs el disciplines elly bt-align el frontier models — RLHF, w signal extraction, w data pipelines be mostawa reasoning — delwa2ty beteshaghal mashari3 MB AI Group.',
   },
 

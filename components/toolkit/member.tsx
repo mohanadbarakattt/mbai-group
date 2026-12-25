@@ -40,7 +40,7 @@ export const JoinForm: React.FC<{ source: string; why: string; button: string; d
         <input type="checkbox" checked={news} onChange={(e) => setNews(e.target.checked)} className="mt-0.5 size-4 shrink-0 accent-[#0b6b5e]" /> Email me when new kits and skills are added
       </label>
       <p role="alert" className={`text-sm ${error ? `mt-2 ${dark ? 'text-[#ffb71b]' : 'text-[#a33a20]'}` : ''}`}>{error}</p>
-      <p id={`${id}-note`} className={`mt-2 text-sm ${soft}`}>You do this once. We save your email and count how often your address is used, never what you ask. <a href="/privacy" className="underline underline-offset-4 text-inherit">Privacy</a></p>
+      <p id={`${id}-note`} className={`mt-2 text-sm ${soft}`}>Once only. We save your email and count uses, never what you ask. <a href="/privacy" className="underline underline-offset-4 text-inherit">Privacy</a></p>
     </form>
   );
 };

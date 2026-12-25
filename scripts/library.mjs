@@ -60,8 +60,10 @@ for (const e of toolkit) {
   } else if (e.type === 'asset') {
     const dir = e.link.href.split('/tree/main/')[1];
     const files = engineFiles.filter((p) => p.startsWith(`${dir}/`));
-    if (files.length !== e.items.length) throw new Error(`${e.id}: ${files.length} files but ${e.items.length} described`);
-    add({ id: e.id, type: 'asset', title: e.title, summary: e.text, url, text: `# ${e.title}\n\n${e.text} MIT licence.\n\n${files.map((p) => { const n = p.split('/').pop().split('.')[0]; return `- **${n}**: ${e.items.find((i) => i[0] === n)[1]}. ${raw('video-engine', p)}`; }).join('\n')}` });
+    const why = Object.fromEntries(e.items.flatMap(([names, w]) => names.split(', ').map((n) => [n, w]))), name = (p) => p.split('/').pop().split('.')[0]; // one row can describe several files
+    const odd = [...files.map(name).filter((n) => !why[n]), ...Object.keys(why).filter((n) => !files.some((p) => name(p) === n))];
+    if (odd.length) throw new Error(`${e.id}: the files and the list differ on ${odd.join(', ')}`);
+    add({ id: e.id, type: 'asset', title: e.title, summary: e.text, url, text: `# ${e.title}\n\n${e.text} Licences: ${blob('video-engine', 'assets/CREDITS.md')}\n\n${files.map((p) => `- **${name(p)}**: ${why[name(p)]}. ${raw('video-engine', p)}`).join('\n')}` });
   } else if (!members['video-engine'].some((m) => m.id === `video-engine/${e.id}`)) {
     add({ id: e.id, type: e.type, title: e.title, summary: e.text, url, text: e.body ? (e.type === 'skill' ? front(e.body).body : e.body) : `# ${e.title}\n\n${e.text}\n\n${list}` });
   }

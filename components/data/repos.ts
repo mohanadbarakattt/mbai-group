@@ -19,7 +19,7 @@ export const OPEN_SOURCE: Repo[] = [
   {
     name: 'AI Pet Creator',
     repo: `${GITHUB_PROFILE}/ai-pet-creator`,
-    text: 'Make your own AI pet for your Windows desktop. Choose the animal, look, name and personality when you install it. It answers questions, sees your screen when you ask and does tasks, and it checks with you before anything risky. Runs on your own Claude Code login.',
+    text: 'A desktop pet you design yourself. It answers questions, sees your screen when you ask and asks before anything risky.',
     tags: ['Electron', 'Claude Agent SDK', 'Windows'],
     license: 'MIT',
     thumbnail: '/thumbnails/cards/petcreator.webp',
@@ -28,7 +28,7 @@ export const OPEN_SOURCE: Repo[] = [
   {
     name: 'Video Engine',
     repo: `${GITHUB_PROFILE}/video-engine`,
-    text: 'Let an AI edit your videos by changing one file. It cuts pauses, cuts to the beat, and adds captions, colour looks, transitions, sound effects and music, all on your own computer.',
+    text: 'An AI cuts your video, adds captions, music, looks and sounds. All on your own computer.',
     tags: ['Python', 'FFmpeg', 'AI skills'],
     license: 'MIT',
     thumbnail: '/thumbnails/cards/videoengine.webp',
@@ -38,7 +38,7 @@ export const OPEN_SOURCE: Repo[] = [
   {
     name: 'AI Kits',
     repo: `${GITHUB_PROFILE}/ai-kits`,
-    text: 'Kits that teach an AI a whole job: building a website, running marketing, finding customers or working out how something was made. For Claude Code, or as one file for ChatGPT, Gemini and others.',
+    text: 'Teach an AI a whole job: a website, marketing, sales or video. For Claude Code, ChatGPT and Gemini.',
     tags: ['Claude Code', 'ChatGPT', 'Gemini'],
     license: 'MIT',
     thumbnail: '/thumbnails/cards/aikits.webp',
@@ -48,7 +48,7 @@ export const OPEN_SOURCE: Repo[] = [
   {
     name: 'AutoClipper',
     repo: `${GITHUB_PROFILE}/autoclipper`,
-    text: 'A self-hosted, $0/month stream clipper. It watches Twitch, Kick and YouTube, finds the moments chat went crazy for, and renders captioned 9:16 Shorts, Reels and TikToks on a posting schedule.',
+    text: 'Watches Twitch, Kick and YouTube, finds the best moments and makes captioned vertical clips. Free to run.',
     tags: ['Python', 'FFmpeg', 'Gemini'],
     license: 'MIT',
     thumbnail: '/thumbnails/cards/autoclipper.webp',
@@ -58,7 +58,7 @@ export const OPEN_SOURCE: Repo[] = [
   {
     name: 'Claude HQ',
     repo: `${GITHUB_PROFILE}/claude-hq`,
-    text: 'Mission control for Claude Code: a live usage dashboard for rate-limit windows, search across every past session, briefings for new sessions, and a cheap-model agent trio. Python standard library only, no telemetry.',
+    text: 'See your Claude Code limits, search every past session and brief new ones. No tracking.',
     tags: ['Python', 'Claude Code', 'CLI'],
     license: 'MIT',
     thumbnail: '/thumbnails/cards/claudehq.webp',
@@ -67,7 +67,7 @@ export const OPEN_SOURCE: Repo[] = [
   {
     name: 'Grok HQ',
     repo: `${GITHUB_PROFILE}/grok-hq`,
-    text: 'The Grok / xAI counterpart to Claude HQ: a Python CLI and local dashboard for usage logs, session search, digests and briefings. Your data stays on your machine.',
+    text: 'The same for Grok: usage, search and briefings. Your data stays with you.',
     tags: ['Python', 'Grok', 'CLI'],
     license: 'MIT',
     thumbnail: '/thumbnails/cards/grokhq.webp',
@@ -79,14 +79,14 @@ export const PUBLIC_CODE: Repo[] = [
   {
     name: 'ApexOne Knowledge Assistant',
     repo: `${GITHUB_PROFILE}/apexone-knowledge-assistant`,
-    text: 'A CPU-only employee knowledge assistant built for a hiring assessment. It checks permission before it searches, verifies every claim and citation, and declines when it cannot support an answer.',
+    text: 'Answers staff questions from company files, checks who may see what, and says so when it does not know.',
     tags: ['Python', 'RAG', 'Evals'],
     thumbnail: '/thumbnails/cards/apexone.webp',
   },
   {
     name: 'AutoLeadss',
     repo: `${GITHUB_PROFILE}/autoleadss`,
-    text: 'Membership systems for repeat-service businesses: bilingual storefront, online packages, customer QR passes, a staff scanner and an owner dashboard.',
+    text: 'Bilingual shop, packages, QR passes and a dashboard for businesses with repeat customers.',
     tags: ['React', 'TypeScript', 'Memberships'],
     thumbnail: '/thumbnails/cards/autoleads.webp',
     link: { href: 'https://autoleadss.com', label: 'Live site' },
@@ -94,7 +94,7 @@ export const PUBLIC_CODE: Repo[] = [
   {
     name: 'Lash Cartel Store',
     repo: `${GITHUB_PROFILE}/lashcartel-store`,
-    text: 'The online store AutoLeadss built for Lash Cartel Cosmetics, with Stripe checkout.',
+    text: 'An online cosmetics store with Stripe checkout.',
     tags: ['HTML', 'Stripe', 'Client work'],
     thumbnail: '/thumbnails/cards/lashcartel.webp',
     link: { href: 'https://www.lashcartelcosmetics.com', label: 'Live site' },
@@ -102,7 +102,7 @@ export const PUBLIC_CODE: Repo[] = [
   {
     name: 'MB AI Group',
     repo: `${GITHUB_PROFILE}/mbai-group`,
-    text: 'The code for this website, including the interactive demos and the clip portfolio.',
+    text: 'The code for this website.',
     tags: ['React', 'Vite', 'TypeScript'],
     thumbnail: '/thumbnails/cards/mbaigroup.webp',
   },

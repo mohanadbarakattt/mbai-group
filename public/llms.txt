@@ -38,9 +38,10 @@
 - [IBNI](https://ibni.app): Live. Online store and booking page for Egyptian
   sellers, no code. Orders reach the seller on WhatsApp; cash, InstaPay or wallet,
   no commission. 7-day trial, then from $7 a month. Page: [/ibni](/ibni).
-- [Virlo Studio](https://virlo.studio): Live. Egyptian-first AI video and image
-  studio that also turns livestreams into clips (Masri/Franco prompts, EGP
-  pricing). Page: [/virlo](/virlo).
+- [Virlo Studio](https://www.virlo.studio): Live. Turns one sentence into an animated
+  video with Claude or ChatGPT, drawn on the person's own device in 49 styles. Free to
+  use in the browser. A Windows app for recording and editing is in private testing.
+  Page: [/virlo](/virlo).
 - [Be3ly](/be3ly): Prototype Egyptian affiliate / social-selling connector.
   Still building, no public product URL.
 

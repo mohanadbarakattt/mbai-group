@@ -9,7 +9,7 @@
 <html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Big+Shoulders+Display:wght@800;900&family=Outfit:wght@500;600&family=Architects+Daughter&family=B612:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Anton&family=Archivo+Black&family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@500;800&family=Alfa+Slab+One&family=Quicksand:wght@600;700&family=VT323&family=Noto+Kufi+Arabic:wght@700&display=block" rel="stylesheet">
 <style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
-</head><body><canvas id="c"></canvas>
+</head><body><canvas id="c"></canvas><img id="virlo-logo" src="virlo-logo.png" hidden><img id="virlo-app" src="virlo-app.png" hidden>
 <script>
 const id = new URLSearchParams(location.search).get('id') || 'tut';
 const WIDE = ['autoleads','tut','ibni','virlo','be3ly'];
@@ -219,44 +219,14 @@ function ibni() {
 
 // ---------- 4. Virlo Studio · Risograph ----------
 function virlo() {
-  const PAPER = '#F4EEE2', TEAL = '#00838A', PINK = '#FF48B0', YEL = '#FFE800';
-  ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, H);
-  ctx.globalCompositeOperation = 'multiply';
-  const plate = (dx, dy, fn) => { ctx.save(); ctx.translate(dx, dy); fn(); ctx.restore(); };
-  // yellow plate: sun disc + sparkles + play triangle solid
-  plate(4, -3, () => {
-    halftone((x, y) => 1 - Math.hypot(x - 1150, y - 400) / 330, 13, 0.26, YEL);
-    ctx.fillStyle = YEL; ctx.beginPath(); ctx.moveTo(1080, 300); ctx.lineTo(1080, 520); ctx.lineTo(1270, 410); ctx.fill();
-    ctx.fillRect(0, 760, W, 140);
-  });
-  // pink plate: film strip + second hit of the title
-  plate(-3, 4, () => {
-    ctx.fillStyle = PINK; ctx.save(); ctx.translate(1150, 420); ctx.rotate(-0.12);
-    ctx.fillRect(-380, -150, 760, 300);
-    ctx.globalCompositeOperation = 'destination-out';
-    for (let i = 0; i < 14; i++) { ctx.fillRect(-360 + i * 54, -138, 28, 22); ctx.fillRect(-360 + i * 54, 116, 28, 22); }
-    for (let i = 0; i < 3; i++) ctx.fillRect(-340 + i * 230, -100, 200, 200);
-    ctx.restore(); ctx.globalCompositeOperation = 'multiply';
-    text('VIRLO', 94, 330, '800 200px "Bricolage Grotesque"', PINK, { ls: -6 });
-    halftone((x, y) => (y - 600) / 300, 11, 1.3, PINK, [0, 600, W, 300]);
-  });
-  // teal plate: title, frames' contents, caption
-  plate(0, 0, () => {
-    text('VIRLO', 90, 326, '800 200px "Bricolage Grotesque"', TEAL, { ls: -6 });
-    text('STUDIO', 98, 420, '800 92px "Bricolage Grotesque"', TEAL, { ls: 10 });
-    text('Prompt it in Masri.', 100, 520, '600 40px Jost', TEAL);
-    text('Get reels, memes, posters & ads.', 100, 570, '600 40px Jost', TEAL);
-    ctx.save(); ctx.translate(1150, 420); ctx.rotate(-0.12); ctx.fillStyle = TEAL;
-    // frame 1: face/meme circle; frame 2: pyramid; frame 3: waveform
-    ctx.beginPath(); ctx.arc(-240, 0, 62, 0, 7); ctx.fill();
-    ctx.beginPath(); ctx.moveTo(-60, 80); ctx.lineTo(10, -60); ctx.lineTo(80, 80); ctx.fill();
-    for (let i = 0; i < 16; i++) { const h = 20 + Math.abs(Math.sin(i * 1.3)) * 120; ctx.fillRect(140 + i * 11, -h / 2, 6, h); }
-    ctx.restore();
-    text('بالمصري', 1440, 840, '700 56px "Noto Kufi Arabic"', TEAL, { align: 'right' });
-    text('EGYPTIAN-FIRST AI VIDEO & IMAGE STUDIO', 100, 846, '700 24px Jost', TEAL, { ls: 6 });
-  });
-  ctx.globalCompositeOperation = 'source-over';
-  mottle(PAPER, 900, .6, 2.2, .7); grain(14);
+  const GREEN = '#1FD65F', KEY = '#101312';
+  ctx.fillStyle = GREEN; ctx.fillRect(0, 0, W, H);
+  ctx.drawImage(VIRLO.logo, 90, 96, 270, 270 * VIRLO.logo.naturalHeight / VIRLO.logo.naturalWidth);
+  text('One sentence in.', 88, 440, '800 68px "Bricolage Grotesque"', KEY, { ls: -2 });
+  text('Finished video out.', 88, 518, '800 68px "Bricolage Grotesque"', KEY, { ls: -2 });
+  ctx.save(); ctx.translate(740, 268); ctx.rotate(-0.04);
+  ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.beginPath(); ctx.roundRect(14, 18, 800, 390, 22); ctx.fill();
+  ctx.beginPath(); ctx.roundRect(0, 0, 800, 390, 22); ctx.clip(); ctx.drawImage(VIRLO.app, 0, 0, 800, 390); ctx.restore();
 }
 
 // ---------- 5. Be3ly · Pop Art ----------
@@ -427,6 +397,7 @@ function apexone() {
 }
 
 const DRAW = { autoleads, tut, ibni, virlo, be3ly, autoclipper, claudehq, grokhq, apexone };
+const VIRLO = { logo: document.getElementById('virlo-logo'), app: document.getElementById('virlo-app') };
 const FONTS = ['600 20px Jost','400 20px Jost','800 20px "Big Shoulders Display"','600 20px Outfit','20px "Architects Daughter"','400 20px B612','700 20px B612',
   '800 20px "Bricolage Grotesque"','20px Anton','20px "Archivo Black"','400 20px Inter','500 20px Inter','600 20px Inter','700 20px Inter','700 20px "Inter Tight"',
   '500 20px "JetBrains Mono"','800 20px "JetBrains Mono"','20px "Alfa Slab One"','700 20px Quicksand','20px VT323','700 20px "Noto Kufi Arabic"'];

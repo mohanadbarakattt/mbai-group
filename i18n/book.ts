@@ -18,8 +18,8 @@ export interface BookCopy {
 }
 
 const en: BookCopy = {
-  band: { heading: 'An hour with the founder', text: 'Bring a product, a plan or a stuck project. Talk it through with Mohanad Barakat, one to one. 30 minutes is $350, an hour is $500.', cta: 'Pick a time' },
-  title: 'Book a consultation', lede: 'A one to one online call with Mohanad Barakat about your website, app, AI agent or product. Pick a time, pay by wire transfer, attach the proof.',
+  band: { heading: 'An hour with the founder', text: 'Bring a plan or a stuck project. 30 minutes is $350, an hour is $500.', cta: 'Pick a time' },
+  title: 'Book a consultation', lede: 'One to one, online, with Mohanad Barakat. Pick a time, pay by wire transfer, attach the proof.',
   free: 'Only want a quote for a project? That is free, message us.', freeMessage: 'Hi MB AI Group, I would like a quote for a project.',
   length: 'How long?', min: 'minutes', perMin: (n) => `$${n}`,
   when: 'When?', zone: (z) => `Times are in your time zone, ${z}.`, pickDay: 'Pick a day to see its times.', noTimes: 'No free times in the next 30 days. Message us and we will find one.',
@@ -42,8 +42,8 @@ const en: BookCopy = {
 };
 
 const ar: BookCopy = {
-  band: { heading: 'ساعة مع المؤسس', text: 'هات منتجك أو خطتك أو مشروعك المتعثّر، وناقشه مع مهند بركات في مكالمة فردية. 30 دقيقة بـ 350 دولارًا، والساعة بـ 500 دولار.', cta: 'اختر موعدًا' },
-  title: 'احجز استشارة', lede: 'مكالمة فردية أونلاين مع مهند بركات عن موقعك أو تطبيقك أو وكيلك الذكي أو منتجك. اختر الموعد، وادفع بتحويل بنكي، وأرفق الإيصال.',
+  band: { heading: 'ساعة مع المؤسس', text: 'هات خطتك أو مشروعك المتعثّر. 30 دقيقة بـ 350 دولارًا، والساعة بـ 500 دولار.', cta: 'اختر موعدًا' },
+  title: 'احجز استشارة', lede: 'مكالمة فردية أونلاين مع مهند بركات. اختر الموعد، وادفع بتحويل بنكي، وأرفق الإيصال.',
   free: 'تريد عرض سعر لمشروع فقط؟ هذا مجاني، راسلنا.', freeMessage: 'مرحبًا MB AI Group، أريد عرض سعر لمشروع.',
   length: 'كم المدة؟', min: 'دقيقة', perMin: (n) => `${n} دولار`,
   when: 'متى؟', zone: (z) => `المواعيد بتوقيتك المحلي، ${z}.`, pickDay: 'اختر يومًا لتظهر مواعيده.', noTimes: 'لا توجد مواعيد متاحة خلال 30 يومًا. راسلنا وسنجد لك موعدًا.',
@@ -66,8 +66,8 @@ const ar: BookCopy = {
 };
 
 const franco: BookCopy = {
-  band: { heading: 'Sa3a ma3 el founder', text: 'Hat el product aw el plan aw el project elly wa2ef, w etkallem feh ma3 Mohanad Barakat, one to one. 30 de2ee2a b $350, w el sa3a b $500.', cta: 'E5tar ma3ad' },
-  title: 'E7gez consultation', lede: 'Call online one to one ma3 Mohanad Barakat 3an el website aw el app aw el AI agent aw el product bta3ak. E5tar ma3ad, edfa3 b wire transfer, w erfe2 el receipt.',
+  band: { heading: 'Sa3a ma3 el founder', text: 'Hat el plan aw el project elly wa2ef. 30 de2ee2a b $350, w el sa3a b $500.', cta: 'E5tar ma3ad' },
+  title: 'E7gez consultation', lede: 'Call online one to one ma3 Mohanad Barakat. E5tar ma3ad, edfa3 b wire transfer, w erfe2 el receipt.',
   free: '3ayez quote le project bas? Da free, eb3atlena.', freeMessage: 'Hi MB AI Group, 3ayez quote le project.',
   length: '2ad eh?', min: 'de2ee2a', perMin: (n) => `$${n}`,
   when: 'Emta?', zone: (z) => `El mawa3eed b taw2eetak, ${z}.`, pickDay: 'E5tar yom 3ashan tetla3 mawa3eedo.', noTimes: 'Mafeesh mawa3eed fadya fel 30 yom elly gayeen. Eb3atlena w hanla2i wa7ed.',

@@ -24,7 +24,7 @@ const TechStack: React.FC = () => {
   });
 
   return (
-    <section id="stack" className="py-24 px-6 bg-transparent relative overflow-hidden">
+    <section id="stack" dir="ltr" className="py-24 px-6 bg-transparent relative overflow-hidden">
       {/* Background Abstract Objects — warm toned */}
       <div className="absolute top-20 left-10 w-64 h-64 bg-[#0f201c]/10 rounded-full blur-3xl pointer-events-none"></div>
       <div className="absolute bottom-20 right-10 w-96 h-96 bg-[#f5f7f2] rounded-full blur-3xl pointer-events-none"></div>
@@ -36,7 +36,7 @@ const TechStack: React.FC = () => {
 
       <div ref={ref} className="max-w-7xl mx-auto relative z-10">
         <h2 className="text-3xl font-bold mb-12 text-center text-[#0f201c]">
-          Technical Arsenal & <span className="text-[#4d5f59]">Proficiency</span>
+          Tools
         </h2>
 
         {/* Bento Grid */}
@@ -65,7 +65,7 @@ const TechStack: React.FC = () => {
             <div className="z-10 mt-8">
               <h3 className="text-3xl font-bold text-[#0f201c] mb-2">Python</h3>
               <p className="text-[#4d5f59] text-sm mb-6 max-w-sm">
-                Architecting scalable AI backends, complex data pipelines, and custom agentic workflows.
+                AI backends, data pipelines and agents.
               </p>
 
               {/* Dark terminal — intentional accent */}

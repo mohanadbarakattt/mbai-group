@@ -106,8 +106,8 @@ const en: Dict = {
   },
 
   cookieConsent: {
-    body: 'We use essential cookies to run this site. We do not currently load third-party analytics; if you accept analytics below, we will store that preference for if we add them later.',
-    analyticsLabel: 'Analytics (optional, not currently active) — preference stored for a future analytics tool',
+    body: 'We only use the cookies this site needs. You can allow analytics for later.',
+    analyticsLabel: 'Analytics (optional, not in use yet)',
     acceptAll: 'Accept all',
     rejectAll: 'Reject non-essential',
     manage: 'Manage',
@@ -130,7 +130,7 @@ const en: Dict = {
     headingPre: 'Meet the',
     headingGradient: 'Founder & AI Engineer',
     blurb:
-      'AI Engineer & Founder | Ex-xAI Human Data Lead (Grok). Building Arabic-first AI products and agents for MENA from Cairo and Dubai.',
+      'Former Human Data Lead at xAI (Grok). Now building AI products in Cairo and Dubai.',
     downloadCv: 'Download CV',
   },
 
@@ -165,7 +165,7 @@ const en: Dict = {
   },
 
   techExpertise: {
-    eyebrow: 'The Engine Behind the Group',
+    eyebrow: 'Also uses',
     body: 'The same disciplines that align frontier models — RLHF, signal extraction, and reasoning-grade data pipelines — now power MB AI Group ventures.',
   },
 

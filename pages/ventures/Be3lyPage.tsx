@@ -5,15 +5,15 @@ const Be3lyPage: React.FC = () => (
   <VentureShell
     name="Be3ly"
     accent="#5b6c66"
-    tagline="Affiliate & Social-Selling Connector"
+    tagline="Share a link, earn from the sale"
     path="/be3ly"
     status="Building"
-    headline={<>Affiliate selling for Egypt.<br /><span className="text-[#0b6b5e]">Merchant keeps the InstaPay.</span></>}
-    sub="Be3ly is a prototype Egyptian affiliate / social-selling connector. Model B: the merchant collects payment via InstaPay; Be3ly connects promoters and storefronts without inventing a fake production URL. Still building — no public product domain yet."
+    headline={<>Share a product.<br /><span className="text-[#0b6b5e]">Earn when it sells.</span></>}
+    sub="Be3ly connects Egyptian shops with people who sell on WhatsApp and Instagram. We are still building it, so there is nothing to sign up for yet."
     pillars={[
-      { title: 'Model B — merchant collects', text: 'The merchant receives InstaPay directly. Be3ly connects affiliates and social sellers to the merchant rather than sitting in the middle of settlement.' },
-      { title: 'Social-selling native', text: 'Built for how Egyptian products actually move — WhatsApp, Instagram, and affiliate promoters — not a Western marketplace clone.' },
-      { title: 'Prototype, no fake URL', text: 'There is no invented production domain. When a public URL exists, it will be linked here honestly.' },
+      { title: 'The shop gets paid directly', text: 'The buyer pays the shop by InstaPay. Be3ly never holds the money.' },
+      { title: 'Made for how Egypt sells', text: 'WhatsApp, Instagram and people you trust.' },
+      { title: 'Not open yet', text: 'The link will appear here when it is.' },
     ]}
   />
 );

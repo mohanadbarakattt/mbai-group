@@ -9,16 +9,16 @@ const SHOTS = [
   { src: '/tut/tut-mobile-3.webp', alt: 'TUT Egypt Pass souvenir with a name in hieroglyphs' },
 ];
 const LIVE = [
-  'AI chat from a sourced Egypt knowledge file (RAG / hyper-context): every answer names the source page and the day it was checked, or says nobody publishes one.',
-  'Free check-in is traveller signup: a shareable Egypt Pass boarding-pass souvenir with your name in hieroglyphs, a Pharaoh Me portrait as Tut or Cleopatra, and a stub number.',
-  'Itineraries, a trips & plans library, practical info and verified local prices.',
-  'Dark and light themes, twelve languages including Egyptian Arabic and Franco, and PWA install with no app store.',
+  'Answers that name the source page and the day it was checked.',
+  'A free Egypt Pass with your name in hieroglyphs and a portrait as Tut or Cleopatra.',
+  'Trip plans, practical info and checked local prices.',
+  'Twelve languages, on any phone, with no app store.',
 ];
 const NEXT = [
-  'GEM & attraction tickets (planned, not live).',
-  'Hire a licensed tour guide, rent a stay, group trips & shared events.',
-  'Museum maps and voice mode in the browser.',
-  'Partner bookings go live with pilots, not a fully launched booking marketplace.',
+  'Tickets for the Grand Egyptian Museum and other sights.',
+  'Licensed guides, stays and group trips.',
+  'Museum maps and voice.',
+  'Booking with partners, starting with pilots.',
 ];
 const LINKS = [
   ['Egypt Guide', 'https://tutapp.co/guide'],
@@ -47,8 +47,8 @@ const TutDetails: React.FC = () => (
         <div className="p-6 md:p-8">
           <p className="text-[10px] uppercase tracking-[.2em] text-[#0b6b5e] mb-3">Recognition · GEF EIP 2026</p>
           <h2 id="tut-recognition" className="text-2xl font-semibold mb-4">Shortlisted to pitch.</h2>
-          <p className="text-[#2c3f39] text-sm leading-relaxed">TUT has been shortlisted to pitch at the Global Entrepreneurship Festival (GEF), EIP programme 2026.</p>
-          <p className="text-[#4d5f59] text-sm leading-relaxed mt-4">Selected to pitch at GEF, 6–8 November 2026, JW Marriott New Cairo.</p>
+          <p className="text-[#2c3f39] text-sm leading-relaxed">Global Entrepreneurship Festival (GEF), EIP programme 2026.</p>
+          <p className="text-[#4d5f59] text-sm leading-relaxed mt-4">6–8 November 2026, JW Marriott New Cairo.</p>
         </div>
         <img src="/tut/gef-eip-shortlist.webp" alt="TUT shortlist artwork: Global Entrepreneurship Festival, EIP programme 2026" width={1200} height={627} loading="lazy" decoding="async" className="w-full" />
       </div>
@@ -61,8 +61,7 @@ const TutDetails: React.FC = () => (
           <div key={label} className="rounded-xl bg-[#0f201c]/[.03] border border-[#0f201c]/10 px-4 py-5"><dd className="text-3xl font-medium mb-2">{value}</dd><dt className="text-xs text-[#4d5f59]">{label}</dt></div>
         ))}
       </dl>
-      <p className="text-sm text-[#2c3f39] leading-relaxed">As of early November 2026: 9 partners interested; 5 asked for a pilot. Interest and pilot requests only; none signed yet.</p>
-      <p className="text-xs text-[#5b6c66] mt-3">Source: GEF pitch TUT-Pitch-EIP-GEF-2026-v12, partner email replies logged to 4 Nov 2026.</p>
+      <p className="text-xs text-[#5b6c66] mt-3">Counted from partner emails up to 4 November 2026.</p>
     </section>
   </div>
 );
@@ -77,15 +76,15 @@ const TutPage: React.FC = () => (
     externalUrl="https://tutapp.co"
     externalLabel="Open tutapp.co"
     headline={<>Ask about Egypt.<br /><span className="text-[#0b6b5e]">See where the answer came from.</span></>}
-    sub="TUT is a live, sourced AI travel guide for Egypt with free boarding-pass check-in: your name in hieroglyphs and your Pharaoh Me portrait. TUT has been shortlisted to pitch at the Global Entrepreneurship Festival (GEF), EIP programme 2026. Free for travellers, with twelve languages including Egyptian Arabic and Franco."
+    sub="A free AI travel guide for Egypt in twelve languages, including Egyptian Arabic and Franco. Every answer names its source."
     details={<TutDetails />}
     pillars={[
-      { title: 'Free for travellers', text: 'The public product has no subscriptions or paid passes. Check in free and use the guide, Pharaoh Me, trips and plans.' },
-      { title: 'Free listings, vetted partners', text: 'Tour operators, guides, hotels, lodges, dive centres and transport providers can apply. TUT earns a revenue share only when it brings a booking. Partner bookings go live with pilots.' },
-      { title: 'A business form for partners', text: 'Partner applications ask for company name, commercial registration number, optional tax ID and tourism licence, contact and services. It is not the traveller boarding pass or Tut-or-Cleopatra signup.' },
+      { title: 'Free for travellers', text: 'No subscription and no paid pass.' },
+      { title: 'Free to list for partners', text: 'Guides, hotels and dive centres can apply. TUT takes a share only when it brings a booking.' },
+      { title: 'Partners are checked', text: 'We ask for the company registration and, where needed, the tourism licence.' },
     ]}
-    previewLabel="The real product, plus an interactive taste"
-    previewNote="Product screenshots from tutapp.co. The on-site chat below is a scripted sample; open tutapp.co/guide for the live sourced guide."
+    previewLabel="See it, then try it"
+    previewNote="The chat here is a scripted sample. The live guide is at tutapp.co/guide."
   >
     <div className="p-3 md:p-6 space-y-6">
       <img src="/tut/tut-desktop.webp" alt="TUT on desktop" loading="lazy" decoding="async" width={1280} height={800} className="w-full rounded-2xl border border-[#0f201c]/10" />

@@ -35,7 +35,7 @@ const en: HomeCopy = {
   },
   products: {
     tut: 'A travel guide to Egypt that shows its sources.',
-    virlo: 'Videos and images from a prompt in Egyptian Arabic.',
+    virlo: 'One sentence in, animated video out, with your own AI.',
     autoleadss: 'AI agents that answer WhatsApp leads in seconds.',
     ibni: 'An online store with WhatsApp orders and bookings.',
     be3ly: 'Share a link, earn on the sale.',
@@ -60,7 +60,7 @@ const en: HomeCopy = {
     text: 'AutoClipper found, cut, cropped and captioned every clip here without manual editing.',
     cta: 'Get clips for your stream', all: 'Watch all clips', code: 'Read the code', message: 'Hi, I want clips made from my streams.',
   },
-  demos: { heading: 'Try something', sub: 'Nine small demos that run right on this page.' },
+  demos: { heading: 'Try something', sub: 'Eight small demos that run right on this page.' },
   process: { heading: 'How it goes', film: 'A short animation: an idea becomes a plan, the plan becomes a website and a phone version, and visitors arrive.' },
   founder: {
     quote: 'I worked on the alignment systems behind frontier models. Now I use that same precision to build AI products for businesses here.',
@@ -92,7 +92,7 @@ const ar: HomeCopy = {
   },
   products: {
     tut: 'مرشد سفر لمصر يذكر مصدر كل إجابة.',
-    virlo: 'فيديوهات وصور من وصف بالعامية المصرية.',
+    virlo: 'جملة واحدة تصبح فيديو متحركًا، بمساعدة Claude أو ChatGPT.',
     autoleadss: 'وكلاء ذكاء اصطناعي يردّون على عملاء واتساب في ثوانٍ.',
     ibni: 'متجر أونلاين مع طلبات واتساب وحجز المواعيد.',
     be3ly: 'شارك رابطًا واربح من البيع.',
@@ -117,7 +117,7 @@ const ar: HomeCopy = {
     text: 'كل مقطع هنا وجده AutoClipper وقصّه وأضاف ترجمته المكتوبة دون مونتاج يدوي.',
     cta: 'احصل على مقاطع لبثّك', all: 'شاهد كل المقاطع', code: 'اطّلع على الكود', message: 'مرحبًا، أريد مقاطع من البث المباشر الخاص بي.',
   },
-  demos: { heading: 'جرّب بنفسك', sub: 'تسع تجارب صغيرة تعمل داخل هذه الصفحة.' },
+  demos: { heading: 'جرّب بنفسك', sub: 'ثماني تجارب صغيرة تعمل داخل هذه الصفحة.' },
   process: { heading: 'كيف نعمل', film: 'رسم متحرك قصير: فكرة تصبح خطة، ثم موقعًا ونسخة للهاتف، ثم يصل الزوار.' },
   founder: {
     quote: 'عملت على أنظمة المواءمة وراء أكثر النماذج تقدمًا. واليوم أستخدم الدقة نفسها لبناء منتجات ذكاء اصطناعي للأعمال هنا.',
@@ -149,7 +149,7 @@ const franco: HomeCopy = {
   },
   products: {
     tut: 'Guide lel safar fi Masr beywareek el masdar.',
-    virlo: 'Videos w sowar men prompt bel masry.',
+    virlo: 'Gomla wa7da teb2a video animated, b Claude aw ChatGPT.',
     autoleadss: 'AI agents beyrodo 3ala 3omala2 WhatsApp fi sawany.',
     ibni: 'Online store b orders 3ala WhatsApp w 7agz mawa3eed.',
     be3ly: 'Share link, w eksab men el bee3.',
@@ -174,7 +174,7 @@ const franco: HomeCopy = {
     text: 'Kol clip hena AutoClipper la2ah w 2assoh w 7at el captions, men gher montage yadawi.',
     cta: 'Hat clips lel stream bta3ak', all: 'Shoof kol el clips', code: 'Shoof el code', message: 'Hi, 3ayez clips men el streams bta3ti.',
   },
-  demos: { heading: 'Garrab b nafsak', sub: '9 demos so3ayareen shaghaleen fel page di.' },
+  demos: { heading: 'Garrab b nafsak', sub: '8 demos so3ayareen shaghaleen fel page di.' },
   process: { heading: 'Ezay benashtaghal', film: 'Animation 2osayara: el fekra betb2a plan, w el plan yeb2a website w version lel mobile, w ba3dein el nas tewsal.' },
   founder: {
     quote: 'Eshtaghalt 3ala el alignment systems elly wara a2wa el models. Delwa2ti basta5dem nafs el de22a 3ashan abni AI products lel businesses hena.',

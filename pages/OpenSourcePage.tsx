@@ -71,7 +71,7 @@ const OpenSourcePage: React.FC = () => {
         jsonLd={jsonLd}
       />
       <Navigation />
-      <main className="pt-36 pb-24 px-6">
+      <main dir="ltr" className="pt-36 pb-24 px-6">
         <div className="max-w-7xl mx-auto">
           <Link href="/#projects" className="inline-flex items-center gap-2 text-sm text-[#4d5f59] hover:text-[#0f201c] no-underline mb-8">
             <ArrowLeft size={16} /> Back to MB AI Group
@@ -89,7 +89,7 @@ const OpenSourcePage: React.FC = () => {
 
           <section aria-labelledby="oss-tools" className="mb-16">
             <h2 id="oss-tools" className="text-2xl font-semibold mb-2">Free to use and change</h2>
-            <p className="text-[#4d5f59] text-sm mb-6 max-w-2xl">Released under the MIT licence.</p>
+            <p className="text-[#4d5f59] text-sm mb-6 max-w-2xl">MIT licence.</p>
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
               {OPEN_SOURCE.map((r) => <RepoCard key={r.name} repo={r} />)}
             </div>
@@ -101,7 +101,7 @@ const OpenSourcePage: React.FC = () => {
 
           <section aria-labelledby="oss-code">
             <h2 id="oss-code" className="text-2xl font-semibold mb-2">Code you can read</h2>
-            <p className="text-[#4d5f59] text-sm mb-6 max-w-2xl">Shipped products and client work with public code. These have no open-source licence, so ask before reusing them.</p>
+            <p className="text-[#4d5f59] text-sm mb-6 max-w-2xl">No open-source licence, so ask before reusing.</p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {PUBLIC_CODE.map((r) => <RepoCard key={r.name} repo={r} />)}
             </div>

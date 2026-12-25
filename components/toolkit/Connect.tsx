@@ -5,8 +5,8 @@ import Film from '../motion/Film';
 
 type App = { id: string; name: string; steps: React.ReactNode[]; code?: string; note?: string };
 const appsFor = (address: string): App[] => [
-  { id: 'claude', name: 'Claude', steps: ['Open Customize, then Connectors.', 'Choose Add, then Add custom connector.', 'Paste your address and continue. It needs no sign-in.'], note: 'Works on every plan. The free plan allows one custom connector, and on Team and Enterprise an owner adds it.' },
-  { id: 'chatgpt', name: 'ChatGPT', steps: ['On chatgpt.com, open Plugins and press the plus button.', 'Choose Add custom MCP server and paste your address.', 'Choose no authentication, then create it.'], note: 'OpenAI lists this for Business, Enterprise and Edu plans. On other plans, attach a kit’s single file to your chat instead: see AI Kits above.' },
+  { id: 'claude', name: 'Claude', steps: ['Open Customize, then Connectors.', 'Choose Add, then Add custom connector.', 'Paste your address and continue. It needs no sign-in.'], note: 'On Team and Enterprise, an owner adds it.' },
+  { id: 'chatgpt', name: 'ChatGPT', steps: ['On chatgpt.com, open Plugins and press the plus button.', 'Choose Add custom MCP server and paste your address.', 'Choose no authentication, then create it.'], note: 'For Business, Enterprise and Edu plans. On others, attach a kit’s single file to your chat.' },
   { id: 'grok', name: 'Grok', steps: ['Open grok.com/connectors.', 'Choose New Connector, then Custom.', 'Paste your address.'] },
   { id: 'claude-code', name: 'Claude Code', steps: ['Run this in a terminal.'], code: `claude mcp add --transport http mbai ${address}` },
   { id: 'cursor', name: 'Cursor', steps: ['Add this to ~/.cursor/mcp.json.'], code: `{ "mcpServers": { "mbai": { "url": "${address}" } } }` },
@@ -22,7 +22,7 @@ const Connect: React.FC = () => {
       <div className="rounded-2xl bg-[#131a2b] text-white p-6 sm:p-10 grid lg:grid-cols-2 gap-10 min-w-0">
       <div className="min-w-0">
         <h2 id="connect-title" className="text-2xl md:text-3xl font-semibold mb-3" style={{ color: '#fff' }}>Give your AI the whole library</h2>
-        <p className="text-white/80 mb-6 max-w-lg">Connect once. Then ask for a job in your own words, and your AI finds the right kit, skill, prompt or guide and follows it.</p>
+        <p className="text-white/80 mb-6 max-w-lg">Connect once, then just ask. Your AI finds the right kit and follows it.</p>
         {member ? (
           <div className="mb-6">
             <p className="mb-2">Your address</p>
@@ -30,14 +30,13 @@ const Connect: React.FC = () => {
               <code className="font-mono text-[15px] sm:text-base rounded-md bg-white/10 px-4 py-2.5 break-all">{member.address}</code>
               <span className="text-[#0f201c]"><CopyButton text={member.address} label="Copy address" /></span>
             </div>
-            <p className="mt-2 text-sm text-white/75">It is yours, so do not share it. Friends can get their own here.</p>
+            <p className="mt-2 text-sm text-white/75">Yours only. Friends can get their own.</p>
           </div>
         ) : <div className="mb-8"><JoinForm dark source="connector" why="Enter your email to get your own address" button="Get my address" /></div>}
         <p className="text-white/80 mb-2">Try asking:</p>
         <ul className="list-none p-0 m-0 space-y-1.5 text-[#ffb71b]">
           <li>“Use MB AI Group to plan a website for my bakery.”</li>
           <li>“Find a skill for cutting my photos to music.”</li>
-          <li>“Can people read white text on #FFB71B?”</li>
         </ul>
         <Film name="connect" className="mt-8" label="A short animation: you ask your AI, it finds the right card in the library, follows its steps and finishes the job." pause="Pause" play="Play" />
       </div>
@@ -58,7 +57,7 @@ const Connect: React.FC = () => {
           )}
           {app.note && <p className="mt-4 text-sm text-white/75 break-words">{app.note}</p>}
         </div>
-        <p className="mt-6 pt-5 border-t border-white/20 text-sm text-white/75">Free, no password. It can only read the library and do small sums: it cannot see your files or act for you. We count uses, and do not store what you ask.</p>
+        <p className="mt-6 pt-5 border-t border-white/20 text-sm text-white/75">Free. It cannot see your files or act for you, and we do not store what you ask.</p>
       </div>
     </div>
     </section>

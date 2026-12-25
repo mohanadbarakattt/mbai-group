@@ -133,6 +133,11 @@ const DRAW = {
     P(4, (x) => { t('?', x + 71, 270, 150, CORAL, { a: 'center', w: 700 }); box(x + 18, 340, 106, 60, NILE, 14); });
     P(5, (x) => { t('“', x + 14, 230, 140, SUN, { w: 700 }); [100, 112, 70].forEach((w, i) => box(x + 16, 250 + i * 40, w, 20, INK, 8)); person(x + 42, 440, 28, '#C98B63', NILE); });
   },
+  'kit-content-manager'() {
+    bg(NILE); win(70, 70, 640, 420, LINE, WHITE); box(100, 140, 370, 210, NIGHT, 14); person(285, 262, 84, '#C98B63', CORAL); box(500, 140, 180, 58, SUN, 12); box(500, 214, 180, 58, SKY, 12); box(500, 288, 180, 58, PAPER, 12);
+    for (let k = 0; k < 46; k++) { const h = 5 + 26 * Math.abs(Math.sin(k * .7) * Math.cos(k * .23)); box(104 + k * 12.4, 420 - h, 7, h * 2, NILE, 3); }
+    [SUN, CORAL, SKY, WHITE].forEach((c, i) => { const y = 96 + i * 112; path([[724, 280], [800, 280], [840, y + 40], [872, y + 40]], 'rgba(255,255,255,.55)', 6); box(884, y, 240, 80, c, 18); t(['Shorts', 'TikTok', 'Reels', 'LinkedIn'][i], 1004, y + 52, 34, INK, { a: 'center' }); });
+  },
   // prompts
   'score-stream-clips'() {
     bg(NIGHT); for (let i = 0; i < 62; i++) { const x = 60 + i * 17.6, g = Math.exp(-(((i - 38) / 4) ** 2)), h = 26 + 44 * Math.abs(Math.sin(i * 1.7)) + 330 * g; box(x, 540 - h, 11, h, g > .25 ? SUN : '#33415F', 5); } ring(652, 116, 158, 436, CORAL, 7, 18);
@@ -152,7 +157,11 @@ const DRAW = {
     ring(124, 214, 98, 66, WHITE, 8, 10); path([[160, 230], [160, 264], [188, 247]], WHITE, 0, true, true); [22, 50, 110, 64, 30].forEach((h, i) => box(396 + i * 24, 320 - h, 15, h, WHITE, 5)); box(662, 226, 158, 34, WHITE, 8); box(690, 274, 102, 34, SUN, 8); path([[1026, 318], [1026, 224]], WHITE, 12); path([[990, 258], [1026, 220], [1062, 258]], WHITE, 12);
   },
   'stack-desktop-pets'() { bg(NIGHT); layers(['Electron window', 'Claude Agent SDK', 'Pets drawn in code'], [NILE, CORAL, SUN], 80, 250); pet({ species: 'fox', coat: '#e07b39', marks: '#fff1e0', collar: '#0B6B5E' }, 350, 292, 1, 1.7, { sit: 1 }); },
+  'stack-video-app'() { bg(INK); layers(['FFmpeg and Whisper', 'Voices, offline', 'Scenes from code', 'Your own AI'], [NILE, CORAL, SKY, SUN], 80, 130); },
   // assets
+  'music-tracks'() {
+    bg(NIGHT); [SUN, CORAL, SKY, WHITE].forEach((c, i) => { const y = 78 + i * 118; box(60, y, 1080, 92, '#22304A', 18); dot(112, y + 46, 27, c); path([[104, y + 32], [104, y + 60], [126, y + 46]], NIGHT, 0, true, true); t(['evening', 'arcade', 'clouds', 'dusk'][i], 164, y + 58, 34, WHITE); for (let k = 0; k < 62; k++) { const h = 5 + 30 * Math.abs(Math.sin(k * (.31 + i * .13)) * Math.cos(k * .11 + i)); box(400 + k * 11.6, y + 46 - h, 7, h * 2, c, 3); } });
+  },
   'video-looks'() { bg(INK); [1, 2, 3, 4, 5, 6].forEach((n, i) => still(n, 48 + (i % 3) * 372, 40 + (i >> 1 > 0 && i > 2 ? 264 : 0), 356, 248)); },
   'sound-effects'() {
     bg(SKY); const S = [['whoosh', (u) => Math.sin(Math.PI * u) ** 2, NILE], ['hit', (u) => Math.exp(-u * 4.5), INK], ['riser', (u) => u * u, CORAL], ['ding', (u) => Math.exp(-u * 3), NIGHT]];

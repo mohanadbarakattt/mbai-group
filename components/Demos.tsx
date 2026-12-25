@@ -2,7 +2,7 @@ import React, { lazy, Suspense, useCallback, useEffect, useRef, useState } from 
 import { Link } from 'wouter';
 import {
   X, ExternalLink, ArrowUpRight, ChevronLeft, ChevronRight, Zap, Loader2,
-  Mic, FileText, LineChart, Languages, MapPin, CreditCard, Clapperboard, Store, MessageCircle,
+  Mic, FileText, LineChart, Languages, MapPin, CreditCard, Store, MessageCircle,
 } from 'lucide-react';
 import { useI18n } from '../i18n';
 import { useHome } from '../i18n/home';
@@ -13,7 +13,6 @@ const MarketSentinelDemo = lazy(() => import('./demos/MarketSentinelDemo'));
 const ThreeArabyDemo = lazy(() => import('./demos/ThreeArabyDemo'));
 const MasrGuideDemo = lazy(() => import('./demos/MasrGuideDemo'));
 const NeobankDemo = lazy(() => import('./demos/NeobankDemo'));
-const VirloDemo = lazy(() => import('./demos/VirloDemo'));
 const IbniDemo = lazy(() => import('./demos/IbniDemo'));
 const TutDemo = lazy(() => import('./demos/TutDemo'));
 
@@ -32,8 +31,6 @@ interface Entry {
   externalUrl?: string;
   pageUrl?: string;
   thumbnail?: string;
-  interpretation: string;
-  highlights?: string[];
   shots?: Shot[];
 }
 
@@ -49,22 +46,6 @@ const ENTRIES: Entry[] = [
     status: 'Live',
     externalUrl: 'https://autoleadss.com',
     thumbnail: '/thumbnails/cards/autoleads.webp',
-    interpretation: 'For clinics, real estate and beauty businesses in Egypt and the Gulf.',
-  },
-  {
-    id: 'virlo',
-    title: 'Virlo Studio',
-    subtitle: 'Egyptian-First AI Video & Image Studio',
-    blurb: 'The AI studio that actually speaks Egyptian: prompt in Masri or Franco for reels, memes, posters and ads, with Egyptian templates, saved brand kits and characters, and EGP pricing.',
-    tags: ['Generative Video', 'Franco-Arabic', 'Studio'],
-    accent: '#0b6b5e',
-    icon: <Clapperboard size={22} />,
-    status: 'Live',
-    demo: VirloDemo,
-    pageUrl: '/virlo',
-    externalUrl: 'https://virlo.studio',
-    thumbnail: '/thumbnails/cards/virlo.webp',
-    interpretation: 'Frontier generative media tuned for Egyptian dialect and culture.',
   },
   {
     id: 'ibni',
@@ -79,14 +60,13 @@ const ENTRIES: Entry[] = [
     pageUrl: '/ibni',
     externalUrl: 'https://ibni.app',
     thumbnail: '/thumbnails/cards/ibni.webp',
-    interpretation: 'Orders stop getting lost in messages and comments.',
   },
   {
     id: 'tut',
     demo: TutDemo,
     title: 'TUT',
     subtitle: 'AI Travel Guide for Egypt',
-    blurb: 'Live sourced Egypt guide, free Egypt Pass check-in with hieroglyphs and a Tut or Cleopatra portrait, trips & plans, twelve languages and PWA install. Shortlisted to pitch at GEF, EIP programme 2026. Try a scripted taste here; open tutapp.co for the live guide.',
+    blurb: 'A travel guide for Egypt that names its source for every answer, in twelve languages. This is a scripted sample.',
     tags: ['RAG', 'Travel', 'Live'],
     accent: '#0b6b5e',
     icon: <MessageCircle size={22} />,
@@ -94,26 +74,18 @@ const ENTRIES: Entry[] = [
     pageUrl: '/tut',
     externalUrl: 'https://tutapp.co',
     thumbnail: '/thumbnails/cards/tut.webp',
-    interpretation: 'As of early November 2026: 9 partners interested; 5 asked for a pilot. Interest and pilot requests only; none signed yet. GEM & attraction tickets and partner bookings are not live yet.',
   },
   {
     id: 'sonicboom',
     title: 'Sonic Boom',
     subtitle: 'AI Music Deconstruction & Practice',
-    blurb: 'SonicScribe uses AI to deconstruct any track into theory, chords, and tabs, then streams notes down a virtual fretboard or piano with microphone-powered pitch detection scoring your accuracy live.',
+    blurb: 'Turns a song into chords and tabs, then listens to you play and scores you.',
     tags: ['Gemini AI', 'Audio', 'Real-Time'],
     accent: '#0b6b5e',
     icon: <Mic size={22} />,
     status: 'Preview',
     demo: SonicBoomDemo,
     thumbnail: '/thumbnails/project-1.png',
-    interpretation: 'Real-time signal processing married to LLM reasoning — the same class of problem as parsing unstructured enterprise data into decisions.',
-    highlights: [
-      'AI deconstructs any track into theory, chords & tabs',
-      'Interactive Flow: falling notes on fretboard or piano',
-      'Real-time mic pitch detection tracking accuracy to 97%',
-      'Live waveform visualizer & detected-chord history',
-    ],
     shots: [
       { image: '/sonicboom/homepage.png', title: 'Hear It. Master It.', description: 'SonicScribe deconstructs any audio into theory, chords, and tabs using AI, integrating SoundCloud, Spotify, and YouTube.' },
       { image: '/sonicboom/guitar-fretboard.png', title: 'Guitar Fretboard Stream', description: 'Notes stream down the fretboard in an F chord. Pitch precision at 94%, live signal visualizer, chord history F → Am → G.' },
@@ -125,20 +97,13 @@ const ENTRIES: Entry[] = [
     id: 'ats',
     title: 'ATS Resume Fixer',
     subtitle: 'Beat the Robots. Land the Interview.',
-    blurb: 'Analyzes your resume against a job description, injects missing keywords naturally, restructures bullets to score 90%+ on automated screeners, and drafts a tailored cover letter — while staying truthful.',
+    blurb: 'Compares your CV with a job, adds the missing keywords and never invents facts.',
     tags: ['NLP', 'Keyword Opt.', 'Cover Letters'],
     accent: '#0b6b5e',
     icon: <FileText size={22} />,
     status: 'Preview',
     demo: AtsDemo,
     thumbnail: '/thumbnails/project-2.png',
-    interpretation: 'Adversarial thinking about automated systems — reverse-engineering how machines read humans, and putting that knowledge in the candidate\'s hands.',
-    highlights: [
-      'Solves the hidden-rejection problem before a human ever reads your resume',
-      'Restructures bullets to score 90%+ on ATS screeners',
-      'Generates tailored cover letters referencing real experience',
-      'Safe & truthful — never invents facts',
-    ],
     shots: [
       { image: '/ats/homepage.png', title: 'Beat the ATS', description: 'Analyzes your resume against the target job, boosts your match score, rewrites bullets, and drafts a cover letter in seconds.' },
       { image: '/ats/features.png', title: 'Optimization + Cover Letters', description: 'ATS optimization, tailored cover letters, and a safe-&-truthful guarantee that only refines wording.' },
@@ -148,20 +113,13 @@ const ENTRIES: Entry[] = [
     id: 'marketsentinel',
     title: 'Market Sentinel',
     subtitle: 'Real-time Fear & Greed Dashboard',
-    blurb: 'A financial sentiment dashboard powered by grounded AI that calculates Fear & Greed for Gold, Silver, S&P 500, USD, and EUR — turning live market data and news into actionable buy/sell signals.',
+    blurb: 'Reads market news and shows how fearful or greedy each market is.',
     tags: ['Gemini 2.0', 'Grounding', 'Fintech'],
     accent: '#0b6b5e',
     icon: <LineChart size={22} />,
     status: 'Preview',
     demo: MarketSentinelDemo,
     thumbnail: '/thumbnails/project-3.png',
-    interpretation: 'Grounded AI for high-stakes domains — finance punishes hallucination, so every score is built on live, search-grounded data with verifiable sources.',
-    highlights: [
-      'Fear/Greed scores act as buy/sell signals',
-      'Tracks Gold, Silver, S&P 500, USD & EUR in real time',
-      'Search-grounded for live market data',
-      'AI analysis explaining each market\'s sentiment',
-    ],
     shots: [
       { image: '/marketsentinel/dashboard.png', title: 'Fear & Greed — Live Markets', description: 'Gold 90 (Extreme Greed), Silver 93, S&P 58, USD 38 (Fear), EUR 62 — each card with AI analysis of the drivers behind the score.' },
     ],
@@ -170,20 +128,13 @@ const ENTRIES: Entry[] = [
     id: '3araby',
     title: '3ARABY',
     subtitle: 'Egyptian Franco-Arabic Translator',
-    blurb: 'An ML translator converting Franco-Arabic (Arabizi) into English and formal Arabic script, trained on Reddit-sourced Egyptian dialect data to understand slang, idioms, and cultural context.',
+    blurb: 'Turns Franco into English and Arabic script, slang included.',
     tags: ['Machine Learning', 'Arabic NLP', 'Reddit Data'],
     accent: '#0b6b5e',
     icon: <Languages size={22} />,
     status: 'Preview',
     demo: ThreeArabyDemo,
     thumbnail: '/thumbnails/project-4.png',
-    interpretation: 'Deep Arabic NLP that big tech ignores. Franco-Arabic is spoken by tens of millions and supported by almost no one — the group\'s core moat.',
-    highlights: [
-      'Trained on real Egyptian dialect data from Reddit',
-      'Understands idioms, slang & cultural nuance',
-      'Dual output: English + formal Arabic script',
-      'Contextual explanations for every phrase',
-    ],
     shots: [
       { image: '/3araby/francobridge.png', title: 'FrancoBridge — Greeting', description: '"Elsalam 3aleekom" → "Peace be upon you" + السلام عليكم, with context on how 3 maps to ع.' },
       { image: '/3araby/idiom-translation.png', title: 'Idiomatic Expressions', description: 'The model understands Egyptian idioms that literal translators miss entirely.' },
@@ -194,20 +145,13 @@ const ENTRIES: Entry[] = [
     id: 'masrguide',
     title: 'Masr Guide',
     subtitle: 'AI-Powered Local Intel for Egypt',
-    blurb: 'Scrapes and analyzes thousands of Reddit, Quora, and Facebook discussions to give tourists and expats accurate, crowd-sourced intelligence on market prices and neighborhood safety across Egypt.',
+    blurb: 'Fair prices and safety notes for Egypt, gathered from what people say online.',
     tags: ['Web Scraping', 'Gemini 2.0', 'Safety AI'],
     accent: '#0b6b5e',
     icon: <MapPin size={22} />,
     status: 'Preview',
     demo: MasrGuideDemo,
     thumbnail: '/thumbnails/project-5.png',
-    interpretation: 'Turning messy crowd-sourced data into trustworthy intelligence — data engineering plus AI judgment at scale, with confidence ratings.',
-    highlights: [
-      'Scrapes Reddit, Quora & Facebook for real pricing',
-      'AI safety scoring for neighborhoods',
-      'Price Check with best / average / overpriced ranges',
-      'Smart advice with verified source citations',
-    ],
     shots: [
       { image: '/masrguide/pricecheck.png', title: 'Price Check Engine', description: 'Fair-market EGP estimates cross-referenced from Reddit, Quora, and marketplace groups.' },
       { image: '/masrguide/safety-madinaty.png', title: 'Safety Map — Low Risk', description: 'Madinaty scores 92/100 — gated communities with 24/7 security from crowd-sourced data.' },
@@ -218,20 +162,13 @@ const ENTRIES: Entry[] = [
     id: 'neobank',
     title: 'Neobank',
     subtitle: 'Next-Generation Digital Banking',
-    blurb: 'A full-stack digital banking platform for MENA — dashboard, AI financial assistant, real-time analytics, virtual card management, and instant P2P transfers, wrapped in a sleek dark UI.',
+    blurb: 'A banking app concept: balance, cards, transfers and an assistant.',
     tags: ['React', 'Fintech', 'Full-Stack'],
     accent: '#0b6b5e',
     icon: <CreditCard size={22} />,
     status: 'Preview',
     demo: NeobankDemo,
     thumbnail: '/thumbnails/project-6.png',
-    interpretation: 'Full-stack product craft for regulated markets — a complete banking experience for the MENA digital-banking wave, where fintech adoption is growing fastest in the world.',
-    highlights: [
-      'Real-time dashboard with revenue-flow visualization',
-      'Nova AI assistant for spending insights',
-      'Virtual card management with freeze controls',
-      'Instant peer-to-peer transfers',
-    ],
     shots: [
       { image: '/neobank/dashboard.png', title: 'Dashboard', description: 'Balances, revenue-flow charts, card details, and quick transfer actions at a glance.' },
       { image: '/neobank/analytics.png', title: 'Financial Analytics', description: 'Interactive donut charts, category breakdowns, and spending trends.' },
@@ -346,7 +283,7 @@ const Demos: React.FC = () => {
               {Demo && (
                 <div>
                   <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#5b6c66] mb-2 flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: entry.accent }} /> Interactive — try it here
+                    <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: entry.accent }} /> Try it here
                   </p>
                   <div className="rounded-2xl overflow-hidden border border-[#d6ddd6]" style={{ boxShadow: `0 0 60px -20px ${entry.accent}66` }}>
                     <Suspense fallback={<DemoFallback />}><Demo /></Suspense>
@@ -364,26 +301,10 @@ const Demos: React.FC = () => {
 
               <p className="text-[#4d5f59] leading-relaxed text-sm md:text-base">{entry.blurb}</p>
 
-              <div className="p-4 rounded-xl border" style={{ background: `${entry.accent}0d`, borderColor: `${entry.accent}2e` }}>
-                <p className="text-[10px] font-bold uppercase tracking-[0.15em] mb-1.5" style={{ color: entry.accent }}>Interpretation</p>
-                <p className="text-[#2c3f39] text-sm leading-relaxed">{entry.interpretation}</p>
-              </div>
-
-              {entry.highlights && (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  {entry.highlights.map((h, i) => (
-                    <div key={i} className="flex items-start gap-3 p-3 rounded-xl bg-[#0f201c]/[.03] border border-[#0f201c]/10">
-                      <Zap size={14} className="mt-0.5 shrink-0" style={{ color: entry.accent }} />
-                      <span className="text-[#4d5f59] text-sm">{h}</span>
-                    </div>
-                  ))}
-                </div>
-              )}
-
               {/* Screenshots */}
               {entry.shots && entry.shots.length > 0 && (
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#5b6c66] mb-2">From the live product</p>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#5b6c66] mb-2">Screenshots</p>
                   <div className="relative rounded-xl overflow-hidden border border-[#d6ddd6]">
                     <img src={entry.shots[shotIndex].image} alt={entry.shots[shotIndex].title} className="w-full object-contain bg-[#ffffff]" />
                     {entry.shots.length > 1 && (

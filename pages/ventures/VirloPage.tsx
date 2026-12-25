@@ -1,26 +1,34 @@
 import React from 'react';
 import VentureShell from './VentureShell';
-import VirloDemo from '../../components/demos/VirloDemo';
+import Film from '../../components/motion/Film';
 
 const VirloPage: React.FC = () => (
   <VentureShell
     name="Virlo Studio"
     accent="#0b6b5e"
-    tagline="Egyptian-First AI Video & Image Studio"
+    tagline="Animated videos with your AI"
     path="/virlo"
     status="Live"
-    externalUrl="https://virlo.studio"
-    externalLabel="Open Virlo Studio"
-    headline={<>Prompt it in Masri.<br /><span className="text-[#0b6b5e]">Get content that looks Egyptian.</span></>}
-    sub="Virlo Studio is the AI studio that actually speaks Egyptian. Write in Masri or Franco and get reels, memes, posters and ads, built around Egyptian templates and trends, with clear EGP pricing."
+    externalUrl="https://www.virlo.studio"
+    externalLabel="Make a video free"
+    headline={<>One sentence in.<br /><span className="text-[#0b6b5e]">Finished video out.</span></>}
+    sub="Tell Claude or ChatGPT your idea. Virlo Studio draws the video, with captions and music, on your own device."
     pillars={[
-      { title: 'Masri and Franco from day one', text: 'Built around Egyptian dialect and Franco-Arabic, not a translation layer added later. Describe the shot the way you actually talk.' },
-      { title: 'A month of content in one sitting', text: 'Batch-generate a set of ideas at once, keep your brand kit and saved characters in every piece, and ride Egyptian trends while they are hot.' },
-      { title: 'Clear plans, EGP pricing', text: 'Each plan lists the clips and video time you get, anything that fails is not counted, and the free plan renews every day.' },
+      { title: '49 styles', text: 'Pixel art, chalk, clay, paper and more.' },
+      { title: 'No credits', text: 'It is drawn with code on your device, so nothing runs out and nothing is uploaded.' },
+      { title: 'Windows app: next', text: 'Voices, screen recording and full editing. In private testing now.' },
     ]}
+    previewLabel="Made with Virlo Studio"
+    previewNote="The film shows the test version of the Windows app."
   >
-    <img src="/media/virlo-studio.webp" alt="Virlo Studio home page" loading="lazy" decoding="async" className="w-full rounded-2xl border border-[#0f201c]/10 shadow-[0_20px_40px_-24px_rgba(20,17,15,0.45)] mb-8" />
-    <VirloDemo />
+    <div className="p-3 md:p-6">
+      <ul className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6 mb-6 list-none p-0">
+        {['heart', 'flamingo', 'knock', 'cloud'].map((name) => (
+          <li key={name}><img src={`/media/virlo/${name}.webp`} alt="" loading="lazy" decoding="async" width={540} height={960} className="w-full rounded-xl" /></li>
+        ))}
+      </ul>
+      <Film name="virlo" label="The Windows app opens a 28 second recording, cuts the silences, adds captions and shows the finished video." pause="Pause" play="Play" />
+    </div>
   </VentureShell>
 );
 

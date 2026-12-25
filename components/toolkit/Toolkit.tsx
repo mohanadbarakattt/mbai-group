@@ -73,6 +73,7 @@ const Details: React.FC<{ entry: Entry }> = ({ entry: e }) => {
       {e.body && (
         <pre tabIndex={0} aria-label={`${e.title}, full text`} className="mb-4 max-h-96 overflow-y-auto whitespace-pre-wrap break-words rounded-lg border border-[#d6ddd6] bg-white p-4 text-[13px] leading-relaxed font-mono">{e.body}</pre>
       )}
+      {e.type === 'skill' && <p className="mb-4 text-sm text-[#4d5f59]">In Claude Code, save it as <code className="font-mono">.claude/skills/{e.id}/SKILL.md</code>.</p>}
       {e.install && (
         <>
           <p className="mb-2 text-sm text-[#4d5f59]">Install in Claude Code:</p>
@@ -119,7 +120,7 @@ const Toolkit: React.FC = () => {
   return (
     <section id="toolkit" aria-labelledby="toolkit-title" className="pt-8 mb-16 scroll-mt-28">
       <h2 id="toolkit-title" className="text-2xl font-semibold mb-2">Kits, skills, prompts and assets</h2>
-      <p className="text-[#4d5f59] mb-6 max-w-2xl">What we use while building, added as we go. Open one to read it. Your email, once, unlocks copying and downloads. A kit teaches an AI a whole job, and works with Claude, ChatGPT, Gemini and others. For a single skill, save the file as <code className="font-mono text-[0.9em]">.claude/skills/its-name/SKILL.md</code> and Claude Code picks it up.</p>
+      <p className="text-[#4d5f59] mb-6 max-w-2xl">Open one to read it. Your email, once, unlocks copying and downloads. They work with Claude, ChatGPT, Gemini and others.</p>
       <div role="group" aria-label="Show" className="flex flex-wrap gap-2 mb-6">
         {FILTERS.map((f) => (
           <button key={f.id} type="button" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}

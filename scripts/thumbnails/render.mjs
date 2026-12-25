@@ -4,12 +4,13 @@ import { execFile, execFileSync } from 'node:child_process';
 import { promisify } from 'node:util';
 import { existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
+import { tmpdir } from 'node:os';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '../..');
 const outDir = join(root, 'public', 'thumbnails', 'cards');
-const tmp = join(here, '.out');
+const tmp = join(tmpdir(), 'mbai-thumbnails'); // outside the project, or the dev server trips over the browser's files
 mkdirSync(outDir, { recursive: true }); mkdirSync(tmp, { recursive: true });
 
 const WIDE = ['autoleads', 'tut', 'ibni', 'virlo', 'be3ly'];

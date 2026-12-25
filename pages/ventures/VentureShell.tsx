@@ -26,9 +26,9 @@ interface Props {
   /** Optional live/demo product URL shown as an external CTA. */
   externalUrl?: string;
   externalLabel?: string;
-  /** Override the default "Interactive concept preview" label above children. */
+  /** Label above children. Default: "Try it". */
   previewLabel?: string;
-  /** Override the disclaimer under the preview. */
+  /** Small note under the preview. */
   previewNote?: string;
 }
 
@@ -57,7 +57,7 @@ const VentureShell: React.FC<Props> = ({
         jsonLd={productJsonLd}
       />
       <Navigation />
-      <main className="relative pt-36 pb-24 px-6">
+      <main dir="ltr" className="relative pt-36 pb-24 px-6">
         <div className="hidden" />
         <div className="max-w-6xl mx-auto relative">
           <div className="mb-10">
@@ -68,7 +68,7 @@ const VentureShell: React.FC<Props> = ({
 
           <div className="mb-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#d6ddd6] bg-[#ffffff] text-xs font-semibold uppercase tracking-[0.15em]" style={{ color: accent }}>
             <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: accent }} />
-            {name} · {tagline} · {status}
+            {tagline} · {status}
           </div>
 
           <h1 className="text-4xl md:text-6xl font-semibold leading-[1.05] mb-6 max-w-3xl">{headline}</h1>
@@ -94,15 +94,13 @@ const VentureShell: React.FC<Props> = ({
               <div className="mb-6">
                 <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#5b6c66] mb-3 flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: accent }} />
-                  {previewLabel || 'Interactive concept preview'}
+                  {previewLabel || 'Try it'}
                 </p>
                 <div className="rounded-2xl overflow-hidden border border-[#d6ddd6]" style={{ boxShadow: 'none' }}>
                   {children}
                 </div>
               </div>
-              <p className="text-xs text-[#5b6c66] mb-16">
-                {previewNote || `This is a working concept preview — the full ${name} product is in active development.`}
-              </p>
+              <p className="text-xs text-[#5b6c66] mb-16">{previewNote}</p>
             </>
           )}
 
@@ -119,12 +117,11 @@ const VentureShell: React.FC<Props> = ({
             ))}
           </div>
 
-          {/* CTA — honest contact fallback (Calendly embed is currently unavailable) */}
           <div className="border border-[#d6ddd6] rounded-2xl p-10 text-center relative overflow-hidden" style={{ background: '#ffffff' }}>
             <div className="relative">
               <h2 className="text-2xl md:text-3xl font-bold text-[#0f201c] mb-3">Want to talk about {name}?</h2>
               <p className="text-[#4d5f59] text-sm mb-8 max-w-xl mx-auto">
-                Online booking is temporarily unavailable. Reach us directly by email or WhatsApp — we typically respond within a few hours.
+                We usually reply within a few hours.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
                 <a href="mailto:mohanad.barakat@mbai-group.com" className="btn-primary inline-flex items-center gap-2 px-6 py-3 rounded-xl no-underline">
