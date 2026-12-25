@@ -75,6 +75,11 @@ const DRAW = {
     box(400, 60, 730, 480, WHITE, 22); ctx.fillStyle = LINE; for (let i = 1; i < 5; i++) ctx.fillRect(400 + i * 146, 116, 3, 424); ctx.fillRect(400, 116, 730, 3); ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].forEach((d, i) => t(d, 473 + i * 146, 100, 24, MUTED, { a: 'center' }));
     [[0, 140, 110, SUN], [0, 270, 70, SKY], [1, 200, 150, NILE], [2, 140, 80, SKY], [2, 240, 120, CORAL], [3, 180, 130, SUN], [4, 140, 90, NILE], [4, 250, 150, SKY], [1, 380, 70, SUN], [3, 340, 110, NILE]].forEach(([d, y, h, c]) => { box(412 + d * 146, y, 124, h, c, 10); box(424 + d * 146, y + h - 28, 70, 9, 'rgba(255,255,255,.75)', 4); });
   },
+  'kit-job-search'() {
+    bg(SKY); box(354, 58, 520, 600, 'rgba(15,32,28,.16)', 20); box(340, 44, 520, 600, WHITE, 20); box(380, 86, 250, 34, INK, 8); box(380, 134, 170, 16, NILE, 8); box(380, 174, 440, 6, NILE, 3);
+    [216, 346, 476].forEach((y) => { box(380, y, 130, 20, NILE, 6); [[440, 180], [380, 120], [440, 90]].forEach(([w, b], i) => { const ly = y + 36 + i * 26; dot(386, ly + 6, 5, NILE); box(400, ly, w - 20, 12, LINE, 6); box(400, ly, b, 12, INK, 6); }); });
+    dot(930, 420, 92, 'rgba(255,255,255,.55)'); ctx.beginPath(); ctx.arc(930, 420, 100, 0, 7); ctx.strokeStyle = INK; ctx.lineWidth = 24; ctx.stroke(); path([[1002, 494], [1072, 566]], INK, 34); tick(930, 420, NILE, 2.6);
+  },
   'kit-sales-team'() {
     bg(NILE); [[250, 'rgba(255,255,255,.25)', 640], [340, SKY, 470], [430, SUN, 300]].forEach(([y, c, w], i) => path([[330 - w / 2, y - 150], [330 + w / 2, y - 150], [330 + w / 2 - 62, y - 76], [330 - w / 2 + 62, y - 76]], c, 0, true, true)); dot(330, 420, 34, SUN); tick(330, 420, INK, 1.2); path([[330, 366], [330, 372]], SUN, 8);
     [[70, 'Fits', 1], [235, 'Fits', 1], [400, 'Not a fit', 0]].forEach(([y, s, ok]) => { box(690, y, 440, 130, WHITE, 20); box(716, y + 28, 74, 74, ok ? NILE : LINE, 16); box(730, y + 50, 46, 52, ok ? SUN : WHITE, 4); t(s, 814, y + 58, 28, ok ? INK : MUTED); box(814, y + 80, ok ? 200 : 130, 12, LINE, 6); ok ? tick(1080, y + 66, NILE, 1.2) : cross(1080, y + 66, CORAL, 1); });

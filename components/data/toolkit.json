@@ -39,6 +39,25 @@
     "added": "2026-12-25"
   },
   {
+    "id": "kit-job-search",
+    "type": "kit",
+    "title": "Job search",
+    "text": "Turns your real work into a clear CV: experience first, the proof in bold, checked as a PDF.",
+    "project": "AI Kits",
+    "items": [
+      [
+        "Write CV",
+        "Gathers your real work and turns it into a clear CV as a PDF"
+      ]
+    ],
+    "install": "/plugin marketplace add mohanadbarakattt/ai-kits\n/plugin install job-search@ai-kits",
+    "link": {
+      "href": "https://github.com/mohanadbarakattt/ai-kits/blob/main/ready/job-search.md",
+      "label": "One file for ChatGPT, Gemini and others"
+    },
+    "added": "2026-12-25"
+  },
+  {
     "id": "kit-product-launch",
     "type": "kit",
     "title": "Product launch kit",
