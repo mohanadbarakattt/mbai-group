@@ -88,6 +88,12 @@ const DRAW = {
     [216, 346, 476].forEach((y) => { box(380, y, 130, 20, NILE, 6); [[440, 180], [380, 120], [440, 90]].forEach(([w, b], i) => { const ly = y + 36 + i * 26; dot(386, ly + 6, 5, NILE); box(400, ly, w - 20, 12, LINE, 6); box(400, ly, b, 12, INK, 6); }); });
     dot(930, 420, 92, 'rgba(255,255,255,.55)'); ctx.beginPath(); ctx.arc(930, 420, 100, 0, 7); ctx.strokeStyle = INK; ctx.lineWidth = 24; ctx.stroke(); path([[1002, 494], [1072, 566]], INK, 34); tick(930, 420, NILE, 2.6);
   },
+  'kit-student-projects'() {
+    bg(CORAL); box(90, 74, 590, 480, 'rgba(15,32,28,.16)', 22); box(76, 60, 590, 480, WHITE, 22); box(116, 102, 260, 34, INK, 8); box(116, 152, 180, 16, LINE, 8);
+    [[116, 110, SKY], [216, 170, NILE], [316, 140, SKY], [416, 240, SUN], [516, 290, NILE]].forEach(([x, h, c]) => box(x, 490 - h, 76, h, c, 10)); box(116, 490, 476, 8, INK, 4);
+    path([[770, 262], [770, 380], [1050, 380], [1050, 262]], NIGHT, 0, true, true); ctx.beginPath(); ctx.ellipse(910, 380, 140, 46, 0, 0, 7); ctx.fillStyle = NIGHT; ctx.fill();
+    path([[690, 230], [910, 130], [1130, 230], [910, 330]], INK, 0, true, true); path([[910, 230], [1096, 262], [1096, 400]], SUN, 10); dot(910, 230, 13, SUN); box(1080, 396, 32, 74, SUN, 8);
+  },
   'kit-sales-team'() {
     bg(NILE); [[250, 'rgba(255,255,255,.25)', 640], [340, SKY, 470], [430, SUN, 300]].forEach(([y, c, w], i) => path([[330 - w / 2, y - 150], [330 + w / 2, y - 150], [330 + w / 2 - 62, y - 76], [330 - w / 2 + 62, y - 76]], c, 0, true, true)); dot(330, 420, 34, SUN); tick(330, 420, INK, 1.2); path([[330, 366], [330, 372]], SUN, 8);
     [[70, 'Fits', 1], [235, 'Fits', 1], [400, 'Not a fit', 0]].forEach(([y, s, ok]) => { box(690, y, 440, 130, WHITE, 20); box(716, y + 28, 74, 74, ok ? NILE : LINE, 16); box(730, y + 50, 46, 52, ok ? SUN : WHITE, 4); t(s, 814, y + 58, 28, ok ? INK : MUTED); box(814, y + 80, ok ? 200 : 130, 12, LINE, 6); ok ? tick(1080, y + 66, NILE, 1.2) : cross(1080, y + 66, CORAL, 1); });
