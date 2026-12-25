@@ -1,5 +1,52 @@
 [
   {
+    "id": "kit-student-projects",
+    "type": "kit",
+    "title": "Student projects kit",
+    "text": "Helps students do data and business projects themselves: clean data, groups, processes, databases, surveys, SAP, regression and the report.",
+    "project": "AI Kits",
+    "items": [
+      [
+        "Clean data",
+        "Turns messy records into one clean row per customer"
+      ],
+      [
+        "Group customers",
+        "Finds groups with k-means and shows them in Power BI"
+      ],
+      [
+        "Improve a process",
+        "Maps, simulates and redesigns a process, with the money"
+      ],
+      [
+        "Enforce database rules",
+        "Views, procedures and triggers that survive edge cases"
+      ],
+      [
+        "Run a survey",
+        "From the question to a go or no-go, with real answers"
+      ],
+      [
+        "Practise SAP",
+        "Guides you through SAP S/4HANA exercises in your own account"
+      ],
+      [
+        "Run a regression",
+        "Chooses, runs and explains the right model in R"
+      ],
+      [
+        "Finish the report",
+        "Report, slides and the last check before the deadline"
+      ]
+    ],
+    "install": "/plugin marketplace add mohanadbarakattt/ai-kits\n/plugin install student-projects@ai-kits",
+    "link": {
+      "href": "https://github.com/mohanadbarakattt/ai-kits/blob/main/ready/student-projects.md",
+      "label": "One file for ChatGPT, Gemini and others"
+    },
+    "added": "2026-12-25"
+  },
+  {
     "id": "kit-content-manager",
     "type": "kit",
     "title": "Content manager kit",
@@ -42,12 +89,20 @@
     "id": "kit-job-search",
     "type": "kit",
     "title": "Job search",
-    "text": "Turns your real work into a clear CV: experience first, the proof in bold, checked as a PDF.",
+    "text": "Turns your real work into a clear CV, a cover letter you would say out loud, and a two-minute introduction for interviews.",
     "project": "AI Kits",
     "items": [
       [
         "Write CV",
         "Gathers your real work and turns it into a clear CV as a PDF"
+      ],
+      [
+        "Write a cover letter",
+        "One page in your own voice, with every claim backed by real work"
+      ],
+      [
+        "Introduce yourself",
+        "A two-minute answer to \"Tell me about yourself\", live or on video"
       ]
     ],
     "install": "/plugin marketplace add mohanadbarakattt/ai-kits\n/plugin install job-search@ai-kits",
