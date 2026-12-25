@@ -1,4 +1,5 @@
-import React, { lazy, Suspense, useEffect } from 'react';
+import React, { Suspense, useEffect } from 'react';
+import { later } from './lib/later';
 import { Switch, Route, Router as WouterRouter, useLocation } from 'wouter';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { TooltipProvider } from './autoleads/components/ui/tooltip';
@@ -21,38 +22,44 @@ import Seo from './components/Seo';
 import Consult from './components/home/Consult';
 import FAQSection from './components/FAQSection';
 import CookieConsent from './components/CookieConsent';
-import { I18nProvider } from './i18n';
+import { I18nProvider, useI18n } from './i18n';
 import { HOME } from './i18n/home';
 import { LazyMotion, MotionConfig } from 'motion/react';
 import WhenReady from './components/motion/WhenReady';
 
-const HOME_FAQ_JSONLD = {
+const faqJsonLd = (l: 'en' | 'ar') => ({
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: HOME.en.faq.items.map(({ q, a }) => ({
+  inLanguage: l,
+  mainEntity: HOME[l].faq.items.map(({ q, a }) => ({
     '@type': 'Question',
     name: q,
     acceptedAnswer: { '@type': 'Answer', text: a },
   })),
-};
+});
+const FAQ_JSONLD = { en: faqJsonLd('en'), ar: faqJsonLd('ar') };
+const HOME_SEO = {
+  en: ['Web design, apps and AI agents in Egypt and Dubai · MB AI Group', 'AI product studio in Cairo and Dubai. We design and build websites, apps, AI agents and video tools in Arabic and English, live in weeks.'],
+  ar: ['شركة تصميم مواقع وتطبيقات في مصر ودبي، ووكلاء ذكاء اصطناعي · MB AI Group', 'استوديو منتجات في القاهرة ودبي. نصمم ونبني المواقع والتطبيقات ووكلاء الذكاء الاصطناعي وأدوات الفيديو بالعربية والإنجليزية، خلال أسابيع.'],
+} as const;
 
-const AutoLeadsHome = lazy(() => import('./autoleads/pages/Home'));
-const ThreeArabyApp = lazy(() => import('./3araby/App'));
-const BookPage = lazy(() => import('./pages/BookPage'));
-const BookingsAdmin = lazy(() => import('./components/admin/BookingsAdmin'));
-const PeopleAdmin = lazy(() => import('./components/admin/PeopleAdmin'));
-const TestimonialsAdmin = lazy(() => import('./components/admin/TestimonialsAdmin'));
-const VirloPage = lazy(() => import('./pages/ventures/VirloPage'));
-const IbniPage = lazy(() => import('./pages/ventures/IbniPage'));
-const TutPage = lazy(() => import('./pages/ventures/TutPage'));
-const Be3lyPage = lazy(() => import('./pages/ventures/Be3lyPage'));
-const ClipsPage = lazy(() => import('./pages/ClipsPage'));
-const ScrollMotion = lazy(() => import('./components/motion/ScrollMotion'));
+const AutoLeadsHome = later(() => import('./autoleads/pages/Home'));
+const ThreeArabyApp = later(() => import('./3araby/App'));
+const BookPage = later(() => import('./pages/BookPage'));
+const BookingsAdmin = later(() => import('./components/admin/BookingsAdmin'));
+const PeopleAdmin = later(() => import('./components/admin/PeopleAdmin'));
+const TestimonialsAdmin = later(() => import('./components/admin/TestimonialsAdmin'));
+const VirloPage = later(() => import('./pages/ventures/VirloPage'));
+const IbniPage = later(() => import('./pages/ventures/IbniPage'));
+const TutPage = later(() => import('./pages/ventures/TutPage'));
+const Be3lyPage = later(() => import('./pages/ventures/Be3lyPage'));
+const ClipsPage = later(() => import('./pages/ClipsPage'));
+const ScrollMotion = later(() => import('./components/motion/ScrollMotion'));
 const motionFeatures = () => import('./components/motion/features').then((x) => x.default);
-const BrandPage = lazy(() => import('./pages/BrandPage'));
-const OpenSourcePage = lazy(() => import('./pages/OpenSourcePage'));
-const PrivacyPolicy = lazy(() => import('./components/legal/PrivacyPolicy'));
-const TermsOfService = lazy(() => import('./components/legal/TermsOfService'));
+const BrandPage = later(() => import('./pages/BrandPage'));
+const OpenSourcePage = later(() => import('./pages/OpenSourcePage'));
+const PrivacyPolicy = later(() => import('./components/legal/PrivacyPolicy'));
+const TermsOfService = later(() => import('./components/legal/TermsOfService'));
 
 const PageLoader = () => (
   <div className="min-h-screen flex items-center justify-center bg-transparent text-[#4d5f59]">Loading…</div>
@@ -61,13 +68,15 @@ const PageLoader = () => (
 const queryClient = new QueryClient();
 
 function Home() {
+  const l = useI18n().locale === 'ar' ? 'ar' : 'en';
   return (
     <div className="min-h-screen bg-transparent text-[#0f201c] overflow-x-hidden">
       <Seo
-        title="MB AI Group: websites, apps and AI agents, live in weeks"
-        description="AI product studio in Cairo and Dubai. We design and build websites, apps, AI agents and video tools in Arabic and English, and run our own products: TUT, AutoLeadss, IBNI, Virlo Studio and Be3ly."
-        path="/"
-        jsonLd={HOME_FAQ_JSONLD}
+        title={HOME_SEO[l][0]}
+        description={HOME_SEO[l][1]}
+        path={l === 'ar' ? '/ar' : '/'}
+        translated="/"
+        jsonLd={FAQ_JSONLD[l]}
       />
       <Navigation />
       <main>
@@ -120,12 +129,12 @@ function HashScroll() {
   return null;
 }
 
-function App() {
+function App({ path }: { path?: string }) {
   return (
     <QueryClientProvider client={queryClient}>
-      <I18nProvider>
+      <I18nProvider path={path}>
       <TooltipProvider>
-        <WouterRouter>
+        <WouterRouter ssrPath={path}>
           <HashScroll />
           <Switch>
             <Route path="/autoleads">
@@ -155,6 +164,12 @@ function App() {
             </Route>
             <Route path="/clips">
               <Suspense fallback={<PageLoader />}><ClipsPage /></Suspense>
+            </Route>
+            <Route path="/ar">
+              <Home />
+            </Route>
+            <Route path="/ar/book">
+              <Suspense fallback={<PageLoader />}><BookPage /></Suspense>
             </Route>
             <Route path="/book">
               <Suspense fallback={<PageLoader />}><BookPage /></Suspense>
@@ -215,5 +230,8 @@ function App() {
     </QueryClientProvider>
   );
 }
+
+/** Loads the code of the page at this address, so it can be drawn at once. */
+export const ready = (path: string) => ({ '/autoleads': AutoLeadsHome, '/3araby': ThreeArabyApp, '/virlo': VirloPage, '/ibni': IbniPage, '/tut': TutPage, '/be3ly': Be3lyPage, '/clips': ClipsPage, '/book': BookPage, '/ar/book': BookPage, '/open-source': OpenSourcePage, '/brand': BrandPage, '/privacy': PrivacyPolicy, '/terms': TermsOfService } as Record<string, { load: () => Promise<unknown> }>)[path]?.load();
 
 export default App;

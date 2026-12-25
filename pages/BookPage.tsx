@@ -36,6 +36,12 @@ const CopyRow: React.FC<{ label: string; value: string; hint?: string; c: BookCo
   );
 };
 
+const SERVICE = {
+  '@context': 'https://schema.org', '@type': 'Service', name: 'One to one consultation with Mohanad Barakat', serviceType: 'Consultation on websites, apps and AI agents',
+  url: 'https://mbai-group.com/book', provider: { '@id': 'https://mbai-group.com/#organization' },
+  offers: [[30, 350], [60, 500]].map(([m, price]) => ({ '@type': 'Offer', name: `${m} minutes`, price, priceCurrency: 'USD' })),
+};
+
 const BookPage: React.FC = () => {
   const { locale } = useI18n(), c = useBook(), id = useId(), lang = LANGUAGE[locale];
   const [offer, setOffer] = useState<Offer | null>(null), [failed, setFailed] = useState(false);
@@ -85,7 +91,7 @@ const BookPage: React.FC = () => {
   const b = mine?.booking, payable = b && ['held', 'review', 'expired', 'late'].includes(b.status);
   return (
     <div className="min-h-screen text-[#0f201c] overflow-x-hidden">
-      <Seo title="Book a consultation · MB AI Group" description="A one to one online call with Mohanad Barakat about your website, app, AI agent or product. 30 minutes for $350 or an hour for $500, paid by wire transfer." path="/book" />
+      <Seo title={c.seo[0]} description={c.seo[1]} path={locale === 'ar' ? '/ar/book' : '/book'} translated="/book" jsonLd={SERVICE} />
       <Navigation />
       <main className="wrap book">
         <header className="book-head">
@@ -178,6 +184,11 @@ const BookPage: React.FC = () => {
             </>)}
           </form>
         )}
+        <section className="book-refund" aria-labelledby={`${id}-refund`}>
+          <h2 id={`${id}-refund`}>{c.refund[0]}</h2>
+          <ul>{c.refund[1].map((r) => <li key={r}>{r}</li>)}</ul>
+          <p>{c.refund[2]}</p>
+        </section>
       </main>
       <Footer />
     </div>

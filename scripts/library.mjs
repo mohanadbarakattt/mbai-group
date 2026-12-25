@@ -38,7 +38,12 @@ const parts = [
   ...kitFiles.filter((p) => /^kits\/[^/]+\/(skills\/[^/]+\/SKILL|agents\/[^/]+)\.md$/.test(p)).map((p) => ({ repo: 'ai-kits', path: p, kit: p.split('/')[1] })),
   ...engineFiles.filter((p) => /^skills\/[^/]+\/SKILL\.md$/.test(p)).map((p) => ({ repo: 'video-engine', path: p, kit: 'video-engine' })),
 ];
-const texts = await Promise.all(parts.map((p) => get(raw(p.repo, p.path))));
+// A skill's own reference files come with it: an AI on the other end cannot open them one by one.
+const texts = await Promise.all(parts.map(async (p) => {
+  const extra = (p.repo === 'ai-kits' ? kitFiles : engineFiles).filter((f) => p.path.endsWith('SKILL.md') && f.startsWith(p.path.replace('SKILL.md', 'references/')) && f.endsWith('.md'));
+  const all = await Promise.all([p.path, ...extra].map((f) => get(raw(p.repo, f))));
+  return all.map((t, i) => (i ? `## From \`references/${extra[i - 1].split('/').pop()}\`\n\n${t.replace(/^(#+) /gm, '#$1 ')}` : t)).join('\n\n');
+}));
 const members = {};
 parts.forEach((p, i) => {
   const { name, when, body } = front(texts[i]);

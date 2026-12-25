@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { navigate } from 'wouter/use-browser-location';
 import type { Dict, Locale } from './types';
 import en from './en';
 import ar from './ar';
@@ -21,7 +22,12 @@ interface I18nContextValue {
 
 const I18nContext = createContext<I18nContextValue | null>(null);
 
-function readInitialLocale(): Locale {
+/** Pages that have their own Arabic address. */
+const TRANSLATED = ['/', '/book'];
+const isArabic = (path: string) => /^\/ar(\/|$)/.test(path);
+
+function readInitialLocale(path?: string): Locale {
+  if (isArabic(path ?? (typeof window === 'undefined' ? '' : window.location.pathname))) return 'ar';
   if (typeof window === 'undefined') return 'en';
   try {
     const stored = window.localStorage.getItem(STORAGE_KEY);
@@ -32,8 +38,8 @@ function readInitialLocale(): Locale {
   return 'en';
 }
 
-export const I18nProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [locale, setLocaleState] = useState<Locale>(readInitialLocale);
+export const I18nProvider: React.FC<{ children: React.ReactNode; path?: string }> = ({ children, path }) => {
+  const [locale, setLocaleState] = useState<Locale>(() => readInitialLocale(path));
 
   useEffect(() => {
     document.documentElement.lang = LANG_TAGS[locale];
@@ -42,6 +48,9 @@ export const I18nProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const setLocale = (l: Locale) => {
     setLocaleState(l);
+    const here = window.location.pathname, english = here.replace(/^\/ar(?=\/|$)/, '') || '/';
+    const there = l === 'ar' && TRANSLATED.includes(english) ? `/ar${english === '/' ? '' : english}` : english;
+    if (there !== here) navigate(there + window.location.hash, { replace: true });
     try {
       window.localStorage.setItem(STORAGE_KEY, l);
     } catch {

@@ -3,16 +3,26 @@ import { Link } from 'wouter';
 import Logo from './Logo';
 import { useI18n } from '../i18n';
 
+/** Our own page about each product. The cards on the home page go to the products themselves. */
+const PRODUCT_PAGES = [
+  ['TUT', '/tut'],
+  ['Virlo Studio', '/virlo'],
+  ['IBNI', '/ibni'],
+  ['AutoLeadss', '/autoleads'],
+  ['Be3ly', '/be3ly'],
+  ['3araby', '/3araby'],
+];
+
 const Footer: React.FC = () => {
-  const { dict } = useI18n();
+  const { dict, locale } = useI18n(), home = locale === 'ar' ? '/ar' : '/';
   const exploreLinks = [
-    { id: 'ventures', label: dict.footer.venturesLink, href: '/#ventures' },
-    { id: 'demos', label: dict.footer.demosLink, href: '/#demos' },
+    { id: 'ventures', label: dict.footer.venturesLink, href: `${home}#ventures` },
+    { id: 'demos', label: dict.footer.demosLink, href: `${home}#demos` },
     { id: 'github', label: dict.footer.githubLink, href: '/open-source' },
-    { id: 'how-we-work', label: dict.nav.process, href: '/#how-we-work' },
+    { id: 'how-we-work', label: dict.nav.process, href: `${home}#how-we-work` },
     { id: 'claude', label: dict.footer.claudeLink, href: '/about#claude' },
-    { id: 'book', label: dict.nav.book, href: '/book' },
-    { id: 'contact', label: dict.footer.contactLink, href: '/#contact' },
+    { id: 'book', label: dict.nav.book, href: locale === 'ar' ? '/ar/book' : '/book' },
+    { id: 'contact', label: dict.footer.contactLink, href: `${home}#contact` },
     { id: 'brand', label: 'Brand', href: '/brand' },
     { id: 'our-story', label: dict.footer.ourStory, href: '/about' },
   ];
@@ -42,6 +52,14 @@ const Footer: React.FC = () => {
           </nav>
         </div>
       </div>
+
+      <nav aria-label={dict.footer.venturesLink} className="border-b border-[#d6ddd6] py-5 px-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+        {PRODUCT_PAGES.map(([name, href]) => (
+          <Link key={href} href={href} className="text-sm text-[#4d5f59] hover:text-[#0f201c] transition-colors no-underline">
+            {name}
+          </Link>
+        ))}
+      </nav>
 
       <div className="border-b border-[#0f201c]/10 py-5 px-6">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8">

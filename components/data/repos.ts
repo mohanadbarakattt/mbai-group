@@ -46,6 +46,16 @@ export const OPEN_SOURCE: Repo[] = [
     link: { href: '#toolkit', label: 'See each kit' },
   },
   {
+    name: 'SEO and GEO skill',
+    repo: `${GITHUB_PROFILE}/seo-geo-skill`,
+    text: 'Finds what people search for, and what hides your site from Google and AI answers. No account or key needed.',
+    tags: ['AI skill', 'Python', 'SEO'],
+    license: 'MIT',
+    thumbnail: '/thumbnails/cards/kit-seo.webp',
+    install: 'npx skills add mohanadbarakattt/seo-geo-skill',
+    link: { href: '#kit-seo', label: 'What it can do' },
+  },
+  {
     name: 'AutoClipper',
     repo: `${GITHUB_PROFILE}/autoclipper`,
     text: 'Watches Twitch, Kick and YouTube, finds the best moments and makes captioned vertical clips. Free to run.',
